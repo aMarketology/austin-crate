@@ -64,6 +64,10 @@ export default function Navigation() {
               Home
             </Link>
 
+            <Link href="/about-us" className="font-semibold text-grey-800 hover:text-emerald transition-colors">
+              About Us
+            </Link>
+
             <div className="relative group" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
               <Link href="/services" className="font-semibold text-grey-800 hover:text-emerald transition-colors flex items-center gap-1">
                 Services
@@ -106,6 +110,10 @@ export default function Navigation() {
             <div className="py-4 space-y-1 bg-white rounded-lg shadow-xl border-2 border-grey-200">
               <Link href="/" className="block px-4 py-3 text-grey-800 font-semibold hover:bg-emerald/10 hover:text-emerald transition rounded" onClick={() => setMobileMenuOpen(false)}>
                 Home
+              </Link>
+
+              <Link href="/about-us" className="block px-4 py-3 text-grey-800 font-semibold hover:bg-emerald/10 hover:text-emerald transition rounded" onClick={() => setMobileMenuOpen(false)}>
+                About Us
               </Link>
               
               <div className="px-4 py-2 text-grey-600 text-sm font-bold uppercase">Services</div>

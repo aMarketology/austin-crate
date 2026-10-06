@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
+import PakMailPartner from './PakMailPartner'
 
 export default function EnhancedFooter() {
   const services = [
@@ -13,7 +14,7 @@ export default function EnhancedFooter() {
 
   const quickLinks = [
     { name: 'Home', href: '/' },
-    { name: 'About Us', href: '/about' },
+    { name: 'About Us', href: '/about-us' },
     { name: 'Gallery', href: '/gallery' },
     { name: 'Contact', href: '/contact' },
     { name: 'Buy a Crate', href: '/buy-a-crate' },
@@ -183,6 +184,8 @@ export default function EnhancedFooter() {
             </ul>
           </div>
         </div>
+
+        <PakMailPartner />
 
         {/* Service Areas Bar */}
         <div className="py-6 border-t-2 border-grey-200">

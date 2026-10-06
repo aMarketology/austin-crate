@@ -20,7 +20,8 @@ export async function POST(req: NextRequest) {
     })
 
     if (!response.ok) {
-      console.error('❌ Google Sheets webhook returned', response.status)
+      console.error('❌ Google Sheets webhook returned', response.status, await response.text())
+      return NextResponse.json({ success: false, error: `Webhook returned ${response.status}` }, { status: 502 })
     }
 
     return NextResponse.json({ success: true })

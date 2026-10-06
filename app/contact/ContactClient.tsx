@@ -119,7 +119,7 @@ export default function ContactClient() {
       )
 
       // 2. Save lead to Google Sheet via our API route
-      await fetch('/api/contact', {
+      const sheetResponse = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -135,8 +135,13 @@ export default function ContactClient() {
         }),
       })
 
-      // Fire Google Ads conversion before redirecting
-      if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
+      const sheetResult = await sheetResponse.json()
+      if (!sheetResult.success) {
+        console.error('⚠️ Google Sheets write failed:', sheetResult.error)
+      }
+
+      // Fire Google Ads conversion ONLY if Sheet write succeeded
+      if (sheetResult.success && typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
         ;(window as any).gtag('event', 'conversion', {
           send_to: 'AW-17672216220/jQfaCPH1vI8cEJy94upB',
           value: 20.0,
