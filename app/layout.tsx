@@ -3,7 +3,6 @@ import { Fraunces, DM_Sans } from 'next/font/google'
 import { organizationSchema, servicesSchema, reviewSchema } from '@/lib/schema'
 import { websiteSchema } from '@/lib/website-schema'
 import StickyQuoteButton from './components/StickyQuoteButton'
-import FooterEnhanced from './components/FooterEnhanced'
 import Analytics from './components/Analytics'
 import './globals.css'
 
@@ -156,7 +155,6 @@ export default function RootLayout({
       <body className={`${fraunces.variable} ${dmSans.variable} font-sans antialiased`}>
         <Analytics />
         {children}
-        <FooterEnhanced />
         <StickyQuoteButton />
       </body>
     </html>

@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Navigation from '../components/Navigation'
 import Breadcrumbs from '../components/Breadcrumbs'
+import Footer from '../components/Footer'
 import SEOWrapper from '@/app/components/SEOWrapper'
 import { generateMetadata } from '@/lib/seo-utils'
 
@@ -145,6 +146,7 @@ export default function AboutUsPage() {
             </div>
           </section>
         </main>
+        <Footer />
       </div>
     </SEOWrapper>
   )
