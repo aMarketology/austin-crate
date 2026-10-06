@@ -269,11 +269,6 @@ export default function PeterHallAuthorPage() {
                   About Austin Crate &amp; Freight →
                 </Link>
                 <div className="mt-3">
-                  <Link href="/authors/max-deleonardis" className="text-sm text-emerald-600 font-medium hover:underline">
-                    Max DeLeonardis — Marketing Manager →
-                  </Link>
-                </div>
-                <div className="mt-3">
                   <Link href="/blog" className="text-sm text-gray-500 hover:underline text-xs">
                     ← Back to Blog
                   </Link>

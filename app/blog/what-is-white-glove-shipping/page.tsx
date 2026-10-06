@@ -45,12 +45,6 @@ export default function WhiteGloveShippingBlog() {
     author: [
       {
         '@type': 'Person',
-        name: 'Max DeLeonardis',
-        url: 'https://austincrate.com/authors/max-deleonardis',
-        jobTitle: 'Marketing Manager',
-      },
-      {
-        '@type': 'Person',
         name: 'Peter Hall',
         url: 'https://austincrate.com/authors/peter-hall',
         jobTitle: 'Owner & Master Crate Builder',
@@ -89,10 +83,6 @@ export default function WhiteGloveShippingBlog() {
               <span>📅 March 25, 2026</span>
               <span>
                 ✍️{' '}
-                <Link href="/authors/max-deleonardis" className="text-emerald hover:underline">
-                  Max DeLeonardis
-                </Link>{' '}
-                &amp;{' '}
                 <Link href="/authors/peter-hall" className="text-emerald hover:underline">
                   Peter Hall
                 </Link>

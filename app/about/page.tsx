@@ -191,12 +191,12 @@ export default function About() {
                     </div>
                   </div>
                   <p className="text-gray-600 text-sm leading-relaxed flex-1">
-                    Max runs day-to-day freight operations at Austin Crate &amp; Freight — routing shipments, coordinating carriers, managing the crating crew, and keeping complex jobs on time and on budget. He writes with a cost-transparency focus, breaking down freight pricing and logistics for Austin-area businesses and homeowners.
+                    Max manages the Austin Crate website and content — keeping the site accurate, publishing helpful shipping guides, and making sure customers can find the information they need.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
-                    <span className="text-xs bg-sky-50 text-sky-700 font-medium px-2.5 py-1 rounded-full">Freight Logistics</span>
-                    <span className="text-xs bg-sky-50 text-sky-700 font-medium px-2.5 py-1 rounded-full">Equipment Transport</span>
-                    <span className="text-xs bg-sky-50 text-sky-700 font-medium px-2.5 py-1 rounded-full">LTL &amp; FTL Freight</span>
+                    <span className="text-xs bg-sky-50 text-sky-700 font-medium px-2.5 py-1 rounded-full">Content Marketing</span>
+                    <span className="text-xs bg-sky-50 text-sky-700 font-medium px-2.5 py-1 rounded-full">Website Management</span>
+                    <span className="text-xs bg-sky-50 text-sky-700 font-medium px-2.5 py-1 rounded-full">Digital Marketing</span>
                   </div>
                   <div className="mt-6 flex gap-3">
                     <Link

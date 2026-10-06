@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import PakMailPartner from './PakMailPartner'
 
 export default function Footer() {
   const furnitureLinks = [
@@ -34,7 +33,7 @@ export default function Footer() {
 
   const quickLinks = [
     { name: 'Home', href: '/' },
-    { name: 'About Us', href: '/about-us' },
+    { name: 'About Us', href: '/about' },
     { name: 'Our Services', href: '/services' },
     { name: 'Gallery', href: '/gallery' },
     { name: 'Blog', href: '/blog' },
@@ -199,8 +198,6 @@ export default function Footer() {
           </div>
         </div>
 
-        <PakMailPartner />
-
         {/* Service Areas Bar */}
         <div className="py-6 border-t-2 border-grey-200">
           <p className="text-center text-grey-700 font-semibold text-sm mb-3">Proudly Serving Central Texas:</p>
@@ -217,7 +214,7 @@ export default function Footer() {
         <div className="py-6 border-t-2 border-grey-200 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-grey-600 font-medium">
           <p>&copy; 2026 Austin Crate &amp; Freight. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/about-us" className="hover:text-emerald transition">About Us</Link>
+            <Link href="/about" className="hover:text-emerald transition">About Us</Link>
             <Link href="/blog" className="hover:text-emerald transition">Blog</Link>
             <Link href="/contact" className="hover:text-emerald transition">Contact</Link>
           </div>

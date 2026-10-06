@@ -1014,21 +1014,6 @@ export default function HomeClient() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </Link>
-
-                <div className="border-t border-gray-700" />
-
-                <Link href="/authors/max-deleonardis" className="flex items-center gap-4 group">
-                  <div className="w-12 h-12 rounded-full bg-sky-600 flex items-center justify-center text-white font-bold text-lg shrink-0 group-hover:bg-sky-500 transition-colors">
-                    MD
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-bold text-white group-hover:text-sky-300 transition-colors">Max DeLeonardis</p>
-                    <p className="text-sm text-gray-400">Marketing Manager · Content &amp; Growth</p>
-                  </div>
-                  <svg className="w-4 h-4 text-gray-500 group-hover:text-sky-400 transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </Link>
               </div>
 
               <div className="mt-8 pt-5 border-t border-gray-700">
@@ -1090,7 +1075,7 @@ export default function HomeClient() {
               </svg>
               Serving Austin & Surrounding Areas, Texas
             </p>
-          </div>
+                   </div>
         </div>
       </section>
 

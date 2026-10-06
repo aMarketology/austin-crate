@@ -44,9 +44,9 @@ export default function HowToChooseSpecialtyShipping() {
     dateModified: '2026-07-08',
     author: {
       '@type': 'Person',
-      name: 'Max DeLeonardis',
-      url: 'https://austincrate.com/authors/max-deleonardis',
-      jobTitle: 'Marketing Manager',
+      name: 'Peter Hall',
+      url: 'https://austincrate.com/authors/peter-hall',
+      jobTitle: 'Owner & Master Crate Builder',
     },
     publisher: {
       '@type': 'Organization',
@@ -132,8 +132,8 @@ export default function HowToChooseSpecialtyShipping() {
               <span>📅 July 8, 2026</span>
               <span>
                 ✍️{' '}
-                <Link href="/authors/max-deleonardis" className="text-emerald hover:underline">
-                  Max DeLeonardis
+                <Link href="/authors/peter-hall" className="text-emerald hover:underline">
+                  Peter Hall
                 </Link>
               </span>
               <span>🚚 Buyer Guide</span>
