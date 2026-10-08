@@ -21,6 +21,7 @@ export const metadata: Metadata = generateMetadata({
   ogImage: '/IMG_2980.jpg',
 })
 
+const storeUrl = 'https://www.pakmail.com/stores/pak-mail-austin'
 const locationUrl = 'https://www.bing.com/maps?&mepi=0~~Embedded~Address_Link&ty=18&q=Austin%20Crate%20-%20Crate%20and%20Freight%20Specialty%20Shipping%20Made%20Easy&ss=ypid.YN8CDF79F368556811&ppois=30.296634674072266_-97.76797485351562_Austin%20Crate%20-%20Crate%20and%20Freight%20Specialty%20Shipping%20Made%20Easy_YN8CDF79F368556811~&cp=30.296635~-97.767975&v=2&sV=1&FORM=MPSRPL'
 
 export default function AboutUsPage() {
@@ -54,7 +55,7 @@ export default function AboutUsPage() {
                     Call (512) 240-9818
                   </a>
                   <a
-                    href={locationUrl}
+                    href={storeUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center justify-center px-7 py-3.5 bg-white border-2 border-grey-900 text-grey-900 font-semibold hover:bg-grey-900 hover:text-white transition-colors"

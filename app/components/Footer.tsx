@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
+import PakMailPartner from './PakMailPartner'
 
 export default function Footer() {
   const furnitureLinks = [
@@ -33,7 +34,7 @@ export default function Footer() {
 
   const quickLinks = [
     { name: 'Home', href: '/' },
-    { name: 'About Us', href: '/about' },
+    { name: 'About Us', href: '/about-us' },
     { name: 'Our Services', href: '/services' },
     { name: 'Gallery', href: '/gallery' },
     { name: 'Blog', href: '/blog' },
@@ -53,8 +54,10 @@ export default function Footer() {
   return (
     <footer className="bg-grey-50 text-grey-800 border-t-4 border-grey-200">
       <div className="max-w-7xl mx-auto px-4">
+        <PakMailPartner />
+
         {/* Main Footer Content */}
-        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="pb-16 pt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
 
           {/* Company Info */}
           <div>
@@ -212,9 +215,12 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="py-6 border-t-2 border-grey-200 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-grey-600 font-medium">
-          <p>&copy; 2026 Austin Crate &amp; Freight. All rights reserved.</p>
+          <div className="text-center md:text-left space-y-1">
+            <p>&copy; 2026 Austin Crate &amp; Freight. All rights reserved.</p>
+            <p>Austin Crate &amp; Freight is owned and operated by Pak Mail Austin. Pak Mail&reg; and the Pak Mail logo are trademarks of their respective owner and are used with permission.</p>
+          </div>
           <div className="flex gap-6">
-            <Link href="/about" className="hover:text-emerald transition">About Us</Link>
+            <Link href="/about-us" className="hover:text-emerald transition">About Us</Link>
             <Link href="/blog" className="hover:text-emerald transition">Blog</Link>
             <Link href="/contact" className="hover:text-emerald transition">Contact</Link>
           </div>
