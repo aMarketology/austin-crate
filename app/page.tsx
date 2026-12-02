@@ -8,33 +8,6 @@ import Navigation from './components/Navigation'
 import Footer from './components/Footer'
 import { faqSchema } from '@/lib/faq-schema'
 
-// Pak Mail seal pinned to a card corner, tilted 30deg and swaying like an ornament
-function HeroBadge({ className, sizeClass }: { className: string; sizeClass: string }) {
-  return (
-    <motion.div
-      className={`absolute z-[60] ${className}`}
-      initial={{ opacity: 0, y: -40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ type: 'spring', stiffness: 80, damping: 12, delay: 0.9 }}
-    >
-      <motion.div
-        initial={{ rotate: 27 }}
-        animate={{ rotate: [27, 33] }}
-        transition={{ duration: 3.5, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
-      >
-        <Image
-          src="/pakmail-badge.png?v=20261006-2"
-          alt="Pak Mail — Pack It, Ship It, Crate It, Freight It"
-          width={864}
-          height={860}
-          priority
-          className={`h-auto drop-shadow-[0_10px_14px_rgba(17,24,39,0.25)] ${sizeClass}`}
-        />
-      </motion.div>
-    </motion.div>
-  )
-}
-
 export default function Home() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -228,34 +201,47 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-3 px-4 py-2 border border-grey-900 bg-white mb-6">
-              <span className="w-2 h-2 bg-emerald" />
-              <span className="text-xs font-semibold text-grey-800 uppercase tracking-[0.2em]">Austin, Texas</span>
+            <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-emerald/20 bg-white/80 backdrop-blur-sm shadow-sm mb-6">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
+              </span>
+              <span className="text-xs font-semibold text-grey-700 uppercase tracking-[0.2em]">Austin, Texas</span>
             </div>
           </motion.div>
 
-          {/* Headline and tagline card */}
+          {/* Headline */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative bg-white border-2 border-grey-900 rounded-2xl shadow-[4px_4px_0_0_#111827] px-4 pt-14 pb-6 mb-8"
+            className="space-y-1"
           >
-            <HeroBadge className="-top-6 -right-4" sizeClass="w-[91px] sm:w-[104px]" />
-
-            <div className="space-y-1">
-              <h1 className="font-serif text-5xl sm:text-6xl font-bold text-grey-900 tracking-tight leading-[0.95]">
-                Austin Crate
-              </h1>
-              <h2 className="font-serif text-5xl sm:text-6xl font-bold text-emerald leading-[0.95] tracking-tight">
-                &amp; Freight
-              </h2>
-            </div>
-
-            <p className="font-sans text-base sm:text-lg text-grey-600 font-normal leading-relaxed max-w-sm mx-auto px-2 mt-5">
-              White-glove specialty shipping for fine art, designer furniture &amp; medical equipment.
-            </p>
+            <h1 className="font-serif text-5xl sm:text-6xl font-bold text-grey-900 tracking-tight leading-[0.95]">
+              Austin Crate
+            </h1>
+            <h2 className="font-serif text-5xl sm:text-6xl font-bold text-emerald leading-[0.95] tracking-tight">
+              & Freight
+            </h2>
           </motion.div>
+
+          {/* Accent line */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="mx-auto mt-5 mb-4 h-[2px] w-16 bg-emerald/40 rounded-full origin-center"
+          />
+
+          {/* Tagline */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.35 }}
+            className="font-sans text-base sm:text-lg text-grey-600 mb-8 font-normal leading-relaxed max-w-sm mx-auto px-2"
+          >
+            White-glove specialty shipping for fine art, designer furniture &amp; medical equipment.
+          </motion.p>
 
           {/* CTA Buttons */}
           <motion.div
@@ -266,7 +252,7 @@ export default function Home() {
           >
             <a
               href="tel:(512) 240-9818"
-              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-emerald hover:bg-emerald-600 border-2 border-emerald font-semibold text-white text-base shadow-[4px_4px_0_0_#111827] active:shadow-none active:translate-x-1 active:translate-y-1 transition-all"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-emerald hover:bg-emerald-600 rounded-xl font-semibold text-white text-base shadow-lg shadow-emerald/20 hover:shadow-xl hover:shadow-emerald/30 transition-all hover:scale-[1.02] active:scale-95"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -275,7 +261,7 @@ export default function Home() {
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white border-2 border-grey-900 font-semibold text-grey-900 text-base hover:bg-grey-900 hover:text-white transition-all"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white border-2 border-grey-300 hover:border-emerald rounded-xl font-semibold text-grey-800 text-base hover:bg-emerald/5 shadow-sm transition-all hover:scale-[1.02] active:scale-95"
             >
               <span>Get a Free Quote</span>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -296,7 +282,7 @@ export default function Home() {
               { value: '100%', label: 'Fully Insured' },
               { value: '5 ★', label: 'Google Rating' }
             ].map((stat, i) => (
-              <div key={i} className="p-4 bg-white border-2 border-grey-900">
+              <div key={i} className="p-4 bg-white/90 backdrop-blur-sm rounded-2xl border border-grey-200/80 shadow-sm">
                 <div className="text-2xl sm:text-3xl font-bold text-emerald mb-0.5">{stat.value}</div>
                 <div className="text-[10px] sm:text-xs text-grey-500 uppercase tracking-wider font-medium leading-tight">{stat.label}</div>
               </div>
@@ -358,40 +344,57 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="inline-flex items-center gap-3 px-4 py-2 border border-grey-900 bg-white">
-                  <span className="w-2 h-2 bg-emerald" />
-                  <span className="text-xs font-semibold text-grey-800 uppercase tracking-[0.2em]">Austin, Texas</span>
+                <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-emerald/20 bg-white/80 backdrop-blur-sm shadow-sm">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald"></span>
+                  </span>
+                  <span className="text-xs font-semibold text-grey-700 uppercase tracking-[0.2em]">Austin, Texas</span>
                 </div>
               </motion.div>
 
-              {/* Headline, tagline and description card */}
+              {/* Main Headline */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative bg-white border-2 border-grey-900 rounded-2xl shadow-[4px_4px_0_0_#111827] p-6 xl:p-8 space-y-6"
+                className="space-y-1 relative z-50"
               >
-                <HeroBadge className="-top-8 -right-6 xl:-top-10 xl:-right-8" sizeClass="w-[117px] xl:w-[168px]" />
-
-                <div className="space-y-1">
-                  <h1 className="font-serif text-7xl lg:text-[4rem] xl:text-[6rem] font-bold text-grey-900 tracking-tighter leading-[0.9]">
-                    Austin Crate
-                  </h1>
-                  <h2 className="font-serif text-7xl lg:text-[4rem] xl:text-[6rem] font-bold text-emerald leading-[0.9] tracking-tighter">
-                    &amp; Freight
-                  </h2>
-                </div>
-
-                <div className="h-[2px] w-20 bg-emerald" />
-
-                <h3 className="font-sans text-2xl md:text-3xl text-grey-700 font-light leading-snug max-w-md">
-                  Premium Specialty Shipping Powered by Pak Mail Austin
-                </h3>
-
-                <p className="font-sans text-lg text-grey-500 font-normal leading-relaxed max-w-lg">
-                  Expert crating and freight services for fine art, designer furniture, and medical equipment. Museum-quality care, delivered with every shipment.
-                </p>
+                <h1 className="font-serif text-7xl md:text-8xl lg:text-[7rem] font-bold text-grey-900 tracking-tighter leading-[0.9] relative z-50">
+                  Austin Crate
+                </h1>
+                <h2 className="font-serif text-7xl md:text-8xl lg:text-[7rem] font-bold text-emerald leading-[0.9] relative z-50 tracking-tighter">
+                  &amp; Freight
+                </h2>
               </motion.div>
+
+              {/* Accent line */}
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="h-[2px] w-20 bg-emerald/40 rounded-full origin-left"
+              />
+
+              {/* Tagline */}
+              <motion.h3
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.35 }}
+                className="font-sans text-2xl md:text-3xl text-grey-700 font-light leading-snug max-w-xl"
+              >
+                White-Glove Specialty Shipping for Your Most Valuable Assets
+              </motion.h3>
+
+              {/* Description */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                className="font-sans text-lg text-grey-500 font-normal leading-relaxed max-w-lg"
+              >
+                Expert crating and freight services for fine art, designer furniture, and medical equipment. Museum-quality care, delivered with every shipment.
+              </motion.p>
 
               {/* CTA Buttons Row */}
               <motion.div
@@ -402,7 +405,7 @@ export default function Home() {
               >
                 <a
                   href="tel:(512) 240-9818"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald border-2 border-emerald font-semibold text-white hover:bg-emerald-600 hover:border-emerald-600 shadow-[4px_4px_0_0_#111827] hover:shadow-[2px_2px_0_0_#111827] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-200"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-xl font-semibold text-white hover:bg-emerald-600 shadow-lg shadow-emerald/20 hover:shadow-xl hover:shadow-emerald/30 transition-all duration-300 hover:scale-[1.02]"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -412,7 +415,7 @@ export default function Home() {
                 
                 <Link
                   href="/services"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white border-2 border-grey-900 font-semibold text-grey-900 hover:bg-grey-900 hover:text-white transition-all duration-200"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white border-2 border-grey-300 hover:border-emerald rounded-xl font-semibold text-grey-800 hover:text-emerald hover:bg-emerald/5 shadow-sm transition-all duration-300 hover:scale-[1.02]"
                 >
                   Our Services
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -461,7 +464,7 @@ export default function Home() {
               >
                 {/* Featured Image - Furniture Transport */}
                 <Link href="/services/furniture" className="block">
-                  <div className="relative h-52 overflow-hidden border-2 border-grey-900 bg-white hover:border-emerald transition-colors cursor-pointer">
+                  <div className="relative h-52 rounded-2xl overflow-hidden border-2 border-grey-200 shadow-lg bg-white hover:border-emerald transition-all hover:scale-[1.02] cursor-pointer">
                     <Image
                       src="/2.jpg"
                       alt="Furniture Shipping and Crating Austin TX - White Glove Transport"
@@ -480,7 +483,7 @@ export default function Home() {
                 {/* Two Column Grid */}
                 <div className="grid grid-cols-2 gap-4">
                   <Link href="/services/fine-art" className="block">
-                    <div className="relative h-32 overflow-hidden border-2 border-grey-900 bg-white hover:border-emerald transition-colors cursor-pointer">
+                    <div className="relative h-32 rounded-xl overflow-hidden border border-grey-200 shadow-md bg-white hover:border-emerald transition-all hover:scale-[1.02] cursor-pointer">
                       <Image
                         src="/1.jpg"
                         alt="Fine Art Crating and Shipping Austin TX - Museum Quality Transport"
@@ -498,7 +501,7 @@ export default function Home() {
                     </div>
                   </Link>
                   <Link href="/services/medical-equipment" className="block">
-                    <div className="relative h-32 overflow-hidden border-2 border-grey-900 bg-white hover:border-emerald transition-colors cursor-pointer">
+                    <div className="relative h-32 rounded-xl overflow-hidden border border-grey-200 shadow-md bg-white hover:border-emerald transition-all hover:scale-[1.02] cursor-pointer">
                       <Image
                         src="/3.jpg"
                         alt="Medical Equipment Shipping Austin TX - Compliant Device Crating and Transport"
@@ -519,7 +522,7 @@ export default function Home() {
 
                 {/* General Shipping Box */}
                 <Link href="/services/shipping-and-crating" className="block">
-                  <div className="relative h-32 overflow-hidden border-2 border-grey-900 bg-white mt-4 hover:border-emerald transition-colors cursor-pointer">
+                  <div className="relative h-32 rounded-xl overflow-hidden border border-grey-200 shadow-md bg-white mt-4 hover:border-emerald transition-all hover:scale-[1.02] cursor-pointer">
                   <Image
                     src="/IMG_4446_1703172460423.jpg"
                     alt="Specialty Shipping and Custom Crating Austin TX"
@@ -539,15 +542,15 @@ export default function Home() {
 
                 {/* Stats Row */}
                 <div className="pt-3 grid grid-cols-3 gap-3">
-                  <div className="p-3 bg-white border-2 border-grey-900 text-center">
+                  <div className="p-3 rounded-xl bg-white/90 backdrop-blur-sm border border-grey-200/80 text-center shadow-sm">
                     <div className="text-2xl font-bold text-emerald">15+</div>
                     <div className="text-[10px] text-grey-500 font-medium uppercase tracking-wider">Years</div>
                   </div>
-                  <div className="p-3 bg-white border-2 border-grey-900 text-center">
+                  <div className="p-3 rounded-xl bg-white/90 backdrop-blur-sm border border-grey-200/80 text-center shadow-sm">
                     <div className="text-2xl font-bold text-emerald">100%</div>
                     <div className="text-[10px] text-grey-500 font-medium uppercase tracking-wider">Insured</div>
                   </div>
-                  <div className="p-3 bg-white border-2 border-grey-900 text-center">
+                  <div className="p-3 rounded-xl bg-white/90 backdrop-blur-sm border border-grey-200/80 text-center shadow-sm">
                     <div className="text-2xl font-bold text-emerald">5 ★</div>
                     <div className="text-[10px] text-grey-500 font-medium uppercase tracking-wider">Rated</div>
                   </div>
@@ -568,10 +571,13 @@ export default function Home() {
               <span className="text-[10px] md:text-xs font-semibold text-grey-800 uppercase tracking-widest">Austin's Premier Specialty Shipping</span>
             </div>
             <h2 className="font-serif text-3xl md:text-5xl lg:text-7xl font-bold text-grey-900 mb-2 md:mb-4 tracking-tight">
-              Austin Crate a Pak Mail Company
+              Why Choose <span className="text-emerald">Austin Crate</span>
             </h2>
+            <h3 className="font-serif text-xl md:text-2xl lg:text-4xl font-semibold text-grey-700 mb-3 md:mb-6 tracking-tight">
+              Premium Shipping for Every Need
+            </h3>
             <p className="font-sans text-sm md:text-base lg:text-xl text-grey-600 max-w-3xl mx-auto leading-relaxed font-light">
-              Austin Crate specializes in custom crating and freight for fine art, designer furniture, medical equipment, heavy items, and one-of-a-kind pieces. As a Pak Mail company, we build the right protection around every shipment, then coordinate reliable transport across Austin and nationwide.
+              Austin Crate provides white-glove specialty shipping services for fine art, designer furniture, and medical equipment. Our expert team combines meticulous handling with cutting-edge logistics to ensure your most precious items arrive safely.
             </p>
           </div>
 

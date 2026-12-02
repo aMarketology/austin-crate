@@ -47,8 +47,8 @@ export default function SafeVaultMovingAustin() {
     author: [
       {
         '@type': 'Person',
-        name: 'Peter Hall',
-        url: 'https://austincrate.com/authors/peter-hall',
+        name: 'Stephen Hult',
+        url: 'https://austincrate.com/authors/stephen-hult',
         jobTitle: 'Owner',
       },
     ],
@@ -144,8 +144,8 @@ export default function SafeVaultMovingAustin() {
               <span>📅 May 21, 2026</span>
               <span>
                 ✍️{' '}
-                <Link href="/authors/peter-hall" className="text-emerald hover:underline">
-                  Peter Hall
+                <Link href="/authors/stephen-hult" className="text-emerald hover:underline">
+                  Stephen Hult
                 </Link>
               </span>
               <span>🔐 Safe &amp; Vault Moving</span>

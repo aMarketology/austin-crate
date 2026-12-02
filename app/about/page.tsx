@@ -8,13 +8,12 @@ import { generateMetadata } from '@/lib/seo-utils'
 import SEOWrapper from '@/app/components/SEOWrapper'
 
 export const metadata: Metadata = generateMetadata({
-  title: 'About Austin Crate & Freight | Meet the Team — Peter Hall & Max DeLeonardis',
+  title: 'About Austin Crate & Freight | Meet Stephen Hult',
   description:
-    'Meet the team behind Austin Crate & Freight — Peter Hall (Founder & Master Crate Builder) and Max DeLeonardis (Marketing Manager). Central Texas\'s premier white-glove specialty shipping company since 2010.',
+    'Meet Stephen Hult, Owner & Master Crate Builder at Austin Crate & Freight. Central Texas\'s premier white-glove specialty shipping company since 2010.',
   keywords: [
     'about Austin Crate & Freight',
-    'Peter Hall Austin Crate',
-    'Max DeLeonardis Austin Crate',
+    'Stephen Hult Austin Crate',
     'specialty shipping Austin TX team',
     'white glove movers Austin founders',
   ],
@@ -37,15 +36,9 @@ const organizationSchema = {
   employee: [
     {
       '@type': 'Person',
-      name: 'Peter Hall',
+      name: 'Stephen Hult',
       jobTitle: 'Owner & Master Crate Builder',
-      url: 'https://austincrate.com/authors/peter-hall',
-    },
-    {
-      '@type': 'Person',
-      name: 'Max DeLeonardis',
-      jobTitle: 'Marketing Manager',
-      url: 'https://austincrate.com/authors/max-deleonardis',
+      url: 'https://austincrate.com/authors/stephen-hult',
     },
   ],
   description:
@@ -142,21 +135,21 @@ export default function About() {
                 Every article on the Austin Crate blog is written by the same people who pack and ship your items — experts with real, hands-on experience.
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 max-w-2xl gap-8">
 
-                {/* Peter Hall */}
+                {/* Stephen Hult */}
                 <div className="bg-gray-50 rounded-2xl border border-gray-100 p-8 flex flex-col">
                   <div className="flex items-center gap-4 mb-5">
                     <div className="w-16 h-16 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-2xl shrink-0">
-                      PH
+                      SH
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-gray-900">Peter Hall</h3>
+                      <h3 className="text-xl font-bold text-gray-900">Stephen Hult</h3>
                       <p className="text-emerald-600 text-sm font-medium">Owner &amp; Master Crate Builder</p>
                     </div>
                   </div>
                   <p className="text-gray-600 text-sm leading-relaxed flex-1">
-                    Peter founded Austin Crate &amp; Freight in 2010 after nearly a decade in logistics and museum artifact transport. He personally oversees custom-crate builds for fine art, antiques, heavy safes, and medical equipment — and writes about the craft from firsthand field experience. 15+ years specialty freight expertise.
+                    Stephen leads Austin Crate &amp; Freight with over 15 years of hands-on experience in specialty logistics, custom crating, and museum-grade transport. He personally oversees custom-crate builds for fine art, antiques, heavy safes, and medical equipment — and writes about the craft from firsthand field experience.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     <span className="text-xs bg-emerald-50 text-emerald-700 font-medium px-2.5 py-1 rounded-full">Custom Crating</span>
@@ -165,7 +158,7 @@ export default function About() {
                   </div>
                   <div className="mt-6 flex gap-3">
                     <Link
-                      href="/authors/peter-hall"
+                      href="/authors/stephen-hult"
                       className="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition-colors"
                     >
                       Full Profile →
@@ -173,41 +166,6 @@ export default function About() {
                     <Link
                       href="/blog"
                       className="flex-1 text-center border border-emerald-200 text-emerald-600 hover:bg-emerald-50 text-sm font-semibold py-2.5 px-4 rounded-lg transition-colors"
-                    >
-                      Read Articles
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Max DeLeonardis */}
-                <div className="bg-gray-50 rounded-2xl border border-gray-100 p-8 flex flex-col">
-                  <div className="flex items-center gap-4 mb-5">
-                    <div className="w-16 h-16 rounded-full bg-sky-600 flex items-center justify-center text-white font-bold text-2xl shrink-0">
-                      MD
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-900">Max DeLeonardis</h3>
-                      <p className="text-sky-600 text-sm font-medium">Marketing Manager</p>
-                    </div>
-                  </div>
-                  <p className="text-gray-600 text-sm leading-relaxed flex-1">
-                    Max manages the Austin Crate website and content — keeping the site accurate, publishing helpful shipping guides, and making sure customers can find the information they need.
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    <span className="text-xs bg-sky-50 text-sky-700 font-medium px-2.5 py-1 rounded-full">Content Marketing</span>
-                    <span className="text-xs bg-sky-50 text-sky-700 font-medium px-2.5 py-1 rounded-full">Website Management</span>
-                    <span className="text-xs bg-sky-50 text-sky-700 font-medium px-2.5 py-1 rounded-full">Digital Marketing</span>
-                  </div>
-                  <div className="mt-6 flex gap-3">
-                    <Link
-                      href="/authors/max-deleonardis"
-                      className="flex-1 text-center bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition-colors"
-                    >
-                      Full Profile →
-                    </Link>
-                    <Link
-                      href="/blog"
-                      className="flex-1 text-center border border-sky-200 text-sky-600 hover:bg-sky-50 text-sm font-semibold py-2.5 px-4 rounded-lg transition-colors"
                     >
                       Read Articles
                     </Link>

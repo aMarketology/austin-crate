@@ -5,7 +5,7 @@ import Link from 'next/link'
  * Renders inside the article prose area (use "not-prose" wrapper).
  *
  * Props:
- *   name        – Display name (e.g. "Peter Hall")
+ *   name        – Display name (e.g. "Stephen Hult")
  *   title       – Job title (e.g. "Owner & Master Crate Builder")
  *   bio         – 1–2 sentence expertise statement
  *   authorUrl   – Link to /authors/[slug] page

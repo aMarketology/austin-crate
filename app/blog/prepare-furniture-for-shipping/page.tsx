@@ -44,8 +44,8 @@ export default function PrepareFurnitureForShipping() {
     dateModified: '2026-06-24',
     author: {
       '@type': 'Person',
-      name: 'Peter Hall',
-      url: 'https://austincrate.com/authors/peter-hall',
+      name: 'Stephen Hult',
+      url: 'https://austincrate.com/authors/stephen-hult',
       jobTitle: 'Owner & Master Crate Builder',
     },
     publisher: {
@@ -132,8 +132,8 @@ export default function PrepareFurnitureForShipping() {
               <span>📅 June 24, 2026</span>
               <span>
                 ✍️{' '}
-                <Link href="/authors/peter-hall" className="text-emerald hover:underline">
-                  Peter Hall
+                <Link href="/authors/stephen-hult" className="text-emerald hover:underline">
+                  Stephen Hult
                 </Link>
               </span>
               <span>🛋️ How-To Guide</span>

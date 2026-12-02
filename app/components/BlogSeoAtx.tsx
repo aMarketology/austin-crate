@@ -11,7 +11,7 @@ import AuthorCard from '@/app/components/AuthorCard'
  *   date         - Human-readable publish date (e.g. "March 25, 2026")
  *   isoDate      - ISO 8601 date for structured data (e.g. "2026-03-25")
  *   author       - Author display name (defaults to "Austin Crate & Freight")
- *   authorUrl    - URL to the author profile page (e.g. "/authors/peter-hall")
+ *   authorUrl    - URL to the author profile page (e.g. "/authors/stephen-hult")
  *   authorTitle  - Author job title shown in the byline
  *   category     - Article category badge (e.g. "Shipping Guide")
  *   readTime     - Estimated read time (e.g. "5 min read")
