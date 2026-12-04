@@ -5,22 +5,22 @@ import Footer from '@/app/components/Footer'
 import SEOWrapper from '@/app/components/SEOWrapper'
 import Breadcrumbs from '@/app/components/Breadcrumbs'
 
-const SLUG = '/authors/stephen-hult'
+const SLUG = '/authors/peter-hall'
 
 export const metadata: Metadata = {
-  title: 'Stephen Hult — Owner & Master Crate Builder | Austin Crate & Freight',
+  title: 'Peter Hall — Owner & Master Crate Builder | Austin Crate & Freight',
   description:
-    'Stephen Hult is the owner of Austin Crate & Freight. With over 15 years building custom crates and shipping high-value freight across Texas, Stephen writes about specialty shipping, fine-art crating, and white-glove logistics.',
+    'Peter Hall is the founder and owner of Austin Crate & Freight. With over 15 years building custom crates and shipping high-value freight across Texas, Peter writes about specialty shipping, fine-art crating, and white-glove logistics.',
   alternates: { canonical: `https://austincrate.com${SLUG}` },
   openGraph: {
     type: 'profile',
-    title: 'Stephen Hult — Owner & Master Crate Builder | Austin Crate & Freight',
+    title: 'Peter Hall — Owner & Master Crate Builder | Austin Crate & Freight',
     description:
-      'Owner of Austin Crate & Freight. 15+ years building custom crates and moving high-value freight across Central Texas.',
+      'Founder of Austin Crate & Freight. 15+ years building custom crates and moving high-value freight across Central Texas.',
     url: `https://austincrate.com${SLUG}`,
   },
   keywords: [
-    'Stephen Hult Austin Crate',
+    'Peter Hall Austin Crate',
     'Austin Crate owner',
     'specialty shipping expert Austin TX',
     'custom crating Austin Texas',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const authorSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Stephen Hult',
+  name: 'Peter Hall',
   url: `https://austincrate.com${SLUG}`,
   jobTitle: 'Owner & Master Crate Builder',
   worksFor: {
@@ -40,7 +40,7 @@ const authorSchema = {
     url: 'https://austincrate.com',
   },
   description:
-    'Owner of Austin Crate & Freight with over 15 years of experience in custom crating, fine-art shipping, and white-glove specialty freight in Central Texas.',
+    'Founder and owner of Austin Crate & Freight with over 15 years of experience in custom crating, fine-art shipping, and white-glove specialty freight in Central Texas.',
   knowsAbout: [
     'Custom crating',
     'White-glove shipping',
@@ -58,7 +58,7 @@ const authorSchema = {
   },
 }
 
-const STEPHEN_ARTICLES = [
+const PETER_ARTICLES = [
   {
     title: 'Safe & Vault Moving in Austin, TX: What It Actually Takes (2026 Guide)',
     href: '/blog/safe-vault-moving-austin',
@@ -101,7 +101,7 @@ const STEPHEN_ARTICLES = [
   },
 ]
 
-export default function StephenHultAuthorPage() {
+export default function PeterHallAuthorPage() {
   return (
     <SEOWrapper slug={SLUG}>
       <script
@@ -117,19 +117,19 @@ export default function StephenHultAuthorPage() {
           <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center sm:items-start gap-8">
             {/* Avatar */}
             <div className="w-28 h-28 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-4xl shrink-0 ring-4 ring-emerald-500/30">
-              SH
+              PH
             </div>
             {/* Info */}
             <div>
               <p className="text-emerald-400 text-sm font-semibold uppercase tracking-widest mb-1">
                 Author &amp; Industry Expert
               </p>
-              <h1 className="text-4xl md:text-5xl font-bold mb-2">Stephen Hult</h1>
+              <h1 className="text-4xl md:text-5xl font-bold mb-2">Peter Hall</h1>
               <p className="text-emerald-300 font-medium text-lg mb-4">
                 Owner &amp; Master Crate Builder · Austin Crate &amp; Freight
               </p>
               <p className="text-gray-300 leading-relaxed max-w-2xl">
-                Stephen leads Austin Crate &amp; Freight with over 15 years of hands-on experience in specialty logistics, custom crating, and museum-grade transport. He personally oversees custom-crate builds for fine art, antiques, heavy safes, and sensitive medical equipment — and writes about the craft from firsthand field experience.
+                Peter founded Austin Crate &amp; Freight in 2010 after spending nearly a decade in logistics and museum artifact transport. He personally oversees custom-crate builds for fine art, antiques, heavy safes, and sensitive medical equipment — and writes about the craft from firsthand field experience.
               </p>
               <div className="flex flex-wrap gap-3 mt-5">
                 <span className="bg-gray-700 text-gray-300 text-xs font-medium px-3 py-1 rounded-full">15+ Years Experience</span>
@@ -150,16 +150,16 @@ export default function StephenHultAuthorPage() {
 
               {/* Bio */}
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-                <h2 className="text-2xl font-bold text-gray-900 mb-4">About Stephen</h2>
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">About Peter</h2>
                 <div className="prose prose-gray max-w-none">
                   <p>
-                    Stephen Hult leads Austin Crate &amp; Freight with a commitment to treating every shipment like it belongs in a museum. What began in 2010 as a custom-crating shop serving local art galleries has grown into Central Texas&apos;s go-to specialty freight company for high-value, irreplaceable, or unusually shaped items.
+                    Peter Hall started Austin Crate &amp; Freight in 2010 with one truck, a table saw, and a commitment to treating every shipment like it belonged in a museum. What began as a small custom-crating shop serving local art galleries quickly grew into Central Texas's go-to specialty freight company for high-value, irreplaceable, or unusually shaped items.
                   </p>
                   <p>
-                    Over 15+ years, Stephen and his team have shipped everything from a 1,400-pound bank vault to a priceless 19th-century oil painting to a neurosurgical robot destined for a Round Rock hospital. His hands-on background means he doesn&apos;t just write <em>about</em> shipping — he builds the crates himself and rides along on jobs that demand it.
+                    Over 15 years, Peter and his team have shipped everything from a 1,400-pound bank vault to a priceless 19th-century oil painting to a neurosurgical robot destined for a Round Rock hospital. His hands-on background means he doesn't just write <em>about</em> shipping — he builds the crates himself and rides along on jobs that demand it.
                   </p>
                   <p>
-                    On the Austin Crate blog, Stephen focuses on practical, field-tested guidance: what moves require custom crating, when standard freight falls short, how to evaluate specialty shippers, and the real costs behind white-glove service. His goal is to give Austin homeowners, collectors, interior designers, and business owners the information they need to ship confidently.
+                    On the Austin Crate blog, Peter focuses on practical, field-tested guidance: what moves require custom crating, when standard freight falls short, how to evaluate specialty shippers, and the real costs behind white-glove service. His goal is to give Austin homeowners, collectors, interior designers, and business owners the information they need to ship confidently.
                   </p>
 
                   <h3>Areas of Expertise</h3>
@@ -175,9 +175,9 @@ export default function StephenHultAuthorPage() {
 
                   <h3>Credentials &amp; Background</h3>
                   <ul>
-                    <li>Owner, Austin Crate &amp; Freight (est. 2010)</li>
+                    <li>Founder &amp; Owner, Austin Crate &amp; Freight (est. 2010)</li>
                     <li>15+ years specialty freight &amp; custom crating</li>
-                    <li>Experience in museum artifact transport, gallery logistics, and commercial warehousing</li>
+                    <li>Prior experience: museum artifact transport, gallery logistics, commercial warehousing</li>
                     <li>Austin, TX based — serves Round Rock, Cedar Park, Georgetown, and beyond</li>
                   </ul>
                 </div>
@@ -185,9 +185,9 @@ export default function StephenHultAuthorPage() {
 
               {/* Articles */}
               <div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-5">Articles by Stephen Hult</h2>
+                <h2 className="text-2xl font-bold text-gray-900 mb-5">Articles by Peter Hall</h2>
                 <div className="space-y-5">
-                  {STEPHEN_ARTICLES.map((art) => (
+                  {PETER_ARTICLES.map((art) => (
                     <Link
                       key={art.href}
                       href={art.href}
@@ -244,7 +244,7 @@ export default function StephenHultAuthorPage() {
 
               {/* CTA */}
               <div className="bg-gradient-to-br from-gray-900 to-gray-800 text-white rounded-2xl p-6">
-                <h2 className="text-base font-bold mb-2">Talk to Stephen&apos;s Team</h2>
+                <h2 className="text-base font-bold mb-2">Talk to Peter's Team</h2>
                 <p className="text-gray-300 text-sm mb-4 leading-relaxed">
                   Get a free quote for custom crating, white-glove collection, or specialty freight anywhere in Central Texas.
                 </p>

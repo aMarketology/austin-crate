@@ -45,8 +45,8 @@ export default function WhiteGloveShippingBlog() {
     author: [
       {
         '@type': 'Person',
-        name: 'Stephen Hult',
-        url: 'https://austincrate.com/authors/stephen-hult',
+        name: 'Peter Hall',
+        url: 'https://austincrate.com/authors/peter-hall',
         jobTitle: 'Owner & Master Crate Builder',
       },
     ],
@@ -83,8 +83,8 @@ export default function WhiteGloveShippingBlog() {
               <span>📅 March 25, 2026</span>
               <span>
                 ✍️{' '}
-                <Link href="/authors/stephen-hult" className="text-emerald hover:underline">
-                  Stephen Hult
+                <Link href="/authors/peter-hall" className="text-emerald hover:underline">
+                  Peter Hall
                 </Link>
               </span>
               <span>🚚 Shipping Guide</span>

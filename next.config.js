@@ -19,26 +19,6 @@ const nextConfig = {
     ],
   },
 
-  async redirects() {
-    return [
-      {
-        source: '/authors/max-deleonardis',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/authors/max-deleonardis/:path*',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/authors/peter-hall',
-        destination: '/authors/stephen-hult',
-        permanent: true,
-      },
-    ]
-  },
-
   async headers() {
     return [
       {

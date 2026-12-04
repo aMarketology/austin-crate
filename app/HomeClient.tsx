@@ -917,7 +917,7 @@ export default function HomeClient() {
               Austin Crate &amp; Freight <span className="text-emerald">in Action</span>
             </h2>
             <p className="text-grey-500 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-              Every crate is hand-built by Stephen Hult and his crew at 3112 Windsor Rd, Austin, TX. These are real photos from real jobs across Central Texas.
+              Every crate is hand-built by Peter Hall and his crew at 3112 Windsor Rd, Austin, TX. These are real photos from real jobs across Central Texas.
             </p>
           </div>
 
@@ -974,7 +974,7 @@ export default function HomeClient() {
               </div>
 
               <blockquote className="text-gray-700 leading-relaxed text-base italic mb-5">
-                "Austin Crate &amp; Freight is exactly what you need when you have something truly irreplaceable to ship. Stephen and his team built a custom crate that protected our piece perfectly — arrived without a scratch. Professional, communicative, and priced fairly. Will use again without question."
+                "Austin Crate &amp; Freight is exactly what you need when you have something truly irreplaceable to ship. Peter and his team built a custom crate that protected our piece perfectly — arrived without a scratch. Professional, communicative, and priced fairly. Will use again without question."
               </blockquote>
 
               <div className="flex items-center gap-3">
@@ -1002,12 +1002,12 @@ export default function HomeClient() {
               <h3 className="text-2xl font-bold mb-6">Meet the Team</h3>
 
               <div className="space-y-5">
-                <Link href="/authors/stephen-hult" className="flex items-center gap-4 group">
+                <Link href="/authors/peter-hall" className="flex items-center gap-4 group">
                   <div className="w-12 h-12 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-lg shrink-0 group-hover:bg-emerald-500 transition-colors">
-                    SH
+                    PH
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-bold text-white group-hover:text-emerald-300 transition-colors">Stephen Hult</p>
+                    <p className="font-bold text-white group-hover:text-emerald-300 transition-colors">Peter Hall</p>
                     <p className="text-sm text-gray-400">Owner &amp; Master Crate Builder · 15+ years</p>
                   </div>
                   <svg className="w-4 h-4 text-gray-500 group-hover:text-emerald-400 transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

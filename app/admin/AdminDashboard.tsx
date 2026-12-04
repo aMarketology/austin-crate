@@ -63,7 +63,7 @@ We documented condition before crating — those photos are attached.
 
 If anything looks off, call us immediately at (512) 240-9818.
 
-— Stephen & the Austin Crate team`,
+— Peter & the Austin Crate team`,
   },
   {
     id: 'review',
@@ -81,7 +81,7 @@ Use your referral code [CODE] for $50 off your next shipment — and anyone you 
 
 Thanks for trusting us with something valuable.
 
-— Stephen Hult, Austin Crate & Freight
+— Peter Hall, Austin Crate & Freight
 (512) 240-9818`,
   },
   {
