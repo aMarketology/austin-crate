@@ -1,4 +1,6 @@
-﻿const GA4_ID = 'G-8G3X2DX8L2'
+import PhoneClickTracker from './PhoneClickTracker'
+
+const GA4_ID = 'G-8G3X2DX8L2'
 const AW_TAG_ID = 'AW-17672216220'
 
 /**
@@ -26,6 +28,7 @@ export default function Analytics() {
           `,
         }}
       />
+      <PhoneClickTracker />
     </>
   )
 }

@@ -5,6 +5,26 @@ Use this checklist to ensure everything is ready before going live.
 
 ---
 
+## 🚀 Growth & Conversion Roadmap (Next Steps — Reverse-Order Execution)
+
+1. **Phase 1 — Paid Ads & Conversion Upgrades**
+   - [x] Verify GA4 `generate_lead`, Google Ads conversion (`AW-17672216220/jQfaCPH1vI8cEJy94upB`), `tel:` click tracking (`phone_call_click`), and `/thank-you` flow
+   - [x] Align `PAID-ADS-PLAN.md` copy (remove `"pickup"` wording, add new landing pages)
+   - [x] Build reusable `ServiceQuoteForm` component for inline lead capture on service landing pages
+2. **Phase 2 — High-Ticket Item Pages (`heavy-items` & `fine-art`)**
+   - [x] `/services/heavy-items/piano-shipping`
+   - [x] `/services/heavy-items/safe-vault-moving`
+   - [x] `/services/fine-art/chandelier-mirror-crating`
+   - [x] `/services/heavy-items/auto-parts-engine-crating`
+3. **Phase 3 — Customer-Journey Service Pages (High Intent + Repeat B2B)**
+   - [x] `/services/interior-designer-freight-receiving`
+   - [x] `/services/estate-auction-shipping`
+   - [x] `/services/marketplace-freight-shipping`
+   - [x] `/services/ispm-15-export-crating`
+   - [x] `/services/commercial-equipment-crating`
+
+---
+
 ## 🔧 Pre-Launch Setup
 
 ### Environment Variables

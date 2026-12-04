@@ -1,4 +1,4 @@
-﻿import Navigation from '../../components/Navigation'
+import Navigation from '../../components/Navigation'
 import Footer from '../../components/Footer'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import Link from 'next/link'
@@ -673,6 +673,9 @@ export default function HeavyItemsShipping() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {[
                 { href: '/services/heavy-items/pool-table-shipping', title: 'Pool Table Shipping', desc: 'Slate disassembly, felt protection, and custom crating for all pool table sizes in Austin.' },
+                { href: '/services/heavy-items/piano-shipping', title: 'Piano Shipping & Crating', desc: 'Uprights, baby grands, and concert grands protected with custom skid boards and insured freight.' },
+                { href: '/services/heavy-items/safe-vault-moving', title: 'Safe & Gun Vault Moving', desc: 'Reinforced 4x4 skids, discreet enclosed crating, and heavy rigging for 300–3,000+ lb safes.' },
+                { href: '/services/heavy-items/auto-parts-engine-crating', title: 'Engines & Auto Parts Crating', desc: 'Oil-contained, bolted wood cradles for crate engines, transmissions, and classic car panels.' },
                 { href: '/services/heavy-items/motorcycle-crating', title: 'Motorcycle Crating', desc: 'Drain, secure, crate, and ship motorcycles and powersport vehicles nationwide.' },
                 { href: '/services/heavy-items/heavy-equipment-austin', title: 'Heavy Equipment Austin', desc: 'Generators, compressors, industrial machines, and construction equipment transport.' },
                 { href: '/services/shipping-and-crating/machinery-manufacturing-equipment', title: 'Machinery & Mfg Equipment', desc: 'CNC machines, lathes, presses, and precision manufacturing equipment crating.' },

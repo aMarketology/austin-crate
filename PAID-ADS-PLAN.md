@@ -3,8 +3,8 @@
 
 > **Purpose:** Send paid search traffic to each specific service sub-page, matching the searcher's exact request to the exact landing page. Every dollar goes toward bottom-of-funnel buyers — not awareness traffic.
 >
-> **Phone:** (512) 240-9818 · **Conversion page:** `/contact`
-> **Last updated:** April 7, 2026
+> **Phone:** (512) 240-9818 · **Conversion page:** `/thank-you` (via `/contact` and inline service-page quote forms)
+> **Last updated:** December 4, 2026
 
 ---
 
@@ -34,20 +34,20 @@
 
 ---
 
-## Conversion Tracking Setup (Do This First)
+## Conversion Tracking Setup (Verified in Codebase)
 
-Before spending a dollar, set up:
-1. **Google Ads → GA4 import** — import the `generate_lead` event as a conversion
-2. **Call tracking** — import the `tel:` click event OR use CallRail with a Google Ads forwarding number
-3. **Thank-you page** — fire conversion on `/thank-you` after form submission
-4. **Target CPA goal** — aim for $40–$80 cost-per-lead (specialty shipping closes at 40–60%, so $80 lead cost = ~$160–$200 customer acquisition cost on a $300–$600 job)
+1. **GA4 + Google Ads tag (`app/components/Analytics.tsx`)** — configured for `G-8G3X2DX8L2` and `AW-17672216220`
+2. **Form lead tracking (`ContactClient.tsx` & `ServiceQuoteForm.tsx`)** — fires GA4 `generate_lead` AND Google Ads conversion `AW-17672216220/jQfaCPH1vI8cEJy94upB` on successful `/api/contact` submission
+3. **Phone call tracking (`PhoneClickTracker.tsx`)** — fires GA4 `phone_call_click` on every `tel:` link click across the site
+4. **Thank-you page (`/thank-you`)** — `noindex` confirmation page reached after every quote submission
+5. **Target CPA goal** — aim for $40–$80 cost-per-lead (specialty shipping closes at 40–60%, so $80 lead cost = ~$160–$200 customer acquisition cost on a $300–$600 job)
 
 ---
 
 ## CAMPAIGN 1: Heavy Items
 
-**Landing pages:** `/services/heavy-items` and its sub-pages
-**Goal:** Capture people needing pickup/crating/shipping of heavy, oversized, or awkward single items
+**Landing pages:** `/services/heavy-items` and its sub-pages (including `/piano-shipping`, `/safe-vault-moving`, `/auto-parts-engine-crating`)
+**Goal:** Capture people needing crating, collection, and freight shipping of heavy, oversized, or awkward single items
 
 ### Ad Group 1A — General Heavy Item Shipping
 **Landing page:** `austincrate.com/services/heavy-items`
@@ -55,20 +55,20 @@ Before spending a dollar, set up:
 | Keyword | Match Type |
 |---|---|
 | "heavy item shipping Austin TX" | Phrase |
-| "heavy item pickup Austin" | Phrase |
+| "heavy item crating Austin" | Phrase |
 | "heavy package delivery Austin" | Phrase |
 | [heavy item shipping Austin] | Exact |
-| [heavy freight pickup Austin TX] | Exact |
+| [heavy freight shipping Austin TX] | Exact |
 | "ship heavy items Austin" | Phrase |
 | "large item shipping Austin Texas" | Phrase |
 
 **Ad Headlines (rotate 3):**
-- `Heavy Item Shipping · Austin TX` / `Same-Week Pickup Available` / `Free Quote: (512) 240-9818`
+- `Heavy Item Shipping · Austin TX` / `Same-Week Service Available` / `Free Quote: (512) 240-9818`
 - `Can't Fit It in a Box?` / `We Crate & Ship Heavy Items` / `Serving All of Austin Metro`
-- `Heavy Package Pickup Austin` / `Custom Crating Included` / `Get a Fast Free Quote`
+- `Heavy Freight Crating Austin` / `Custom Crating Included` / `Get a Fast Free Quote`
 
 **Ad description:**
-> Specialty pickup & crating for items over 50 lbs. Furniture, equipment, palletized freight. Insured, white-glove service. Call or quote online.
+> Specialty crating & white-glove freight for items over 50 lbs. Furniture, equipment, palletized freight. Insured service. Call or quote online.
 
 ---
 
@@ -507,7 +507,7 @@ Before spending a dollar, set up:
 ## CAMPAIGN 6: Location-Based
 
 **Landing pages:** Location pages + service pages with city modifier
-**Goal:** Searchers in Austin suburbs who want LOCAL pickup service
+**Goal:** Searchers in Austin suburbs who want LOCAL crating and specialty shipping service
 
 ### Ad Group 6A — Austin (Broad)
 **Landing page:** `austincrate.com/services/heavy-items` or homepage
@@ -528,7 +528,7 @@ Before spending a dollar, set up:
 | Keyword | Match Type |
 |---|---|
 | "shipping Round Rock TX" | Phrase |
-| "heavy item pickup Round Rock" | Phrase |
+| "heavy item shipping Round Rock" | Phrase |
 | "crating company Round Rock Texas" | Phrase |
 | [shipping Round Rock TX] | Exact |
 | "furniture shipping Round Rock TX" | Phrase |
@@ -541,7 +541,7 @@ Before spending a dollar, set up:
 | Keyword | Match Type |
 |---|---|
 | "shipping Cedar Park TX" | Phrase |
-| "heavy item pickup Cedar Park" | Phrase |
+| "heavy item shipping Cedar Park" | Phrase |
 | "furniture shipping Cedar Park Texas" | Phrase |
 | [shipping Cedar Park TX] | Exact |
 
@@ -554,7 +554,7 @@ Before spending a dollar, set up:
 |---|---|
 | "shipping Georgetown TX" | Phrase |
 | "custom crating Georgetown Texas" | Phrase |
-| "freight pickup Georgetown TX" | Phrase |
+| "freight crating Georgetown TX" | Phrase |
 | [shipping Georgetown TX] | Exact |
 
 ---
@@ -580,6 +580,24 @@ Before spending a dollar, set up:
 
 ---
 
+---
+
+## CAMPAIGN 8: Customer-Journey & High-Ticket Verticals (2026 Expansion)
+
+| Ad Group | Landing Page | Target Audience / Intent |
+|---|---|---|
+| 8A — Interior Designers | `/services/interior-designer-freight-receiving` | Receiving warehouse, inspection, white-glove install |
+| 8B — Estate & Auction | `/services/estate-auction-shipping` | Inherited heirlooms, estate & auction shipping |
+| 8C — Online Marketplace | `/services/marketplace-freight-shipping` | 1stDibs, Chairish, eBay, FB Marketplace freight |
+| 8D — ISPM-15 Export | `/services/ispm-15-export-crating` | Certified heat-treated export crates |
+| 8E — Commercial & Lab | `/services/commercial-equipment-crating` | High-value server, lab & clinic relocations |
+| 8F — Piano Shipping | `/services/heavy-items/piano-shipping` | Upright & grand piano crating/transport |
+| 8G — Safe & Gun Vault | `/services/heavy-items/safe-vault-moving` | Heavy safe & vault rigging/crating |
+| 8H — Chandeliers & Mirrors | `/services/fine-art/chandelier-mirror-crating` | Fragile oversized chandeliers & mirrors |
+| 8I — Auto Parts & Engines | `/services/heavy-items/auto-parts-engine-crating` | Engines, transmissions & classic car parts |
+
+---
+
 ## Ad Extensions (Apply to All Campaigns)
 
 ### Sitelink Extensions
@@ -587,13 +605,13 @@ Add these to every campaign:
 | Label | URL |
 |---|---|
 | Get a Free Quote | `/contact` |
-| Heavy Item Pickup | `/services/heavy-items` |
+| Heavy Item Shipping | `/services/heavy-items` |
 | Furniture Shipping | `/services/furniture` |
 | Fine Art Crating | `/services/fine-art` |
 | Buy a Custom Crate | `/buy-a-crate` |
 
 ### Callout Extensions
-- `Same-Week Pickup Available`
+- `Same-Week Service Available`
 - `Fully Insured Shipping`
 - `White-Glove Service`
 - `Custom Crating On-Site`

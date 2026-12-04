@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import Navigation from '../components/Navigation'
 import Footer from '../components/Footer'
@@ -140,8 +140,14 @@ export default function ContactClient() {
         console.error('⚠️ Google Sheets write failed:', sheetResult.error)
       }
 
-      // Fire Google Ads conversion ONLY if Sheet write succeeded
+      // Fire GA4 generate_lead + Google Ads conversion ONLY if Sheet write succeeded
       if (sheetResult.success && typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
+        ;(window as any).gtag('event', 'generate_lead', {
+          currency: 'USD',
+          value: 20.0,
+          service_type: serviceLabel,
+          source_page: window.location.pathname,
+        })
         ;(window as any).gtag('event', 'conversion', {
           send_to: 'AW-17672216220/jQfaCPH1vI8cEJy94upB',
           value: 20.0,
