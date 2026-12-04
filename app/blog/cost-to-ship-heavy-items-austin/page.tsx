@@ -50,8 +50,8 @@ export default function CostToShipHeavyItemsBlog() {
       'Complete pricing guide for shipping heavy items in Austin, TX. Compare costs for heavy package collection, custom furniture shipping, oversized item transport, and freight solutions.',
     author: {
       '@type': 'Person',
-      name: 'Peter Hall',
-      url: 'https://austincrate.com/authors/peter-hall',
+      name: 'Steven Hult',
+      url: 'https://austincrate.com/authors/steven-hult',
       jobTitle: 'Owner & Master Crate Builder',
     },
     publisher: {

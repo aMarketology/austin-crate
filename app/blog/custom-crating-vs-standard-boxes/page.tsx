@@ -45,8 +45,8 @@ export default function CustomCratingVsStandardBoxes() {
     author: [
       {
         '@type': 'Person',
-        name: 'Peter Hall',
-        url: 'https://austincrate.com/authors/peter-hall',
+        name: 'Steven Hult',
+        url: 'https://austincrate.com/authors/steven-hult',
         jobTitle: 'Owner & Master Crate Builder',
       },
     ],
@@ -83,8 +83,8 @@ export default function CustomCratingVsStandardBoxes() {
               <span>📅 March 28, 2026</span>
               <span>
                 ✍️{' '}
-                <Link href="/authors/peter-hall" className="text-emerald hover:underline">
-                  Peter Hall
+                <Link href="/authors/steven-hult" className="text-emerald hover:underline">
+                  Steven Hult
                 </Link>
               </span>
               <span>📦 Packaging Guide</span>

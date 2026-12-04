@@ -42,8 +42,8 @@ export default function Footer() {
   ]
 
   const teamLinks = [
-    { name: 'Peter Hall — Owner', href: '/authors/peter-hall' },
-    { name: 'Max DeLeonardis — Marketing', href: '/authors/max-deleonardis' },
+    { name: 'Steven Hult — Owner', href: '/authors/steven-hult' },
+    { name: 'Max — Marketing', href: '/about' },
   ]
 
   const serviceAreas = [

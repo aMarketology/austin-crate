@@ -44,8 +44,8 @@ export default function FineArtShippingAustin() {
     dateModified: '2026-07-01',
     author: {
       '@type': 'Person',
-      name: 'Peter Hall',
-      url: 'https://austincrate.com/authors/peter-hall',
+      name: 'Steven Hult',
+      url: 'https://austincrate.com/authors/steven-hult',
       jobTitle: 'Owner & Master Crate Builder',
     },
     publisher: {
@@ -132,8 +132,8 @@ export default function FineArtShippingAustin() {
               <span>📅 July 1, 2026</span>
               <span>
                 ✍️{' '}
-                <Link href="/authors/peter-hall" className="text-emerald hover:underline">
-                  Peter Hall
+                <Link href="/authors/steven-hult" className="text-emerald hover:underline">
+                  Steven Hult
                 </Link>
               </span>
               <span>🖼️ Fine Art Shipping</span>
