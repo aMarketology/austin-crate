@@ -1,17 +1,25 @@
-﻿'use client'
+'use client'
 
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 
 export default function Navigation() {
+  const pathname = usePathname()
+  const isHomePage = pathname === '/'
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(!isHomePage)
 
   useEffect(() => {
+    if (!isHomePage) {
+      setIsVisible(true)
+      return
+    }
+
     const handleScroll = () => {
-      // Slide the nav in only after the user scrolls down 100px
+      // Slide the nav in on the homepage after the user scrolls past the hero
       if (window.scrollY > 100) {
         setIsVisible(true)
       } else {
@@ -25,12 +33,19 @@ export default function Navigation() {
     return () => {
       window.removeEventListener('scroll', handleScroll)
     }
-  }, [])
+  }, [isHomePage])
 
   const services = [
+    { name: 'All Services', href: '/services' },
     { name: 'Fine Art Shipping', href: '/services/fine-art' },
     { name: 'Designer Furniture', href: '/services/furniture' },
+    { name: 'Heavy Items (Pianos, Safes, Engines)', href: '/services/heavy-items' },
     { name: 'Medical Equipment', href: '/services/medical-equipment' },
+    { name: 'Interior Designer Receiving', href: '/services/interior-designer-freight-receiving' },
+    { name: 'Estate & Auction Shipping', href: '/services/estate-auction-shipping' },
+    { name: 'Marketplace Freight (1stDibs / eBay)', href: '/services/marketplace-freight-shipping' },
+    { name: 'ISPM-15 Export Crating', href: '/services/ispm-15-export-crating' },
+    { name: 'Commercial & Lab Crating', href: '/services/commercial-equipment-crating' },
     { name: 'Buy a Crate', href: '/buy-a-crate' }
   ]
 
@@ -70,9 +85,9 @@ export default function Navigation() {
 
               {servicesOpen && (
                 <div className="absolute top-full left-0 pt-2 z-[100]">
-                  <div className="w-64 bg-white border-2 border-grey-200 rounded-lg shadow-xl">
+                  <div className="w-72 bg-white border-2 border-grey-200 rounded-lg shadow-xl max-h-[80vh] overflow-y-auto">
                     {services.map((service, i) => (
-                      <Link key={i} href={service.href} className="block px-4 py-3 text-grey-700 font-medium hover:bg-emerald/10 hover:text-emerald transition-all border-b border-grey-200 last:border-b-0 first:rounded-t-lg last:rounded-b-lg">
+                      <Link key={i} href={service.href} className="block px-4 py-2.5 text-sm text-grey-700 font-medium hover:bg-emerald/10 hover:text-emerald transition-all border-b border-grey-200 last:border-b-0 first:rounded-t-lg last:rounded-b-lg">
                         {service.name}
                       </Link>
                     ))}

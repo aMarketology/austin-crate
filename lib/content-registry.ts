@@ -1358,6 +1358,43 @@ export const contentRegistry: ContentEntry[] = [
     priority: 0.9,
     changeFrequency: 'monthly',
   },
+  // ── Scheduled Blog Posts (Dec 10 – Dec 18, 2026) ──────────────────────────────
+  {
+    slug: '/blog/interior-designer-freight-receiving-austin',
+    title: 'Interior Designer Freight Receiving in Austin: How It Works | Austin Crate & Freight',
+    description: 'How Austin interior designers use local freight receiving, damage inspection, and white-glove install to eliminate jobsite delivery chaos.',
+    publishDate: '2026-12-10',
+    modifiedDate: '2026-12-10',
+    category: 'Blog',
+    tags: ['interior designer freight receiving Austin'],
+    author: 'Steven Hult',
+    priority: 0.8,
+    changeFrequency: 'monthly',
+  },
+  {
+    slug: '/blog/how-to-ship-local-pickup-only-furniture-austin',
+    title: 'How to Ship 1stDibs & Marketplace Furniture from Austin | Austin Crate & Freight',
+    description: 'Bought a local-only piece in Austin on 1stDibs, Chairish, eBay, or Facebook Marketplace? Here is how to get it crated and shipped nationwide.',
+    publishDate: '2026-12-14',
+    modifiedDate: '2026-12-14',
+    category: 'Blog',
+    tags: ['ship 1stDibs and Marketplace furniture Austin'],
+    author: 'Steven Hult',
+    priority: 0.8,
+    changeFrequency: 'monthly',
+  },
+  {
+    slug: '/blog/ispm-15-export-crating-austin-guide',
+    title: 'ISPM-15 Export Crating in Austin: Avoid Port Holds | Austin Crate & Freight',
+    description: 'What ISPM-15 heat-treated wood packaging rules require for international air and ocean freight, and how certified export crating prevents customs delays.',
+    publishDate: '2026-12-18',
+    modifiedDate: '2026-12-18',
+    category: 'Blog',
+    tags: ['ISPM-15 export crating Austin'],
+    author: 'Steven Hult',
+    priority: 0.8,
+    changeFrequency: 'monthly',
+  },
 ]
 
 /**

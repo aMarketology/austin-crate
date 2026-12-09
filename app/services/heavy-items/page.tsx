@@ -7,6 +7,7 @@ import { Metadata } from 'next'
 import { generateServiceMetadata, generateServiceSchema, generateLocalBusinessSchema, SITE_CONFIG } from '@/lib/seo-utils'
 import { heavyItemsFAQSchema } from '@/lib/faq-schema'
 import SEOWrapper from '@/app/components/SEOWrapper'
+import ServiceQuoteForm from '@/app/components/ServiceQuoteForm'
 
 export const metadata: Metadata = generateServiceMetadata({
   serviceName: 'Heavy Item Collection & Shipping Austin TX',
@@ -753,6 +754,13 @@ export default function HeavyItemsShipping() {
                 />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Inline Quote Form */}
+        <section className="py-16 px-4 bg-gray-50">
+          <div className="max-w-3xl mx-auto">
+            <ServiceQuoteForm serviceName="Heavy Item Shipping" />
           </div>
         </section>
 

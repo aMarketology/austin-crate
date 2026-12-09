@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import Link from 'next/link'
 import Image from 'next/image'
@@ -8,6 +8,33 @@ import Footer from '@/app/components/Footer'
 
 export default function BlogIndexClient() {
   const blogPosts = [
+    {
+      slug: 'ispm-15-export-crating-austin-guide',
+      title: 'ISPM-15 Export Crating in Austin: Avoid Port Holds',
+      excerpt: 'What ISPM-15 heat-treated wood crates require so air and ocean exports clear customs without delay.',
+      date: 'December 18, 2026',
+      category: 'Export Logistics',
+      readTime: '3 min read',
+      image: '/IMG_2981.jpg',
+    },
+    {
+      slug: 'how-to-ship-local-pickup-only-furniture-austin',
+      title: 'How to Ship 1stDibs & Marketplace Furniture from Austin',
+      excerpt: 'Bought a local-only piece in Austin? Here is how we collect, custom crate, and ship it nationwide.',
+      date: 'December 14, 2026',
+      category: 'Marketplace Freight',
+      readTime: '3 min read',
+      image: '/IMG_3114.jpg',
+    },
+    {
+      slug: 'interior-designer-freight-receiving-austin',
+      title: 'Interior Designer Freight Receiving in Austin: How It Works',
+      excerpt: 'How Austin designers use local receiving, damage inspection, and consolidation for seamless install days.',
+      date: 'December 10, 2026',
+      category: 'Designer Logistics',
+      readTime: '3 min read',
+      image: '/IMG_2984.jpg',
+    },
     {
       slug: 'how-to-choose-specialty-shipping',
       title: 'How to Choose a Specialty Shipping Company in Austin, TX',
@@ -217,6 +244,11 @@ export default function BlogIndexClient() {
                           src={post.image}
                           alt={post.title}
                           fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          loading="lazy"
+                          quality={65}
+                          placeholder="blur"
+                          blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAUH/8QAIhAAAgIBAwQDAAAAAAAAAAAAAQIDBAAFESEGEjFBE1Fx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAZEQACAwEAAAAAAAAAAAAAAAABAgADESH/2gAMAwEAAhEZEQA/ANE6Z1C7e0WvZvStNOxlzI/s+d/Z9+xXURoUQEGoCf/Z"
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>

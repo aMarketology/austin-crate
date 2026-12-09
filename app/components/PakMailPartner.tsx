@@ -12,6 +12,9 @@ export default function PakMailPartner() {
               alt="Pak Mail"
               width={1933}
               height={445}
+              sizes="(max-width: 768px) 224px, 320px"
+              loading="lazy"
+              quality={75}
               className="h-auto w-56 md:w-full max-w-xs"
             />
           </a>

@@ -1,4 +1,4 @@
-﻿import Navigation from '@/app/components/Navigation'
+import Navigation from '@/app/components/Navigation'
 import Footer from '@/app/components/Footer'
 import Breadcrumbs from '@/app/components/Breadcrumbs'
 import Image from 'next/image'
@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { Metadata } from 'next'
 import { generateServiceMetadata, generateServiceSchema, SITE_CONFIG } from '@/lib/seo-utils'
 import SEOWrapper from '@/app/components/SEOWrapper'
+import ServiceQuoteForm from '@/app/components/ServiceQuoteForm'
 
 const SLUG = '/services/heavy-items/motorcycle-crating'
 
@@ -158,6 +159,13 @@ export default function MotorcycleCrating() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Inline Quote Form */}
+        <section className="py-16 px-4 bg-gray-50">
+          <div className="max-w-3xl mx-auto">
+            <ServiceQuoteForm serviceName="Motorcycle Crating & Shipping" />
           </div>
         </section>
 

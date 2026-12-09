@@ -1,4 +1,4 @@
-﻿import Navigation from '../../components/Navigation'
+import Navigation from '../../components/Navigation'
 import Footer from '../../components/Footer'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import Link from 'next/link'
@@ -7,6 +7,7 @@ import { Metadata } from 'next'
 import { generateServiceMetadata, generateServiceSchema, generateLocalBusinessSchema, SITE_CONFIG } from '@/lib/seo-utils'
 import { furnitureFAQSchema } from '@/lib/faq-schema'
 import SEOWrapper from '@/app/components/SEOWrapper'
+import ServiceQuoteForm from '@/app/components/ServiceQuoteForm'
 
 export const metadata: Metadata = generateServiceMetadata({
   serviceName: 'Furniture Shipping & Crating Austin Texas',
@@ -511,6 +512,13 @@ export default function FurnitureShipping() {
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Inline Quote Form */}
+      <section className="py-16 px-4 bg-gray-50">
+        <div className="max-w-3xl mx-auto">
+          <ServiceQuoteForm serviceName="Custom Furniture Shipping" />
         </div>
       </section>
 

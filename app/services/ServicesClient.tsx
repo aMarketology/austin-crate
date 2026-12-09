@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { motion } from 'framer-motion'
 import Navigation from '../components/Navigation'
@@ -359,6 +359,66 @@ export default function ServicesClient() {
                 <div className="text-emerald-100 text-sm">Years Serving Austin</div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Solutions by Customer Journey */}
+      <section className="py-20 bg-grey-50 border-t border-grey-200">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <span className="text-emerald font-semibold uppercase tracking-widest text-xs">Tailored to Your Situation</span>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-grey-900 mt-2 mb-3">
+              Solutions by Customer Journey
+            </h2>
+            <p className="text-grey-600 max-w-2xl mx-auto">
+              Whether you are an interior designer receiving trade freight, an out-of-state auction buyer, or an exporter needing certified ISPM-15 crates, start with the workflow built for your project.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                title: 'Interior Designers & Stagers',
+                desc: 'Local Austin receiving warehouse, damage inspection, consolidation, and coordinated white-glove client delivery.',
+                href: '/services/interior-designer-freight-receiving',
+              },
+              {
+                title: 'Estate Sales, Auctions & Heirlooms',
+                desc: 'Fast auction-window collection, museum-grade crating, and multi-destination shipping for family estates.',
+                href: '/services/estate-auction-shipping',
+              },
+              {
+                title: '1stDibs, Chairish, eBay & Marketplace',
+                desc: 'Bought a “local-only” item in Austin? We inspect, custom crate, and ship private-party finds nationwide.',
+                href: '/services/marketplace-freight-shipping',
+              },
+              {
+                title: 'ISPM-15 Export & International Crating',
+                desc: 'Certified heat-treated (HT) wood crates stamped for air and ocean customs clearance worldwide.',
+                href: '/services/ispm-15-export-crating',
+              },
+              {
+                title: 'Commercial, Lab & Office Equipment',
+                desc: 'Shock-isolated, ESD-safe crating and COI-ready logistics for servers, lab analyzers, and clinics.',
+                href: '/services/commercial-equipment-crating',
+              },
+              {
+                title: 'Pianos, Safes, Chandeliers & Engines',
+                desc: 'Dedicated specialist pages for high-value heavy and fragile items — piano skids, discreet safe crates, and more.',
+                href: '/services/heavy-items/piano-shipping',
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group bg-white p-6 rounded-xl border border-grey-200 hover:border-emerald hover:shadow-lg transition-all duration-200"
+              >
+                <h3 className="font-bold text-grey-900 text-lg mb-2 group-hover:text-emerald transition-colors">
+                  {item.title} →
+                </h3>
+                <p className="text-grey-600 text-sm leading-relaxed">{item.desc}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

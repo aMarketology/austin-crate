@@ -1,4 +1,4 @@
-﻿import Navigation from '../../components/Navigation'
+import Navigation from '../../components/Navigation'
 import Footer from '../../components/Footer'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import Link from 'next/link'
@@ -7,6 +7,7 @@ import { Metadata } from 'next'
 import { generateServiceMetadata, generateServiceSchema, generateLocalBusinessSchema, SITE_CONFIG } from '@/lib/seo-utils'
 import { fineArtFAQSchema } from '@/lib/faq-schema'
 import SEOWrapper from '@/app/components/SEOWrapper'
+import ServiceQuoteForm from '@/app/components/ServiceQuoteForm'
 
 export const metadata: Metadata = generateServiceMetadata({
   serviceName: 'Fine Art Specialty Shipping Austin Texas | Museum-Quality Transport',
@@ -102,7 +103,9 @@ export default function FineArtShipping() {
                 priority
                 fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                quality={80}
+                quality={70}
+                placeholder="blur"
+                blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAUH/8QAIhAAAgIBAwQDAAAAAAAAAAAAAQIDBAAFESEGEjFBE1Fx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAZEQACAwEAAAAAAAAAAAAAAAABAgADESH/2gAMAwEAAhEZEQA/ANE6Z1C7e0WvZvStNOxlzI/s+d/Z9+xXURoUQEGoCf/Z"
               />
             </div>
           </div>
@@ -435,7 +438,9 @@ export default function FineArtShipping() {
                   loading="lazy"
                   sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 400px"
                   className="object-cover"
-                  quality={70}
+                  quality={65}
+                  placeholder="blur"
+                  blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAUH/8QAIhAAAgIBAwQDAAAAAAAAAAAAAQIDBAAFESEGEjFBE1Fx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAZEQACAwEAAAAAAAAAAAAAAAABAgADESH/2gAMAwEAAhEZEQA/ANE6Z1C7e0WvZvStNOxlzI/s+d/Z9+xXURoUQEGoCf/Z"
                 />
               </div>
             ))}
@@ -511,6 +516,13 @@ export default function FineArtShipping() {
         </div>
       </section>
 
+      {/* Inline Quote Form */}
+      <section className="py-16 px-4 bg-gray-50">
+        <div className="max-w-3xl mx-auto">
+          <ServiceQuoteForm serviceName="Fine Art Shipping & Crating" />
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="bg-gradient-to-br from-grey-900 to-grey-800 text-white py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
@@ -538,6 +550,10 @@ export default function FineArtShipping() {
           <div className="border-t border-grey-700 pt-8">
             <p className="text-grey-400 mb-4">Also explore our other specialty shipping services:</p>
             <div className="flex flex-wrap justify-center gap-4">
+              <Link href="/services/fine-art/chandelier-mirror-crating" className="text-emerald hover:text-emerald/80 font-medium transition-colors">
+                Chandelier &amp; Mirror Crating &rarr;
+              </Link>
+              <span className="text-grey-600">•</span>
               <Link href="/services/heavy-items" className="text-emerald hover:text-emerald/80 font-medium transition-colors">
                 Heavy Item Collection &rarr;
               </Link>
