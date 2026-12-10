@@ -13,7 +13,7 @@ const SLUG = '/services/fine-art/painting-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Painting Shipping & Crating Austin Texas, Canvas & Framed Art',
-    description: 'Expert painting shipping in Austin, Texas. Canvas and framed artwork crated in custom wood boxes with acid-free tissue, glazing protection, and full-value coverage. Galleries, collectors & estates. Call (512) 240-9818.',
+    description: 'Expert painting shipping in Austin, Texas. Canvas and framed artwork crated in custom wood boxes with acid-free tissue, glazing protection, and full-value coverage. Galleries, collectors & estates. Call (512) 551-9661.',
     keywords: [
       'painting shipping Austin TX',
       'framed art shipping Austin Texas',

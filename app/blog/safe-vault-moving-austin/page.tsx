@@ -219,10 +219,10 @@ export default function SafeVaultMovingAustin() {
                   Get a Free Quote →
                 </Link>
                 <a
-                  href="tel:+15122409818"
+                  href="tel:+15125519661"
                   className="inline-block border-2 border-emerald-600 text-emerald-700 px-6 py-3 rounded-lg font-bold hover:bg-emerald-50 transition text-center"
                 >
-                  Call (512) 240-9818
+                  Call (512) 551-9661
                 </a>
               </div>
             </div>
@@ -319,7 +319,7 @@ export default function SafeVaultMovingAustin() {
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Ready to Move Your Safe?</p>
               <p className="text-grey-700 mb-4">
                 Austin Crate &amp; Freight has the equipment, the crew, and the experience to move residential gun safes, commercial vaults, and vault doors anywhere in Austin and beyond.{' '}
-                <strong>Call (512) 240-9818</strong> or get a quote online — we respond same business day.
+                <strong>Call (512) 551-9661</strong> or get a quote online — we respond same business day.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link

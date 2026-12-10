@@ -13,7 +13,7 @@ const SLUG = '/services/fine-art/museum-display-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Museum Display Shipping & Logistics Austin Texas',
-    description: 'Institutional-grade museum display shipping and logistics in Austin, Texas. Object ID documentation, condition reporting, courier coordination, and climate consideration for museum loan and exhibit transport. Call (512) 240-9818.',
+    description: 'Institutional-grade museum display shipping and logistics in Austin, Texas. Object ID documentation, condition reporting, courier coordination, and climate consideration for museum loan and exhibit transport. Call (512) 551-9661.',
     keywords: [
       'museum display shipping Austin TX',
       'museum artifact transport Austin',

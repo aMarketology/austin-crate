@@ -4,7 +4,7 @@ import { Metadata } from 'next'
 export const SITE_CONFIG = {
   name: 'Austin Crate & Freight',
   url: 'https://austincrate.com',
-  phone: '(512) 240-9818',
+  phone: '(512) 551-9661',
   email: 'info@austincrate.com',
   address: {
     street: '3112 Windsor Rd',

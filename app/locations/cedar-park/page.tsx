@@ -64,13 +64,13 @@ export default function CedarPark() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <a
-                  href="tel:(512) 240-9818"
+                  href="tel:(512) 551-9661"
                   className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald-600 rounded-lg font-medium text-white hover:bg-emerald-700 transition-all duration-300"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                   </svg>
-                  (512) 240-9818
+                  (512) 551-9661
                 </a>
                 <Link
                   href="/contact"
@@ -270,7 +270,7 @@ export default function CedarPark() {
               </div>
               <div className="border border-gray-200 rounded-xl p-6">
                 <h3 className="font-bold text-gray-900 mb-2">How much does specialty shipping cost in Cedar Park?</h3>
-                <p className="text-gray-600">Pricing depends on the size, weight, and destination of your shipment. We always provide free, no-obligation quotes. Call us at (512) 240-9818 or submit a quote request online and we'll respond same day.</p>
+                <p className="text-gray-600">Pricing depends on the size, weight, and destination of your shipment. We always provide free, no-obligation quotes. Call us at (512) 551-9661 or submit a quote request online and we'll respond same day.</p>
               </div>
               <div className="border border-gray-200 rounded-xl p-6">
                 <h3 className="font-bold text-gray-900 mb-2">Do you ship from Cedar Park to other states?</h3>
@@ -303,10 +303,10 @@ export default function CedarPark() {
             <h3 className="text-2xl font-bold text-gray-900 mb-4">Need Shipping in Cedar Park?</h3>
             <p className="text-gray-600 mb-6">Get your free quote today for custom furniture shipping, heavy package collection, or any specialty shipping service.</p>
             <a
-              href="tel:(512) 240-9818"
+              href="tel:(512) 551-9661"
               className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors font-medium"
             >
-              Call (512) 240-9818
+              Call (512) 551-9661
             </a>
           </div>
         </div>
@@ -323,7 +323,7 @@ export default function CedarPark() {
               </p>
               <ul className="space-y-3 text-gray-700 mb-8">
                 <li className="flex gap-3"><span className="text-emerald-600 font-bold">✓</span> <span><strong>Address:</strong> 3112 Windsor Rd, Austin, TX 78703</span></li>
-                <li className="flex gap-3"><span className="text-emerald-600 font-bold">✓</span> <span><strong>Phone:</strong> <a href="tel:(512) 240-9818" className="text-emerald-600 hover:underline">(512) 240-9818</a></span></li>
+                <li className="flex gap-3"><span className="text-emerald-600 font-bold">✓</span> <span><strong>Phone:</strong> <a href="tel:(512) 551-9661" className="text-emerald-600 hover:underline">(512) 551-9661</a></span></li>
                 <li className="flex gap-3"><span className="text-emerald-600 font-bold">✓</span> <span><strong>Hours:</strong> Mon-Fri 8am-6pm, Sat by appointment</span></li>
                 <li className="flex gap-3"><span className="text-emerald-600 font-bold">✓</span> <span><strong>Cedar Park collection:</strong> available throughout Cedar Park, Round Rock, Georgetown, and Greater Austin</span></li>
               </ul>

@@ -91,10 +91,10 @@ export default function ResourcesClient() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="tel:(512) 240-9818"
+                href="tel:(512) 551-9661"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors font-medium"
               >
-                Call (512) 240-9818
+                Call (512) 551-9661
               </a>
               <Link
                 href="/contact"

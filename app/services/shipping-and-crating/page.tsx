@@ -11,7 +11,7 @@ const SLUG = '/services/shipping-and-crating'
 export const metadata = generateServiceMetadata({
   serviceName: 'Specialty Shipping & Custom Crating Austin TX',
   description:
-    'Custom crating and specialty freight for tech equipment, IT hardware, audio gear, large TVs, machinery, trade show displays, and oversized one-off items in Austin, TX. Call (512) 240-9818.',
+    'Custom crating and specialty freight for tech equipment, IT hardware, audio gear, large TVs, machinery, trade show displays, and oversized one-off items in Austin, TX. Call (512) 551-9661.',
   keywords: [
     'specialty shipping Austin TX',
     'custom crating Austin Texas',

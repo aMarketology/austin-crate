@@ -13,7 +13,7 @@ const SLUG = '/services/furniture/designer-sofas-sectionals'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Designer Sofa & Sectional Shipping Austin Texas',
-    description: 'Specialist shipping and crating for designer sofas and sectionals in Austin, Texas. White-glove collection, custom crating, and scratch-free delivery for luxury seating brands. Call (512) 240-9818.',
+    description: 'Specialist shipping and crating for designer sofas and sectionals in Austin, Texas. White-glove collection, custom crating, and scratch-free delivery for luxury seating brands. Call (512) 551-9661.',
     keywords: [
       'designer sofa shipping Austin Texas',
       'sectional shipping Austin TX',
@@ -63,7 +63,7 @@ export default function DesignerSofaShipping() {
               Your RH, Restoration Hardware, Natuzzi, or custom sectional deserves more than bubble wrap and a truck. We ship and crate designer sofas and sectionals across Austin and nationwide, with white-glove handling and a scratch-free guarantee.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>
@@ -138,7 +138,7 @@ export default function DesignerSofaShipping() {
                 { q: 'Can you collect my designer sofa in Austin?', a: 'Yes, we offer collection anywhere in Greater Austin, Round Rock, Cedar Park, Georgetown, and surrounding areas. Our crew arrives with all the right equipment and materials.' },
                 { q: 'Do you ship sectionals in one piece or disassembled?', a: 'We assess each sectional individually. Most large sectionals ship disassembled into their modular sections, with all hardware carefully bagged and labeled. We reassemble on delivery.' },
                 { q: 'Will you crate my sofa for cross-country shipping?', a: 'Yes. For any long-distance shipment going through LTL freight, we strongly recommend a custom wood crate built in our Austin shop. We provide this end-to-end.' },
-                { q: 'How much does sofa shipping cost in Austin?', a: 'Local designer sofa delivery in Austin typically starts at $200-$400 depending on size and access. Long-distance crated freight starts at $400+. Call (512) 240-9818 for a free quote.' },
+                { q: 'How much does sofa shipping cost in Austin?', a: 'Local designer sofa delivery in Austin typically starts at $200-$400 depending on size and access. Long-distance crated freight starts at $400+. Call (512) 551-9661 for a free quote.' },
                 { q: 'Can you ship a European brand sectional (Roche Bobois, B&B Italia)?', a: 'Yes. We ship international designer sectionals regularly. Pieces from Ligne Roset, Roche Bobois, B&B Italia, and Cassina require specialist handling due to precision-fit modular connections and premium leather or fabric finishes. We photograph every connection point and bag all hardware for correct reassembly at the destination.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-gray-50 border border-gray-200 rounded-xl p-5">
@@ -158,7 +158,7 @@ export default function DesignerSofaShipping() {
             <h2 className="text-3xl font-bold mb-4">Ship Your Designer Sofa the Right Way</h2>
             <p className="text-grey-300 text-lg mb-8">Call us or get a free quote online. We serve all of Greater Austin and ship nationwide.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>

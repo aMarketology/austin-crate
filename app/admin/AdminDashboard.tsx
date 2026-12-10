@@ -61,7 +61,7 @@ Great news — your [ITEM] has been delivered. A quick note on safely opening yo
 
 We documented condition before crating — those photos are attached.
 
-If anything looks off, call us immediately at (512) 240-9818.
+If anything looks off, call us immediately at (512) 551-9661.
 
 — Steven & the Austin Crate team`,
   },
@@ -82,7 +82,7 @@ Use your referral code [CODE] for $50 off your next shipment — and anyone you 
 Thanks for trusting us with something valuable.
 
 — Steven Hult, Austin Crate & Freight
-(512) 240-9818`,
+(512) 551-9661`,
   },
   {
     id: 'referral',
@@ -96,7 +96,7 @@ Anyone you send our way gets $50 off their first shipment. You get $50 credit to
 
 Homebuyers, antique collectors, gallery owners, people relocating to Austin — if they've got something valuable that needs moving properly, we'd love to help.
 
-Reply anytime or call (512) 240-9818.
+Reply anytime or call (512) 551-9661.
 
 — Austin Crate & Freight`,
   },

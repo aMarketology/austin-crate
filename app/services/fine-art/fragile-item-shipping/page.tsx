@@ -13,7 +13,7 @@ const SLUG = '/services/fine-art/fragile-item-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Fragile Item Shipping & Crating Austin Texas',
-    description: 'Professional fragile item shipping and custom crating in Austin, Texas. Glass, ceramics, electronics, sculptures, and delicate antiques, custom foam inserts and white-glove handling. Call (512) 240-9818.',
+    description: 'Professional fragile item shipping and custom crating in Austin, Texas. Glass, ceramics, electronics, sculptures, and delicate antiques, custom foam inserts and white-glove handling. Call (512) 551-9661.',
     keywords: [
       'fragile item shipping Austin TX',
       'fragile item crating Austin',

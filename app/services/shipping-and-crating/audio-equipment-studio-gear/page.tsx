@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Audio Equipment & Studio Gear Shipping Austin TX',
     description:
-      'Specialist shipping and crating for studio monitors, mixing consoles, rack-mount gear, synthesizers, PA systems, and instruments in Austin, TX. Shock-isolated crates and humidity protection. Call (512) 240-9818.',
+      'Specialist shipping and crating for studio monitors, mixing consoles, rack-mount gear, synthesizers, PA systems, and instruments in Austin, TX. Shock-isolated crates and humidity protection. Call (512) 551-9661.',
     keywords: [
       'audio equipment shipping Austin TX',
       'studio gear shipping Austin',

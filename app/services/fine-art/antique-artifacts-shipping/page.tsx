@@ -13,7 +13,7 @@ const SLUG = '/services/fine-art/antique-artifacts-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Antique Artifact Shipping & Crating Austin Texas',
-    description: 'Expert antique artifact shipping and crating in Austin, Texas. Museum-quality crating for pre-Columbian objects, Asian antiques, tribal artifacts, and archaeological pieces. Material-specific protocols. Call (512) 240-9818.',
+    description: 'Expert antique artifact shipping and crating in Austin, Texas. Museum-quality crating for pre-Columbian objects, Asian antiques, tribal artifacts, and archaeological pieces. Material-specific protocols. Call (512) 551-9661.',
     keywords: [
       'antique artifact shipping Austin TX',
       'archaeological artifact transport Austin',

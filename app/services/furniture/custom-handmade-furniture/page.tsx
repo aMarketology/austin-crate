@@ -12,7 +12,7 @@ const SLUG = '/services/furniture/custom-handmade-furniture'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Custom & Handmade Furniture Shipping Austin Texas',
-    description: 'Specialty shipping and crating for custom and handmade furniture in Austin, Texas. One-of-a-kind pieces built by local craftsmen deserve museum-quality protection. Call (512) 240-9818.',
+    description: 'Specialty shipping and crating for custom and handmade furniture in Austin, Texas. One-of-a-kind pieces built by local craftsmen deserve museum-quality protection. Call (512) 551-9661.',
     keywords: [
       'custom furniture shipping Austin Texas',
       'handmade furniture shipping Austin TX',
@@ -62,7 +62,7 @@ export default function CustomFurnitureShipping() {
               Austin is home to world-class furniture craftsmen. When a local maker builds something irreplaceable for a buyer across the country, we make sure it arrives the way it left the shop, perfect.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>
@@ -142,7 +142,7 @@ export default function CustomFurnitureShipping() {
             <h2 className="text-3xl font-bold text-gray-900 mb-8">Frequently Asked Questions</h2>
             <div className="space-y-5">
               {[
-                { q: 'I am a furniture maker in Austin, can you be my regular shipping partner?', a: 'Absolutely. We work with multiple Austin makers on a recurring basis. Call (512) 240-9818 to discuss your volume and we will work out a streamlined process for your shop.' },
+                { q: 'I am a furniture maker in Austin, can you be my regular shipping partner?', a: 'Absolutely. We work with multiple Austin makers on a recurring basis. Call (512) 551-9661 to discuss your volume and we will work out a streamlined process for your shop.' },
                 { q: 'Can you ship a very large or heavy custom piece?', a: 'Yes. We have shipped custom pieces weighing hundreds of pounds and spanning multiple feet. Our crating equipment can handle any size.' },
                 { q: 'Do you provide certificate of packing or condition reports?', a: 'Yes. We can provide pre-shipment condition photographs and a certificate of packing on request, useful for insurance and high-value custom commissions.' },
                 { q: 'Can you ship a custom piece I bought from an Austin maker to my home in another state?', a: 'Yes. This is one of our most common scenarios. We coordinate collection from the maker\'s studio and delivery to your home, you do not have to be involved in the logistics.' },
@@ -162,7 +162,7 @@ export default function CustomFurnitureShipping() {
             <h2 className="text-3xl font-bold mb-4">Ship Your Custom Piece the Right Way</h2>
             <p className="text-grey-300 text-lg mb-8">Whether you are the maker or the buyer, we handle every detail from Austin to the destination.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>

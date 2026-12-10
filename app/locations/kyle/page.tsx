@@ -56,9 +56,9 @@ export default function Kyle() {
                 Austin Crate &amp; Freight brings expert specialty shipping and custom crating to Kyle. From Plum Creek to Winfield, we serve Kyle homes and businesses with furniture shipping, fine art transport, heavy item collection, and oversized freight — all with white-glove care.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald-600 rounded-lg font-medium text-white hover:bg-emerald-700 transition-all duration-300">
+                <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald-600 rounded-lg font-medium text-white hover:bg-emerald-700 transition-all duration-300">
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
-                  (512) 240-9818
+                  (512) 551-9661
                 </a>
                 <Link href="/contact" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-gray-800/50 border border-gray-700 rounded-lg font-medium text-gray-200 hover:bg-gray-700/50 backdrop-blur-sm transition-all duration-300">
                   Get Free Quote
@@ -149,7 +149,7 @@ export default function Kyle() {
           <div className="text-center">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">Ready to Ship in Kyle?</h3>
             <p className="text-gray-600 mb-6">Contact us for a free quote on furniture shipping, heavy item collection, or any specialty shipping need in Kyle, TX.</p>
-            <a href="tel:(512) 240-9818" className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors font-medium">Call (512) 240-9818</a>
+            <a href="tel:(512) 551-9661" className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors font-medium">Call (512) 551-9661</a>
           </div>
         </div>
       </section>
@@ -162,7 +162,7 @@ export default function Kyle() {
               <p className="text-gray-700 text-lg mb-6">Austin Crate &amp; Freight serves Kyle from our workshop at <strong>3112 Windsor Rd, Austin, TX 78703</strong>, just 25 minutes via I-35 South. Collection throughout Kyle, TX 78640 and 78666.</p>
               <ul className="space-y-3 text-gray-700 mb-8">
                 <li className="flex gap-3"><span className="text-emerald-600 font-bold">✓</span><span><strong>Address:</strong> 3112 Windsor Rd, Austin, TX 78703</span></li>
-                <li className="flex gap-3"><span className="text-emerald-600 font-bold">✓</span><span><strong>Phone:</strong> <a href="tel:(512) 240-9818" className="text-emerald-600 hover:underline">(512) 240-9818</a></span></li>
+                <li className="flex gap-3"><span className="text-emerald-600 font-bold">✓</span><span><strong>Phone:</strong> <a href="tel:(512) 551-9661" className="text-emerald-600 hover:underline">(512) 551-9661</a></span></li>
                 <li className="flex gap-3"><span className="text-emerald-600 font-bold">✓</span><span><strong>Hours:</strong> Mon-Fri 8am-6pm, Sat by appointment</span></li>
                 <li className="flex gap-3"><span className="text-emerald-600 font-bold">✓</span><span><strong>Kyle collection:</strong> available throughout Kyle, Buda, and Greater Austin</span></li>
               </ul>

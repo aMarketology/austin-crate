@@ -12,7 +12,7 @@ const SLUG = '/services/furniture/outdoor-patio-furniture'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Outdoor & Patio Furniture Shipping Austin Texas',
-    description: 'Specialist outdoor and patio furniture shipping and crating in Austin, Texas. Teak, wrought iron, wicker, and high-end outdoor collections, white-glove service. Call (512) 240-9818.',
+    description: 'Specialist outdoor and patio furniture shipping and crating in Austin, Texas. Teak, wrought iron, wicker, and high-end outdoor collections, white-glove service. Call (512) 551-9661.',
     keywords: [
       'outdoor furniture shipping Austin Texas',
       'patio furniture shipping Austin TX',
@@ -62,7 +62,7 @@ export default function OutdoorFurnitureShipping() {
               Premium outdoor furniture, teak dining sets, wrought iron collections, luxury wicker, and high-end patio pieces, is worth protecting properly. We ship and crate outdoor furniture in Austin and nationwide with the same care we give fine art.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>
@@ -150,7 +150,7 @@ export default function OutdoorFurnitureShipping() {
                 { q: 'Can you ship a complete patio dining set from Austin?', a: 'Yes. We inventory, wrap, and crate complete outdoor dining sets, table, chairs, umbrella, and base, and ship them together with a complete manifest.' },
                 { q: 'Do you ship teak furniture from Austin?', a: 'Yes. Teak is one of the heavier outdoor furniture materials and benefits from proper lift equipment and our liftgate trucks. We wrap teak surfaces to prevent transit scratches on aged or oiled finishes.' },
                 { q: 'Can you ship outdoor furniture cross-country from Austin?', a: 'Yes. We regularly ship outdoor furniture from Austin to all 50 states. Custom crating is strongly recommended for long-distance outdoor furniture shipments.' },
-                { q: 'How much does patio furniture shipping cost in Austin?', a: 'Local patio furniture shipping in Austin starts at $200-$400 for a chair-and-table set. Long-distance crated freight for a full patio set starts at $500+. Call (512) 240-9818 for an accurate quote.' },
+                { q: 'How much does patio furniture shipping cost in Austin?', a: 'Local patio furniture shipping in Austin starts at $200-$400 for a chair-and-table set. Long-distance crated freight for a full patio set starts at $500+. Call (512) 551-9661 for an accurate quote.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-gray-50 border border-gray-200 rounded-xl p-5">
                   <h3 className="font-bold text-gray-900 mb-2">{faq.q}</h3>
@@ -167,7 +167,7 @@ export default function OutdoorFurnitureShipping() {
             <h2 className="text-3xl font-bold mb-4">Ship Your Outdoor Furniture from Austin</h2>
             <p className="text-grey-300 text-lg mb-8">Collection in Greater Austin. Professional crating. Nationwide white-glove delivery.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>

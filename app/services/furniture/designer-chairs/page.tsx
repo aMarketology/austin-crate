@@ -13,7 +13,7 @@ const SLUG = '/services/furniture/designer-chairs'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Designer Chair Shipping & Crating Austin Texas',
-    description: 'Specialist shipping and crating for designer chairs in Austin, Texas. Eames, Knoll, Herman Miller, custom armchairs, accent chairs, and dining chairs, scratch-free white-glove delivery. Call (512) 240-9818.',
+    description: 'Specialist shipping and crating for designer chairs in Austin, Texas. Eames, Knoll, Herman Miller, custom armchairs, accent chairs, and dining chairs, scratch-free white-glove delivery. Call (512) 551-9661.',
     keywords: [
       'designer chair shipping Austin TX',
       'accent chair shipping Austin Texas',
@@ -155,7 +155,7 @@ export default function DesignerChairShipping() {
                 { q: 'How do you handle a set of 8 designer dining chairs?', a: 'Multi-chair sets are crated in shared frames with individual bays. Each chair occupies a padded compartment and cannot contact adjacent chairs during transit. This is more cost-effective than individual crating for each chair while providing the same per-chair protection.' },
                 { q: 'Do you ship vintage mid-century chairs that might be fragile?', a: 'Yes. Older pieces with original upholstery, original finish, or known repair history are assessed before we commit to a crating approach. For very fragile vintage pieces, we may recommend additional support structures inside the crate. We will advise you honestly at the assessment stage.' },
                 { q: 'Can you collect a designer chair at an estate sale or showroom in Austin?', a: 'Yes. We collect from estates, showrooms, auction houses, and private sellers throughout Greater Austin and the surrounding area. We bring the right materials for the collection, no blankets borrowed from a moving truck.' },
-                { q: 'What does shipping a designer chair cost?', a: 'A single chair shipped locally in Austin typically starts at $150–$250. Long-distance crated freight depends on the chair dimensions and destination. A set of dining chairs runs proportionally. Call us at (512) 240-9818 for a free, specific quote.' },
+                { q: 'What does shipping a designer chair cost?', a: 'A single chair shipped locally in Austin typically starts at $150–$250. Long-distance crated freight depends on the chair dimensions and destination. A set of dining chairs runs proportionally. Call us at (512) 551-9661 for a free, specific quote.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-white border border-gray-200 rounded-xl p-5">
                   <h3 className="font-bold text-gray-900 mb-2">{faq.q}</h3>

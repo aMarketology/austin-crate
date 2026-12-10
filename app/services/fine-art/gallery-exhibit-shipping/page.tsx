@@ -13,7 +13,7 @@ const SLUG = '/services/fine-art/gallery-exhibit-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Gallery Exhibit Shipping & Crating Austin Texas',
-    description: 'Full-service gallery exhibit shipping in Austin, Texas. Outgoing and return logistics for gallery shows, art fairs, and traveling exhibitions. Condition reporting, custom crating, and freight coordination. Call (512) 240-9818.',
+    description: 'Full-service gallery exhibit shipping in Austin, Texas. Outgoing and return logistics for gallery shows, art fairs, and traveling exhibitions. Condition reporting, custom crating, and freight coordination. Call (512) 551-9661.',
     keywords: [
       'gallery exhibit shipping Austin TX',
       'art gallery shipping Austin Texas',

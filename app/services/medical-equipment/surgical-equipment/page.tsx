@@ -13,7 +13,7 @@ const SLUG = '/services/medical-equipment/surgical-equipment'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Surgical Equipment Shipping Austin Texas',
-    description: 'Specialist surgical equipment shipping and crating in Austin, Texas. Operating tables, surgical lights, laparoscopic towers, robotic surgery systems, and sterile instrument sets. HIPAA-compliant. Call (512) 240-9818.',
+    description: 'Specialist surgical equipment shipping and crating in Austin, Texas. Operating tables, surgical lights, laparoscopic towers, robotic surgery systems, and sterile instrument sets. HIPAA-compliant. Call (512) 551-9661.',
     keywords: [
       'surgical equipment shipping Austin Texas',
       'operating table shipping Austin TX',
@@ -161,7 +161,7 @@ export default function SurgicalEquipmentShipping() {
                 { q: 'Can you ship a laparoscopic tower to another facility in Texas?', a: 'Yes. Laparoscopic towers ship as multi-component systems. We document and pack the rack unit, all associated components (insufflator, light source, camera processor, monitor), and the scope cases separately.' },
                 { q: 'Do you transport anesthesia machines?', a: 'Yes. Anesthesia machines require the vaporizer(s) to be removed and transported separately (they are shipped upright to prevent liquid anesthetic from migrating into the vaporizer internals). We handle this step and label all components for correct reassembly.' },
                 { q: 'What preparation does my facility need to do before you collect surgical equipment?', a: 'Primarily: decontamination sign-off for any equipment that has been in the OR, vaporizer removal from anesthesia machines, and fluid system purging for insufflators and fluid management units. We will walk through the checklist with your clinical engineering team at scheduling.' },
-                { q: 'How much does surgical equipment transport cost?', a: 'Local within-Austin transport for single OR items typically starts at $350-$600. Multi-item OR suite relocation projects are priced per scope of work. Call (512) 240-9818 for a free project assessment.' },
+                { q: 'How much does surgical equipment transport cost?', a: 'Local within-Austin transport for single OR items typically starts at $350-$600. Multi-item OR suite relocation projects are priced per scope of work. Call (512) 551-9661 for a free project assessment.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-white border border-gray-200 rounded-xl p-5">
                   <h3 className="font-bold text-gray-900 mb-2">{faq.q}</h3>

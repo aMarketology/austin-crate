@@ -12,7 +12,7 @@ const SLUG = '/services/furniture/antique-heirloom-furniture'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Antique & Heirloom Furniture Shipping Austin Texas',
-    description: 'Expert antique and heirloom furniture shipping and crating in Austin, Texas. Period-correct handling, custom wood crates, white-glove service for irreplaceable pieces. Call (512) 240-9818.',
+    description: 'Expert antique and heirloom furniture shipping and crating in Austin, Texas. Period-correct handling, custom wood crates, white-glove service for irreplaceable pieces. Call (512) 551-9661.',
     keywords: [
       'antique furniture shipping Austin Texas',
       'heirloom furniture shipping Austin TX',
@@ -62,7 +62,7 @@ export default function AntiqueFurnitureShipping() {
               Irreplaceable pieces require more than care, they require expertise. We ship and crate antique and heirloom furniture in Austin using period-correct handling techniques and museum-quality crating built in our own shop.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>
@@ -150,7 +150,7 @@ export default function AntiqueFurnitureShipping() {
                 { q: 'Can you ship an antique I bought at an Austin estate sale?', a: 'Absolutely. This is one of our most common requests. We provide collection from private homes, estates, galleries, and auction houses anywhere in Greater Austin.' },
                 { q: 'Do you disassemble antiques for shipping?', a: 'Only when necessary and safe to do so given the construction. We never force disassembly on pieces where it would risk damage. When we do disassemble, we use period-correct techniques.' },
                 { q: 'Is antique furniture shipping insured?', a: 'Yes. All shipments are fully insured. We recommend declared value coverage for high-value antiques, which we can arrange through our freight partners.' },
-                { q: 'How do I get a quote for shipping an antique Austin to anywhere in the US?', a: 'Call (512) 240-9818 or fill out our contact form with dimensions and destination. We will come back with an honest quote, usually within 24 hours.' },
+                { q: 'How do I get a quote for shipping an antique Austin to anywhere in the US?', a: 'Call (512) 551-9661 or fill out our contact form with dimensions and destination. We will come back with an honest quote, usually within 24 hours.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-gray-50 border border-gray-200 rounded-xl p-5">
                   <h3 className="font-bold text-gray-900 mb-2">{faq.q}</h3>
@@ -167,7 +167,7 @@ export default function AntiqueFurnitureShipping() {
             <h2 className="text-3xl font-bold mb-4">Ship Your Antique Furniture with Confidence</h2>
             <p className="text-grey-300 text-lg mb-8">Call us today or request a free quote. We handle irreplaceable pieces every day.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>

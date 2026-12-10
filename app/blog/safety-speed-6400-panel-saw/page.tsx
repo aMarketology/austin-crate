@@ -155,7 +155,7 @@ export default function SafetySpeed6400Blog() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Ready to Get a Quote?</p>
               <p className="text-grey-700 mb-4">
-                Call us at <strong>(512) 240-9818</strong> or fill out our online form. We will get back to you with a custom quote, usually within 24 hours.
+                Call us at <strong>(512) 551-9661</strong> or fill out our online form. We will get back to you with a custom quote, usually within 24 hours.
               </p>
               <Link
                 href="/contact"

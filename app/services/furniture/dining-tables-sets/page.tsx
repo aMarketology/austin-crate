@@ -13,7 +13,7 @@ const SLUG = '/services/furniture/dining-tables-sets'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Dining Table & Set Shipping Austin Texas',
-    description: 'Specialty shipping and crating for dining tables and sets in Austin, Texas. Large tables, chairs, china cabinets, and buffets, white-glove collection and delivery. Call (512) 240-9818.',
+    description: 'Specialty shipping and crating for dining tables and sets in Austin, Texas. Large tables, chairs, china cabinets, and buffets, white-glove collection and delivery. Call (512) 551-9661.',
     keywords: [
       'dining table shipping Austin Texas',
       'dining set shipping Austin TX',
@@ -63,7 +63,7 @@ export default function DiningTableShipping() {
               Large dining tables, complete dining sets, china cabinets, and buffets are notoriously difficult to ship safely. We do it every week. Custom crating and white-glove delivery across Austin and nationwide.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>
@@ -151,7 +151,7 @@ export default function DiningTableShipping() {
                 { q: 'Can you ship a very large dining table in Austin?', a: 'Yes. We have shipped tables up to 12 feet long. Our Safety Speed 6400 panel saw lets us build crates for any dimension. There is no table too large for us to crate properly.' },
                 { q: 'Do you handle glass-top dining tables?', a: 'Yes. Glass tops travel in a dedicated crate, independently padded on all sides with foam and rigid framing. We do not combine glass tops with the table base in the same crate.' },
                 { q: 'Will you disassemble and reassemble my dining table?', a: 'Yes. Leg removal and reinstallation is included in our service. All hardware is bagged and labeled. We reassemble at delivery and level the table in place.' },
-                { q: 'How much does dining table shipping cost in Austin?', a: 'Local dining table shipping in Austin starts around $200–$350. Long-distance crated freight depends on dimensions and destination. Call (512) 240-9818 for a free, itemized quote.' },
+                { q: 'How much does dining table shipping cost in Austin?', a: 'Local dining table shipping in Austin starts around $200–$350. Long-distance crated freight depends on dimensions and destination. Call (512) 551-9661 for a free, itemized quote.' },
                 { q: 'Can you ship a live-edge or single-slab dining table?', a: 'Yes. Live-edge and single-slab tables are some of the most challenging pieces, they are often very heavy, irregularly shaped, and have finished undersides as well as tops. We build the crate for the exact shape of the slab with continuous edge support and foam blocking to prevent any flex along the grain.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-gray-50 border border-gray-200 rounded-xl p-5">
@@ -171,7 +171,7 @@ export default function DiningTableShipping() {
             <h2 className="text-3xl font-bold mb-4">Ready to Ship Your Dining Table or Set?</h2>
             <p className="text-grey-300 text-lg mb-8">We collect anywhere in Greater Austin and ship nationwide. Get a free quote today.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>

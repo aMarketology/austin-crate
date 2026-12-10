@@ -220,7 +220,7 @@ export default function ShipLargeFurnitureTexas() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Ready to Move Your Furniture?</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> or fill out our quote form. Share the piece dimensions and destination and we will get back to you, usually within a few hours.
+                Call <strong>(512) 551-9661</strong> or fill out our quote form. Share the piece dimensions and destination and we will get back to you, usually within a few hours.
               </p>
               <Link
                 href="/contact"

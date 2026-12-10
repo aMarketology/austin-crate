@@ -69,7 +69,7 @@ These are searches made by people ready to buy. Every Tier 1 keyword must have a
 #### Page: `/services/heavy-items`
 - **Target keywords:** heavy package pickup Austin, heavy item shipping Austin, oversized package shipping Austin TX
 - **H1:** Heavy Item Pickup & Shipping in Austin, Texas
-- **Meta description:** Heavy package pickup and oversized item shipping in Austin, TX. We pick up, custom-crate, and ship heavy items — furniture, equipment, machinery — anywhere. Call (512) 240-9818.
+- **Meta description:** Heavy package pickup and oversized item shipping in Austin, TX. We pick up, custom-crate, and ship heavy items — furniture, equipment, machinery — anywhere. Call (512) 551-9661.
 - **Content outline:**
   - What qualifies as "heavy" (70+ lbs, oversized, awkward shapes)
   - Our heavy-item pickup process (free in Greater Austin)
@@ -220,7 +220,7 @@ Add new pages to `lib/content-registry.ts`:
 {
   slug: '/services/heavy-items',
   title: 'Heavy Item Pickup & Shipping Austin TX | Austin Crate & Freight',
-  description: 'Heavy package pickup and oversized item shipping in Austin, TX. Custom crating for furniture, equipment, and machinery. Free quotes. Call (512) 240-9818.',
+  description: 'Heavy package pickup and oversized item shipping in Austin, TX. Custom crating for furniture, equipment, and machinery. Free quotes. Call (512) 551-9661.',
   publishDate: '2026-02-26',
   modifiedDate: '2026-02-26',
   category: 'Services',
@@ -257,7 +257,7 @@ export const heavyItemsFAQSchema = {
       name: 'How much does it cost to ship a heavy item in Austin?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Heavy item shipping costs in Austin depend on weight, dimensions, fragility, and destination. Most local heavy item shipments start at $150–$300. Call (512) 240-9818 for a free quote.'
+        text: 'Heavy item shipping costs in Austin depend on weight, dimensions, fragility, and destination. Most local heavy item shipments start at $150–$300. Call (512) 551-9661 for a free quote.'
       }
     },
     {
@@ -327,7 +327,7 @@ Every page should link to at least 3 other pages on the site. Current gaps:
 - [ ] Ensure NAP (Name, Address, Phone) matches website exactly:
   - **Name:** Austin Crate & Freight
   - **Address:** 3112 Windsor Rd, Austin, TX 78703
-  - **Phone:** (512) 240-9818
+  - **Phone:** (512) 551-9661
 
 ### 5B. Local Citations (Directory Listings)
 

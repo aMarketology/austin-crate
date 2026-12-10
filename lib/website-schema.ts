@@ -34,7 +34,7 @@ export const contactPageSchema = {
   mainEntity: {
     '@type': 'Organization',
     name: 'Austin Crate & Freight',
-    telephone: '(512) 240-9818',
+    telephone: '(512) 551-9661',
     email: 'info@austincrate.com',
     address: {
       '@type': 'PostalAddress',
@@ -46,7 +46,7 @@ export const contactPageSchema = {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '(512) 240-9818',
+      telephone: '(512) 551-9661',
       contactType: 'Customer Service',
       areaServed: ['Austin', 'Round Rock', 'Cedar Park', 'Georgetown'],
       availableLanguage: 'English',

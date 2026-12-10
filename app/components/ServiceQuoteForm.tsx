@@ -2,7 +2,6 @@
 
 import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import emailjs from '@emailjs/browser'
 
 interface ServiceQuoteFormProps {
   serviceName: string
@@ -79,31 +78,7 @@ export default function ServiceQuoteForm({
     const sourceUrl = typeof window !== 'undefined' ? window.location.href : ''
 
     try {
-      if (
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID &&
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID &&
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-      ) {
-        await emailjs.send(
-          process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-          process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-          {
-            from_name: formData.name,
-            from_email: formData.email,
-            from_phone: formData.phone,
-            service_type: serviceLabel,
-            dimensions: dimensionsText,
-            weight: weightText,
-            destination_zip: formData.zipcode || 'Not provided',
-            message: formData.message || `Quote request from ${serviceName} page.`,
-            source_url: sourceUrl,
-            reply_to: formData.email,
-          },
-          process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-        )
-      }
-
-      const sheetResponse = await fetch('/api/contact', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -119,9 +94,12 @@ export default function ServiceQuoteForm({
         }),
       })
 
-      const sheetResult = await sheetResponse.json()
+      const result = await response.json()
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Failed to submit quote request')
+      }
+
       if (
-        sheetResult.success &&
         typeof window !== 'undefined' &&
         typeof (window as any).gtag === 'function'
       ) {
@@ -141,7 +119,7 @@ export default function ServiceQuoteForm({
       router.push('/thank-you')
     } catch (err) {
       console.error('ServiceQuoteForm error:', err)
-      setError('Something went wrong. Please call us directly at (512) 240-9818.')
+      setError('Something went wrong. Please call us directly at (512) 551-9661.')
       setIsSubmitting(false)
     }
   }
@@ -309,10 +287,10 @@ export default function ServiceQuoteForm({
             {isSubmitting ? 'Sending Request...' : 'Request Free Quote →'}
           </button>
           <a
-            href="tel:(512) 240-9818"
+            href="tel:(512) 551-9661"
             className="w-full sm:w-auto text-center py-3.5 px-5 border border-gray-300 hover:border-emerald-600 text-gray-800 font-semibold rounded-lg transition-colors text-sm"
           >
-            Call (512) 240-9818
+            Call (512) 551-9661
           </a>
         </div>
       </form>

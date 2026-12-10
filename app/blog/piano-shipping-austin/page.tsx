@@ -217,7 +217,7 @@ export default function PianoShippingAustin() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Get a Piano Shipping Quote</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> or fill out our contact form. Share the piano type, dimensions, and destination and we will respond fast, usually within a few hours.
+                Call <strong>(512) 551-9661</strong> or fill out our contact form. Share the piano type, dimensions, and destination and we will respond fast, usually within a few hours.
               </p>
               <Link
                 href="/contact"

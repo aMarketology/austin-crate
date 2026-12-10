@@ -13,7 +13,7 @@ const SLUG = '/services/fine-art/art-installation-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Art Installation Shipping & Crating Austin Texas',
-    description: 'Specialist shipping and crating for art installations in Austin, Texas. Multi-component, oversized, and complex installations, component-by-component crating, documentation, and installation coordination. Call (512) 240-9818.',
+    description: 'Specialist shipping and crating for art installations in Austin, Texas. Multi-component, oversized, and complex installations, component-by-component crating, documentation, and installation coordination. Call (512) 551-9661.',
     keywords: [
       'art installation shipping Austin TX',
       'art installation transport Austin Texas',

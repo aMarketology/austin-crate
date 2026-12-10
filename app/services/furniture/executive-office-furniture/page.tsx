@@ -12,7 +12,7 @@ const SLUG = '/services/furniture/executive-office-furniture'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Executive & Office Furniture Shipping Austin Texas',
-    description: 'Specialist office and executive furniture shipping and crating in Austin, Texas. Executive desks, conference tables, credenzas, and full office sets, white-glove service. Call (512) 240-9818.',
+    description: 'Specialist office and executive furniture shipping and crating in Austin, Texas. Executive desks, conference tables, credenzas, and full office sets, white-glove service. Call (512) 551-9661.',
     keywords: [
       'office furniture shipping Austin Texas',
       'executive desk shipping Austin TX',
@@ -62,7 +62,7 @@ export default function OfficeFurnitureShipping() {
               Moving offices, furnishing a new space from an Austin dealer, or shipping an executive desk across the country, we provide the crating, logistics, and white-glove service your commercial furniture requires.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>
@@ -150,7 +150,7 @@ export default function OfficeFurnitureShipping() {
                 { q: 'Can you ship a large executive desk from Austin to another state?', a: 'Yes. We ship executive desks nationwide regularly. We disassemble, crate each component, and coordinate LTL freight with a white-glove delivery carrier at the destination.' },
                 { q: 'Do you work with Austin office furniture dealers and showrooms?', a: 'Yes. We collect directly from dealers and showrooms. Many Austin-area commercial furniture dealers refer their clients to us for specialty shipping.' },
                 { q: 'Can you ship an entire office worth of furniture?', a: 'Yes. For larger jobs we assess the full scope, provide a detailed quote, and coordinate staging and loading to ensure everything is packed and tracked together.' },
-                { q: 'How much does office furniture shipping cost in Austin?', a: 'A single executive desk shipped locally starts at $250-$400. Long-distance crated freight for an executive desk starts at $500+. Call (512) 240-9818 for an itemized quote.' },
+                { q: 'How much does office furniture shipping cost in Austin?', a: 'A single executive desk shipped locally starts at $250-$400. Long-distance crated freight for an executive desk starts at $500+. Call (512) 551-9661 for an itemized quote.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-gray-50 border border-gray-200 rounded-xl p-5">
                   <h3 className="font-bold text-gray-900 mb-2">{faq.q}</h3>
@@ -167,7 +167,7 @@ export default function OfficeFurnitureShipping() {
             <h2 className="text-3xl font-bold mb-4">Ship Your Office Furniture from Austin</h2>
             <p className="text-grey-300 text-lg mb-8">From a single executive desk to a full office, we crate it, ship it, and deliver it right.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>

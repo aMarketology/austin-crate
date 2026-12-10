@@ -6,7 +6,6 @@ import Breadcrumbs from '../components/Breadcrumbs'
 import Image from 'next/image'
 import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import emailjs from '@emailjs/browser'
 
 // Common item size presets, lets customers skip manual measurement entry
 const SIZE_PRESETS = [
@@ -96,30 +95,8 @@ export default function ContactClient() {
     const weightText = unknownDimensions ? 'Unknown' : `${formData.weight} lbs`
     const serviceLabel = formData.serviceType === 'shipping' ? 'Shipping Service' : 'Crate Purchase Only'
 
-    const templateParams = {
-      from_name: formData.name,
-      from_email: formData.email,
-      from_phone: formData.phone,
-      service_type: serviceLabel,
-      dimensions: dimensionsText,
-      weight: weightText,
-      destination_zip: formData.serviceType === 'shipping' ? (formData.zipcode || 'Not provided') : 'N/A',
-      message: formData.message || 'No additional details provided.',
-      source_url: typeof window !== 'undefined' ? window.location.href : '',
-      reply_to: formData.email,
-    }
-
     try {
-      // 1. Send email via EmailJS (existing)
-      await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-        templateParams,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
-      )
-
-      // 2. Save lead to Google Sheet via our API route
-      const sheetResponse = await fetch('/api/contact', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -135,13 +112,13 @@ export default function ContactClient() {
         }),
       })
 
-      const sheetResult = await sheetResponse.json()
-      if (!sheetResult.success) {
-        console.error('⚠️ Google Sheets write failed:', sheetResult.error)
+      const result = await response.json()
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Failed to submit quote request')
       }
 
-      // Fire GA4 generate_lead + Google Ads conversion ONLY if Sheet write succeeded
-      if (sheetResult.success && typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
+      // Fire GA4 generate_lead + Google Ads conversion on confirmed submission
+      if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
         ;(window as any).gtag('event', 'generate_lead', {
           currency: 'USD',
           value: 20.0,
@@ -156,8 +133,8 @@ export default function ContactClient() {
       }
       router.push('/thank-you')
     } catch (err: any) {
-      console.error('EmailJS error:', err)
-      setError('Something went wrong. Please try again or call us at (512) 240-9818.')
+      console.error('Contact form submission error:', err)
+      setError('Something went wrong. Please try again or call us at (512) 551-9661.')
       setIsSubmitting(false)
     }
   }
@@ -197,8 +174,8 @@ export default function ContactClient() {
                 <div className="text-3xl">📞</div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">Phone</h3>
-                  <a href="tel:(512) 240-9818" className="text-emerald-600 font-bold hover:text-emerald-700">
-                    (512) 240-9818
+                  <a href="tel:(512) 551-9661" className="text-emerald-600 font-bold hover:text-emerald-700">
+                    (512) 551-9661
                   </a>
                 </div>
               </div>

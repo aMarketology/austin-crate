@@ -13,7 +13,7 @@ const SLUG = '/services/furniture/antique-furniture-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Antique Furniture Shipping Across Texas | Austin Crate & Freight',
-    description: 'Expert antique furniture shipping across Texas. Custom crating, padded blanket wrap, and white-glove delivery for Victorian, Mid-Century, French Provincial, and all antique styles. Call (512) 240-9818.',
+    description: 'Expert antique furniture shipping across Texas. Custom crating, padded blanket wrap, and white-glove delivery for Victorian, Mid-Century, French Provincial, and all antique styles. Call (512) 551-9661.',
     keywords: [
       'antique furniture shipping Texas',
       'ship antique furniture Texas',

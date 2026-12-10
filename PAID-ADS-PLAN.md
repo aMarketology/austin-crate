@@ -3,7 +3,7 @@
 
 > **Purpose:** Send paid search traffic to each specific service sub-page, matching the searcher's exact request to the exact landing page. Every dollar goes toward bottom-of-funnel buyers — not awareness traffic.
 >
-> **Phone:** (512) 240-9818 · **Conversion page:** `/thank-you` (via `/contact` and inline service-page quote forms)
+> **Phone:** (512) 551-9661 · **Conversion page:** `/thank-you` (via `/contact` and inline service-page quote forms)
 > **Last updated:** December 4, 2026
 
 ---
@@ -63,7 +63,7 @@
 | "large item shipping Austin Texas" | Phrase |
 
 **Ad Headlines (rotate 3):**
-- `Heavy Item Shipping · Austin TX` / `Same-Week Service Available` / `Free Quote: (512) 240-9818`
+- `Heavy Item Shipping · Austin TX` / `Same-Week Service Available` / `Free Quote: (512) 551-9661`
 - `Can't Fit It in a Box?` / `We Crate & Ship Heavy Items` / `Serving All of Austin Metro`
 - `Heavy Freight Crating Austin` / `Custom Crating Included` / `Get a Fast Free Quote`
 
@@ -88,7 +88,7 @@
 **Ad Headlines:**
 - `Pool Table Shipping Austin TX` / `We Disassemble, Crate & Ship` / `Free Quote Today`
 - `Moving Your Pool Table?` / `Insured White-Glove Service` / `Austin's Specialty Shippers`
-- `Pool Table Movers Austin` / `Slate Bed & Custom Crating` / `Call (512) 240-9818`
+- `Pool Table Movers Austin` / `Slate Bed & Custom Crating` / `Call (512) 551-9661`
 
 ---
 
@@ -108,7 +108,7 @@
 **Ad Headlines:**
 - `Motorcycle Crating Austin TX` / `Custom Wood Crates Built On-Site` / `Get a Quote Today`
 - `Ship Your Motorcycle Safely` / `Insured Custom Crating` / `Austin Crate & Freight`
-- `Motorcycle Shipping Austin` / `We Build the Crate — You Ship It` / `(512) 240-9818`
+- `Motorcycle Shipping Austin` / `We Build the Crate — You Ship It` / `(512) 551-9661`
 
 ---
 
@@ -127,7 +127,7 @@
 **Ad Headlines:**
 - `Heavy Equipment Shipping Austin` / `Industrial Crating & Transport` / `Fast Free Quote`
 - `Ship Machinery From Austin TX` / `Palletized & Crated Right` / `Insured & On-Time`
-- `Equipment Transport Austin` / `From 100 lbs to 10,000 lbs` / `Call (512) 240-9818`
+- `Equipment Transport Austin` / `From 100 lbs to 10,000 lbs` / `Call (512) 551-9661`
 
 ---
 
@@ -165,7 +165,7 @@
 **Ad Headlines:**
 - `Antique Furniture Shipping Austin` / `White-Glove Crating & Transport` / `Free Quote`
 - `Protect Your Heirlooms in Transit` / `Custom Wood Crates Built to Fit` / `Insured`
-- `Antique Shipping Austin TX` / `No Bubble Wrap Shortcuts` / `(512) 240-9818`
+- `Antique Shipping Austin TX` / `No Bubble Wrap Shortcuts` / `(512) 551-9661`
 
 ---
 
@@ -288,7 +288,7 @@
 **Ad Headlines:**
 - `Painting Shipping Austin TX` / `Climate-Safe Crating & Transport` / `Get a Quote`
 - `Ship Your Artwork Safely` / `Gallery-Grade Crating in Austin` / `Insured Fine Art Shipping`
-- `Art Shipping Austin` / `We Handle Originals & Prints` / `(512) 240-9818`
+- `Art Shipping Austin` / `We Handle Originals & Prints` / `(512) 551-9661`
 
 ---
 
@@ -372,7 +372,7 @@
 **Ad Headlines:**
 - `Medical Equipment Shipping Austin` / `HIPAA-Aware Transport` / `Insured & On-Time`
 - `Ship Medical Devices Safely` / `Custom Crating for Sensitive Equipment` / `Free Quote`
-- `Medical Transport Austin TX` / `Hospitals, Clinics & Labs Served` / `(512) 240-9818`
+- `Medical Transport Austin TX` / `Hospitals, Clinics & Labs Served` / `(512) 551-9661`
 
 ---
 
@@ -576,7 +576,7 @@
 
 **Ad Headlines:**
 - `Custom Wood Crates Austin TX` / `Built to Your Exact Dimensions` / `Order Online Today`
-- `Buy a Shipping Crate Austin` / `Any Size, Any Item` / `(512) 240-9818`
+- `Buy a Shipping Crate Austin` / `Any Size, Any Item` / `(512) 551-9661`
 
 ---
 
@@ -620,7 +620,7 @@ Add these to every campaign:
 - `15+ Years Experience`
 
 ### Call Extension
-- **(512) 240-9818** — enable on all campaigns
+- **(512) 551-9661** — enable on all campaigns
 - Show during business hours only (Mon–Fri 8am–6pm, Sat 9am–3pm)
 
 ### Location Extension

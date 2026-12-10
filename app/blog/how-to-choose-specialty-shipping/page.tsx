@@ -254,7 +254,7 @@ export default function HowToChooseSpecialtyShipping() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 See How We Answer These Questions.</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> and ask us anything on this list. We will give you straight answers and a real quote before anything moves.
+                Call <strong>(512) 551-9661</strong> and ask us anything on this list. We will give you straight answers and a real quote before anything moves.
               </p>
               <Link
                 href="/contact"
@@ -360,7 +360,7 @@ export default function HowToChooseSpecialtyShipping() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Questions? We Have Straightforward Answers.</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> or use our contact form. We will walk you through exactly what your item needs and give you a real price.
+                Call <strong>(512) 551-9661</strong> or use our contact form. We will walk you through exactly what your item needs and give you a real price.
               </p>
               <Link
                 href="/contact"

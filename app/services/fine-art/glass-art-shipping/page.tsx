@@ -13,7 +13,7 @@ const SLUG = '/services/fine-art/glass-art-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Glass Art Shipping & Crating Austin Texas',
-    description: 'Specialist glass art shipping and crating in Austin, Texas. Blown glass, cast glass, stained glass panels, glass sculpture, and studio art glass. Vibration isolation engineering and zero-crush packing. Call (512) 240-9818.',
+    description: 'Specialist glass art shipping and crating in Austin, Texas. Blown glass, cast glass, stained glass panels, glass sculpture, and studio art glass. Vibration isolation engineering and zero-crush packing. Call (512) 551-9661.',
     keywords: [
       'glass art shipping Austin TX',
       'blown glass shipping Austin Texas',

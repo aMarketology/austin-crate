@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Large Custom-Built Object Shipping Austin TX',
     description:
-      'Specialist shipping for art installations, film props, architectural models, custom fabrications, and branded installations in Austin, TX. Built-to-fit custom crating for non-standard shapes. Call (512) 240-9818.',
+      'Specialist shipping for art installations, film props, architectural models, custom fabrications, and branded installations in Austin, TX. Built-to-fit custom crating for non-standard shapes. Call (512) 551-9661.',
     keywords: [
       'custom built object shipping Austin TX',
       'art installation shipping Austin',

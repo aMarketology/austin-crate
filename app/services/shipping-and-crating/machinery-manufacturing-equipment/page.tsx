@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Machinery & Manufacturing Equipment Shipping Austin TX',
     description:
-      'Heavy equipment crating and freight for CNC machines, laser cutters, industrial presses, robotic cells, and manufacturing equipment in Austin, TX. Rigging, skid prep, and LTL coordination. Call (512) 240-9818.',
+      'Heavy equipment crating and freight for CNC machines, laser cutters, industrial presses, robotic cells, and manufacturing equipment in Austin, TX. Rigging, skid prep, and LTL coordination. Call (512) 551-9661.',
     keywords: [
       'machinery shipping Austin TX',
       'CNC machine shipping Austin',

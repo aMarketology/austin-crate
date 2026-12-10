@@ -13,7 +13,7 @@ const SLUG = '/services/furniture/bedroom-furniture'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Bedroom Furniture Shipping Austin Texas',
-    description: 'Specialist bedroom furniture shipping and crating in Austin, Texas. Platform beds, sleigh beds, dressers, armoires, and nightstands, white-glove collection, disassembly & delivery. Call (512) 240-9818.',
+    description: 'Specialist bedroom furniture shipping and crating in Austin, Texas. Platform beds, sleigh beds, dressers, armoires, and nightstands, white-glove collection, disassembly & delivery. Call (512) 551-9661.',
     keywords: [
       'bedroom furniture shipping Austin Texas',
       'bed frame shipping Austin TX',
@@ -63,7 +63,7 @@ export default function BedroomFurnitureShipping() {
               Platform beds, sleigh beds, four-poster frames, dressers, armoires, and complete bedroom sets, shipped and crated safely from Austin to anywhere. Full disassembly, expert crating, and white-glove reassembly included.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>
@@ -148,7 +148,7 @@ export default function BedroomFurnitureShipping() {
                 { q: 'Do you ship full bedroom sets from Austin?', a: 'Yes. We handle complete bedroom set shipping, bed frame, dresser, nightstands, armoire, and mirror. Every piece is tracked, wrapped, and delivered together.' },
                 { q: 'Can you move a king-size bed frame and headboard?', a: 'Yes, including oversized California King and custom headboards. We disassemble, wrap, and crate at the appropriate protection level for the piece.' },
                 { q: 'Do you ship bedroom furniture long distance from Austin?', a: 'Yes. We offer long-distance bedroom furniture shipping to all 50 states. Crating is recommended for cross-country shipments to protect against multiple freight handling points.' },
-                { q: 'How long does bedroom furniture shipping take from Austin?', a: 'Local delivery in Austin is typically same-week. Long-distance freight to most US destinations takes 3–7 business days depending on destination and carrier. Call (512) 240-9818 for specifics.' },
+                { q: 'How long does bedroom furniture shipping take from Austin?', a: 'Local delivery in Austin is typically same-week. Long-distance freight to most US destinations takes 3–7 business days depending on destination and carrier. Call (512) 551-9661 for specifics.' },
                 { q: 'Can you ship an upholstered headboard without damaging the fabric?', a: 'Yes. Upholstered headboards are wrapped in breathable furniture blankets, never stretch film directly on fabric, which can leave compression marks. Button-tufted headboards get individual pocket padding for each button. We adjust wrap technique to the specific upholstery type.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-gray-50 border border-gray-200 rounded-xl p-5">
@@ -168,7 +168,7 @@ export default function BedroomFurnitureShipping() {
             <h2 className="text-3xl font-bold mb-4">Ship Your Bedroom Furniture from Austin</h2>
             <p className="text-grey-300 text-lg mb-8">Collection in Greater Austin. Professional crating. Nationwide delivery.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>

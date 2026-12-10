@@ -8,7 +8,7 @@ export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Interior Designer Freight Receiving & White-Glove Delivery Austin TX',
     description:
-      'Austin receiving warehouse, freight damage inspection, consolidation, and white-glove client delivery for interior designers and home stagers. Call (512) 240-9818.',
+      'Austin receiving warehouse, freight damage inspection, consolidation, and white-glove client delivery for interior designers and home stagers. Call (512) 551-9661.',
     keywords: [
       'interior designer receiving warehouse Austin TX',
       'designer freight receiving Austin',

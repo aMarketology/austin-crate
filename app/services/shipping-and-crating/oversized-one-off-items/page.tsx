@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Oversized & One-Off Item Shipping Austin TX, When UPS & FedEx Say No',
     description:
-      'Custom crating and freight for oversized, overweight, or one-of-a-kind items that standard carriers refuse in Austin, TX. We quote it, crate it, and ship it, no matter the size or shape. Call (512) 240-9818.',
+      'Custom crating and freight for oversized, overweight, or one-of-a-kind items that standard carriers refuse in Austin, TX. We quote it, crate it, and ship it, no matter the size or shape. Call (512) 551-9661.',
     keywords: [
       'oversized item shipping Austin TX',
       'when UPS refuses to ship Austin',

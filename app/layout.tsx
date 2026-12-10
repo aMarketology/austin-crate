@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     default: 'Austin Crate & Freight | White-Glove Specialty Shipping in Austin, TX',
     template: '%s | Austin Crate & Freight'
   },
-  description: 'Premier specialty shipping company in Austin, Texas providing white-glove services for fine art, designer furniture, and medical equipment. Museum-quality crating, climate-controlled transport, HIPAA-compliant handling. Serving Austin, Round Rock, Cedar Park & Central Texas. Call (512) 240-9818 for free quote.',
+  description: 'Premier specialty shipping company in Austin, Texas providing white-glove services for fine art, designer furniture, and medical equipment. Museum-quality crating, climate-controlled transport, HIPAA-compliant handling. Serving Austin, Round Rock, Cedar Park & Central Texas. Call (512) 551-9661 for free quote.',
   keywords: [
     // Core Services
     'specialty shipping Austin TX',

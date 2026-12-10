@@ -66,7 +66,7 @@ Use this checklist to ensure everything is ready before going live.
 ### Code Review
 
 - [ ] Replaced all placeholder verification codes
-- [ ] Updated company phone number: (512) 240-9818
+- [ ] Updated company phone number: (512) 551-9661
 - [ ] Updated company address: 3112 Windsor Rd, Austin, TX 78703
 - [ ] Updated company email: info@austincrate.com
 - [ ] Verified all internal links work

@@ -13,7 +13,7 @@ const SLUG = '/services/medical-equipment/sensitive-electronics'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Sensitive Medical Electronics Shipping Austin Texas',
-    description: 'Specialist shipping for sensitive medical electronics and calibration-critical devices in Austin, Texas. Infusion pumps, defibrillators, ventilators, and precision clinical electronics, safe transport with calibration protection. Call (512) 240-9818.',
+    description: 'Specialist shipping for sensitive medical electronics and calibration-critical devices in Austin, Texas. Infusion pumps, defibrillators, ventilators, and precision clinical electronics, safe transport with calibration protection. Call (512) 551-9661.',
     keywords: [
       'sensitive medical electronics shipping Austin Texas',
       'calibration equipment transport Austin TX',
@@ -160,8 +160,8 @@ export default function SensitiveElectronicsShipping() {
                 { q: 'Do infusion pumps need to be inspected after transport?', a: 'Yes, biomedical engineering should perform a post-transport functional check and verify calibration before returning any pump to patient use. We transport pumps in a condition that minimizes the probability of calibration shift, but post-transport verification is best practice and required by most facility PM protocols.' },
                 { q: 'Can you ship a fleet of defibrillators from one hospital system to another?', a: 'Yes. We handle hospital fleet transfers regularly. We can coordinate with your biomedical and asset management teams on serial number tracking, accessory accountability, and transport documentation for each unit.' },
                 { q: 'How do you handle lithium battery regulations for medical devices in transit?', a: 'Lithium-ion batteries in medical devices fall under DOT 49 CFR Part 173 regulations for shipping. We follow the applicable ground transport rules: battery state of charge at or below 30%, proper labeling, and documentation. We coordinate with your team to ensure devices are prepared correctly before collection.' },
-                { q: 'Can you transport ventilators on short notice for emergency facility needs?', a: 'We can often accommodate same-day or next-day transport for urgent clinical needs within Austin. Call (512) 240-9818 directly to discuss timeline, urgent medical equipment moves are something we prioritize.' },
-                { q: 'What does sensitive medical electronics transport cost?', a: 'Individual units typically start at $150–$350 for local Austin moves. High-value or highly fragile devices that require custom crating are priced per project. Fleet moves are priced per unit at a volume rate. Call (512) 240-9818 for a free quote.' },
+                { q: 'Can you transport ventilators on short notice for emergency facility needs?', a: 'We can often accommodate same-day or next-day transport for urgent clinical needs within Austin. Call (512) 551-9661 directly to discuss timeline, urgent medical equipment moves are something we prioritize.' },
+                { q: 'What does sensitive medical electronics transport cost?', a: 'Individual units typically start at $150–$350 for local Austin moves. High-value or highly fragile devices that require custom crating are priced per project. Fleet moves are priced per unit at a volume rate. Call (512) 551-9661 for a free quote.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-white border border-gray-200 rounded-xl p-5">
                   <h3 className="font-bold text-gray-900 mb-2">{faq.q}</h3>

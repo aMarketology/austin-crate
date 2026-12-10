@@ -237,10 +237,10 @@ export default function About() {
                 Ready to ship with confidence? Contact our specialty shipping experts for a free consultation and detailed quote.
               </p>
               <a
-                href="tel:(512) 240-9818"
+                href="tel:(512) 551-9661"
                 className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg inline-block transition"
               >
-                Call (512) 240-9818
+                Call (512) 551-9661
               </a>
             </div>
           </div>

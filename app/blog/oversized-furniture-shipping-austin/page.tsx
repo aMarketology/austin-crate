@@ -73,7 +73,7 @@ export default function OversizedFurnitureShippingAustin() {
         name: 'How much does oversized furniture shipping cost in Austin?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Oversized furniture shipping in Austin typically starts at $200–$400 for local delivery within Greater Austin. For cross-Texas shipments (Austin to Houston, Dallas, or San Antonio), expect $400–$1,200 depending on size and whether crating is required. Nationwide freight for oversized furniture runs $800–$3,500+. Crating adds $150–$500 depending on dimensions. Call (512) 240-9818 for a free quote.',
+          text: 'Oversized furniture shipping in Austin typically starts at $200–$400 for local delivery within Greater Austin. For cross-Texas shipments (Austin to Houston, Dallas, or San Antonio), expect $400–$1,200 depending on size and whether crating is required. Nationwide freight for oversized furniture runs $800–$3,500+. Crating adds $150–$500 depending on dimensions. Call (512) 551-9661 for a free quote.',
         },
       },
       {
@@ -204,7 +204,7 @@ export default function OversizedFurnitureShippingAustin() {
               We need three things to quote an oversized furniture job: the dimensions (length, width, height), approximate weight, and the collection and delivery addresses. If you can send photos, even better — we can spot things like marble tops, glass panels, or delicate legs that affect how we crate.
             </p>
             <p>
-              Call (512) 240-9818 or use our{' '}
+              Call (512) 551-9661 or use our{' '}
               <Link href="/contact" className="text-emerald-600 hover:underline">
                 online quote form
               </Link>{' '}
@@ -248,7 +248,7 @@ export default function OversizedFurnitureShippingAustin() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Get a Free Quote for Oversized Furniture Shipping</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> with your piece dimensions and collection/delivery locations. We'll quote you the same day.
+                Call <strong>(512) 551-9661</strong> with your piece dimensions and collection/delivery locations. We'll quote you the same day.
               </p>
               <Link
                 href="/contact"
@@ -307,7 +307,7 @@ export default function OversizedFurnitureShippingAustin() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-grey-500 text-xs mt-3">Estimates include standard handling. Custom crating adds $150–$500. Call (512) 240-9818 for an exact quote.</p>
+              <p className="text-grey-500 text-xs mt-3">Estimates include standard handling. Custom crating adds $150–$500. Call (512) 551-9661 for an exact quote.</p>
             </div>
 
             <h2>Frequently Asked Questions</h2>
@@ -319,7 +319,7 @@ export default function OversizedFurnitureShippingAustin() {
 
             <h3>How much does oversized furniture shipping cost in Austin?</h3>
             <p>
-              Local Austin delivery starts at $200–$400. Cross-Texas shipments run $400–$1,200. Nationwide freight for oversized furniture runs $800–$3,500+. Crating adds $150–$500. Call (512) 240-9818 for a free quote.
+              Local Austin delivery starts at $200–$400. Cross-Texas shipments run $400–$1,200. Nationwide freight for oversized furniture runs $800–$3,500+. Crating adds $150–$500. Call (512) 551-9661 for a free quote.
             </p>
 
             <h3>Will UPS or FedEx ship oversized furniture?</h3>
@@ -340,7 +340,7 @@ export default function OversizedFurnitureShippingAustin() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Ready to Ship Your Oversized Piece?</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> or get a free quote online. We serve all of Austin, Round Rock, Cedar Park, Georgetown, and throughout Central Texas.
+                Call <strong>(512) 551-9661</strong> or get a free quote online. We serve all of Austin, Round Rock, Cedar Park, Georgetown, and throughout Central Texas.
               </p>
               <Link
                 href="/contact"

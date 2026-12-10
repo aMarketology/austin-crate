@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Large TV & Display Panel Shipping Austin TX',
     description:
-      'Specialist shipping for 65"+ TVs, OLED/QLED panels, LED video walls, digital signage, and commercial displays in Austin, TX. Vertical transport and shock-isolated panel crating. Call (512) 240-9818.',
+      'Specialist shipping for 65"+ TVs, OLED/QLED panels, LED video walls, digital signage, and commercial displays in Austin, TX. Vertical transport and shock-isolated panel crating. Call (512) 551-9661.',
     keywords: [
       'large TV shipping Austin TX',
       'flat screen TV shipping Austin',

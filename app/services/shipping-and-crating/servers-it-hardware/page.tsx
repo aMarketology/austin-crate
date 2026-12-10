@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Server & IT Hardware Shipping Austin TX',
     description:
-      'Custom crating and shipping for servers, networking gear, storage arrays, and rack equipment in Austin, TX. Anti-static packaging, component logging, and data-center delivery coordination. Call (512) 240-9818.',
+      'Custom crating and shipping for servers, networking gear, storage arrays, and rack equipment in Austin, TX. Anti-static packaging, component logging, and data-center delivery coordination. Call (512) 551-9661.',
     keywords: [
       'server shipping Austin TX',
       'IT hardware shipping Austin',

@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Semiconductor & Precision Tech Equipment Shipping Austin TX',
     description:
-      'Specialist shipping for semiconductor equipment, wafer inspection systems, probe stations, metrology tools, and ESD-sensitive devices in Austin, TX. Vibration-isolated crating and chain-of-custody documentation. Call (512) 240-9818.',
+      'Specialist shipping for semiconductor equipment, wafer inspection systems, probe stations, metrology tools, and ESD-sensitive devices in Austin, TX. Vibration-isolated crating and chain-of-custody documentation. Call (512) 551-9661.',
     keywords: [
       'semiconductor equipment shipping Austin TX',
       'precision tech shipping Austin',

@@ -265,13 +265,13 @@ export default function Home() {
             className="flex flex-col sm:flex-row gap-3 justify-center mb-10 px-4"
           >
             <a
-              href="tel:(512) 240-9818"
+              href="tel:(512) 551-9661"
               className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-emerald hover:bg-emerald-600 border-2 border-emerald font-semibold text-white text-base shadow-[4px_4px_0_0_#111827] active:shadow-none active:translate-x-1 active:translate-y-1 transition-all"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
               </svg>
-              <span>(512) 240-9818</span>
+              <span>(512) 551-9661</span>
             </a>
             <Link
               href="/contact"
@@ -401,13 +401,13 @@ export default function Home() {
                 className="flex flex-row gap-4 pt-2"
               >
                 <a
-                  href="tel:(512) 240-9818"
+                  href="tel:(512) 551-9661"
                   className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald border-2 border-emerald font-semibold text-white hover:bg-emerald-600 hover:border-emerald-600 shadow-[4px_4px_0_0_#111827] hover:shadow-[2px_2px_0_0_#111827] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-200"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                   </svg>
-                  (512) 240-9818
+                  (512) 551-9661
                 </a>
                 
                 <Link
@@ -702,13 +702,13 @@ export default function Home() {
           {/* CTA in Services Section */}
           <div className="text-center py-8 md:py-12">
             <a
-              href="tel:(512) 240-9818"
+              href="tel:(512) 551-9661"
               className="inline-flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-5 bg-emerald hover:bg-emerald-600 rounded-lg font-bold text-base md:text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300"
             >
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
               </svg>
-              (512) 240-9818
+              (512) 551-9661
             </a>
           </div>
         </div>
@@ -865,13 +865,13 @@ export default function Home() {
           {/* CTA Buttons Row */}
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
             <a
-              href="tel:(512) 240-9818"
+              href="tel:(512) 551-9661"
               className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 py-3 md:px-10 md:py-5 bg-emerald hover:bg-emerald-600 rounded-lg font-bold text-sm md:text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300"
             >
               <svg className="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
               </svg>
-              (512) 240-9818
+              (512) 551-9661
             </a>
             
             <Link

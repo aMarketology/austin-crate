@@ -217,7 +217,7 @@ export default function PrepareFurnitureForShipping() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Questions Before Collection? We Are Here.</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> and describe your piece. We will walk you through exactly what to prep, what we handle, and give you a quote in minutes.
+                Call <strong>(512) 551-9661</strong> and describe your piece. We will walk you through exactly what to prep, what we handle, and give you a quote in minutes.
               </p>
               <Link
                 href="/contact"
@@ -359,7 +359,7 @@ export default function PrepareFurnitureForShipping() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-grey-500 text-xs mt-3">Estimates only. Final pricing depends on dimensions, crating requirements, and destination. Call (512) 240-9818 for an exact quote.</p>
+              <p className="text-grey-500 text-xs mt-3">Estimates only. Final pricing depends on dimensions, crating requirements, and destination. Call (512) 551-9661 for an exact quote.</p>
             </div>
 
             <h2>Frequently Asked Questions</h2>
@@ -392,7 +392,7 @@ export default function PrepareFurnitureForShipping() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Ready to Ship? We Handle the Hard Part.</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> or request a free quote online. We serve all of Austin, Round Rock, Cedar Park, Georgetown, and throughout Central Texas.
+                Call <strong>(512) 551-9661</strong> or request a free quote online. We serve all of Austin, Round Rock, Cedar Park, Georgetown, and throughout Central Texas.
               </p>
               <Link
                 href="/contact"

@@ -49,10 +49,10 @@ export default function AboutUsPage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 mt-8">
                   <a
-                    href="tel:(512) 240-9818"
+                    href="tel:(512) 551-9661"
                     className="inline-flex items-center justify-center px-7 py-3.5 bg-emerald border-2 border-emerald text-white font-semibold shadow-[4px_4px_0_0_#111827] hover:bg-emerald-600 hover:border-emerald-600 hover:shadow-[2px_2px_0_0_#111827] hover:translate-x-[2px] hover:translate-y-[2px] transition-all"
                   >
-                    Call (512) 240-9818
+                    Call (512) 551-9661
                   </a>
                   <a
                     href={storeUrl}

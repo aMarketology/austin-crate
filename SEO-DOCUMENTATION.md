@@ -87,7 +87,7 @@ All site-wide SEO settings in one place:
 export const SITE_CONFIG = {
   name: 'Austin Crate & Freight',
   url: 'https://austincrate.com',
-  phone: '(512) 240-9818',
+  phone: '(512) 551-9661',
   email: 'info@austincrate.com',
   address: {
     street: '3112 Windsor Rd',
@@ -377,7 +377,7 @@ Each includes:
 Austin Crate & Freight
 3112 Windsor Rd
 Austin, TX 78703
-(512) 240-9818
+(512) 551-9661
 ```
 
 ### Service Areas

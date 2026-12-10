@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Aerospace & Specialty Parts Shipping Austin TX',
     description:
-      'Specialist crating and freight for aerospace components, avionics assemblies, composite panels, tooling fixtures, and precision hardware in Austin, TX. Chain-of-custody documentation and ESD protection. Call (512) 240-9818.',
+      'Specialist crating and freight for aerospace components, avionics assemblies, composite panels, tooling fixtures, and precision hardware in Austin, TX. Chain-of-custody documentation and ESD protection. Call (512) 551-9661.',
     keywords: [
       'aerospace parts shipping Austin TX',
       'aerospace component shipping Austin',

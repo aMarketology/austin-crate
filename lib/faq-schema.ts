@@ -33,7 +33,7 @@ export const faqSchema = {
       name: 'How do I get a shipping quote?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Call us at (512) 240-9818 or fill out our online contact form with details about your item (dimensions, weight, collection/delivery locations). We provide free, detailed quotes within 24 hours.'
+        text: 'Call us at (512) 551-9661 or fill out our online contact form with details about your item (dimensions, weight, collection/delivery locations). We provide free, detailed quotes within 24 hours.'
       }
     },
     {
@@ -143,7 +143,7 @@ export const furnitureFAQSchema = {
       name: 'How much does furniture shipping and crating cost in Austin, Texas?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Local furniture shipping in Austin typically starts at $200–$500 depending on size, weight, and whether crating is needed. Custom furniture crating starts around $150–$400 depending on dimensions. Long-distance furniture freight is priced by weight-class and destination. Call (512) 240-9818 for a free, no-obligation quote.'
+        text: 'Local furniture shipping in Austin typically starts at $200–$500 depending on size, weight, and whether crating is needed. Custom furniture crating starts around $150–$400 depending on dimensions. Long-distance furniture freight is priced by weight-class and destination. Call (512) 551-9661 for a free, no-obligation quote.'
       }
     },
     {
@@ -198,7 +198,7 @@ export const heavyItemsFAQSchema = {
       name: 'How much does it cost to ship a heavy item in Austin?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Heavy item shipping costs in Austin depend on weight, dimensions, fragility, and destination. Most local heavy item shipments start at $150–$300. Long-distance freight starts at $300+. Call (512) 240-9818 for a free quote.'
+        text: 'Heavy item shipping costs in Austin depend on weight, dimensions, fragility, and destination. Most local heavy item shipments start at $150–$300. Long-distance freight starts at $300+. Call (512) 551-9661 for a free quote.'
       }
     },
     {
@@ -253,7 +253,7 @@ export const oversizedShippingFAQSchema = {
       name: 'How do I ship something too big for FedEx or UPS?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Call Austin Crate & Freight at (512) 240-9818. We collect oversized items at your location, build a custom crate at our Austin facility, and coordinate freight transport to any destination in the US. No size or weight limit.'
+        text: 'Call Austin Crate & Freight at (512) 551-9661. We collect oversized items at your location, build a custom crate at our Austin facility, and coordinate freight transport to any destination in the US. No size or weight limit.'
       }
     },
     {

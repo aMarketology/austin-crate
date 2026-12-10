@@ -13,7 +13,7 @@ const SLUG = '/services/fine-art/sculpture-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Sculpture Shipping & Crating Austin Texas',
-    description: 'Expert sculpture shipping and custom crating in Austin, Texas. Bronze, stone, ceramic, glass, and mixed-media sculptures, custom foam mounts, vibration isolation, and white-glove handling. Call (512) 240-9818.',
+    description: 'Expert sculpture shipping and custom crating in Austin, Texas. Bronze, stone, ceramic, glass, and mixed-media sculptures, custom foam mounts, vibration isolation, and white-glove handling. Call (512) 551-9661.',
     keywords: [
       'sculpture shipping Austin TX',
       'sculpture crating Austin Texas',

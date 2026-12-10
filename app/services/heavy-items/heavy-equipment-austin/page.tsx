@@ -13,7 +13,7 @@ const SLUG = '/services/heavy-items/heavy-equipment-austin'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Heavy Equipment Shipping for Austin Businesses',
-    description: 'Heavy equipment shipping and crating in Austin, Texas. Industrial machinery, manufacturing equipment, trade show displays, and commercial fixtures, liftgate service and LTL freight. Call (512) 240-9818.',
+    description: 'Heavy equipment shipping and crating in Austin, Texas. Industrial machinery, manufacturing equipment, trade show displays, and commercial fixtures, liftgate service and LTL freight. Call (512) 551-9661.',
     keywords: [
       'heavy equipment shipping Austin',
       'industrial equipment transport Austin TX',

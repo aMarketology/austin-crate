@@ -13,7 +13,7 @@ const SLUG = '/services/medical-equipment/lab-equipment'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Laboratory Equipment Shipping Austin Texas',
-    description: 'Specialist laboratory equipment shipping and crating in Austin, Texas. Centrifuges, analyzers, microscopes, PCR machines, incubators, and biotech instruments, HIPAA-compliant transport. Call (512) 240-9818.',
+    description: 'Specialist laboratory equipment shipping and crating in Austin, Texas. Centrifuges, analyzers, microscopes, PCR machines, incubators, and biotech instruments, HIPAA-compliant transport. Call (512) 551-9661.',
     keywords: [
       'lab equipment shipping Austin Texas',
       'laboratory equipment transport Austin TX',
@@ -161,7 +161,7 @@ export default function LabEquipmentShipping() {
                 { q: 'Can you move a biosafety cabinet between Austin labs?', a: 'Yes. Class II biosafety cabinets require decontamination certification before relocation, typically with formaldehyde fumigation by a certified technician. We coordinate this step with your biosafety officer. We then handle the transport and coordinate recertification on the receiving side.' },
                 { q: 'Can you ship a confocal microscope long-distance?', a: 'Yes. Confocal systems require the most careful handling of any optical instrument, objectives removed, scanhead locking, motorized stage locking, and vibration-isolated crating. We ship confocal and multi-photon systems to other Texas facilities and out of state.' },
                 { q: 'What is your coverage for lab equipment in Austin?', a: 'We collect and deliver throughout Greater Austin, the UT campus area, the Domain area, medical district facilities, and surrounding cities including Round Rock, Cedar Park, Georgetown, and Pflugerville.' },
-                { q: 'How much does lab equipment shipping cost?', a: 'Benchtop analyzers and small instruments typically start at $200-$400 for local Austin moves. Larger systems (flow cytometers, biosafety cabinets, wide-field microscopes) are priced per project. Call (512) 240-9818 for a free quote.' },
+                { q: 'How much does lab equipment shipping cost?', a: 'Benchtop analyzers and small instruments typically start at $200-$400 for local Austin moves. Larger systems (flow cytometers, biosafety cabinets, wide-field microscopes) are priced per project. Call (512) 551-9661 for a free quote.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-white border border-gray-200 rounded-xl p-5">
                   <h3 className="font-bold text-gray-900 mb-2">{faq.q}</h3>

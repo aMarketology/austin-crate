@@ -40,7 +40,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/',
     title: 'Austin Specialty Shipping & Custom Crating | Furniture Crating & Heavy Collection | Austin Crate & Freight',
     description:
-      'Austin Texas specialty shipping & custom crating company. Furniture shipping and crating, fine art transport, heavy package collection, and medical equipment shipping. Museum-quality care. Call (512) 240-9818.',
+      'Austin Texas specialty shipping & custom crating company. Furniture shipping and crating, fine art transport, heavy package collection, and medical equipment shipping. Museum-quality care. Call (512) 551-9661.',
     publishDate: '2024-01-01',
     modifiedDate: '2026-03-07',
     category: 'Core',
@@ -66,7 +66,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/contact',
     title: 'Contact Austin Crate & Freight | Get a Free Quote',
     description:
-      'Contact Austin Crate & Freight for a free quote on specialty shipping. Call (512) 240-9818 or send us a message. Serving Austin, Round Rock, Cedar Park & Central Texas.',
+      'Contact Austin Crate & Freight for a free quote on specialty shipping. Call (512) 551-9661 or send us a message. Serving Austin, Round Rock, Cedar Park & Central Texas.',
     publishDate: '2024-01-01',
     modifiedDate: '2026-02-01',
     category: 'Core',
@@ -92,7 +92,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/buy-a-crate',
     title: 'Custom Wood Shipping Crates Austin TX | Buy a Crate | Austin Crate & Freight',
     description:
-      'Order custom wood shipping crates in Austin, Texas. Museum-quality crating for fine art, heavy items, oversized packages, and furniture. Built to spec, fully insured. Call (512) 240-9818.',
+      'Order custom wood shipping crates in Austin, Texas. Museum-quality crating for fine art, heavy items, oversized packages, and furniture. Built to spec, fully insured. Call (512) 551-9661.',
     publishDate: '2024-01-01',
     modifiedDate: '2026-02-26',
     category: 'Core',
@@ -133,7 +133,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/furniture',
     title: 'Furniture Shipping & Crating Austin Texas | White-Glove Service | Austin Crate & Freight',
     description:
-      'Expert furniture shipping and crating in Austin, Texas. Custom wood crates built in-house, white-glove collection, disassembly & reassembly for designer, antique & heavy furniture. Scratch-free guarantee. Call (512) 240-9818.',
+      'Expert furniture shipping and crating in Austin, Texas. Custom wood crates built in-house, white-glove collection, disassembly & reassembly for designer, antique & heavy furniture. Scratch-free guarantee. Call (512) 551-9661.',
     publishDate: '2024-01-01',
     modifiedDate: '2026-04-27',
     category: 'Services',
@@ -145,7 +145,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/designer-sofas-sectionals',
     title: 'Designer Sofa & Sectional Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Specialist shipping and crating for designer sofas and sectionals in Austin, Texas. White-glove collection, custom crating, and scratch-free delivery for luxury seating brands. Call (512) 240-9818.',
+    description: 'Specialist shipping and crating for designer sofas and sectionals in Austin, Texas. White-glove collection, custom crating, and scratch-free delivery for luxury seating brands. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -157,7 +157,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/antique-heirloom-furniture',
     title: 'Antique & Heirloom Furniture Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Expert antique and heirloom furniture shipping and crating in Austin, Texas. Period-correct handling, custom wood crates, white-glove service for irreplaceable pieces. Call (512) 240-9818.',
+    description: 'Expert antique and heirloom furniture shipping and crating in Austin, Texas. Period-correct handling, custom wood crates, white-glove service for irreplaceable pieces. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -169,7 +169,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/dining-tables-sets',
     title: 'Dining Table & Set Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Specialty shipping and crating for dining tables and sets in Austin, Texas. Large tables, chairs, china cabinets, and buffets — white-glove collection and delivery. Call (512) 240-9818.',
+    description: 'Specialty shipping and crating for dining tables and sets in Austin, Texas. Large tables, chairs, china cabinets, and buffets — white-glove collection and delivery. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -181,7 +181,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/bedroom-furniture',
     title: 'Bedroom Furniture Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Specialist bedroom furniture shipping and crating in Austin, Texas. Platform beds, sleigh beds, dressers, armoires, and nightstands — white-glove collection, disassembly & delivery. Call (512) 240-9818.',
+    description: 'Specialist bedroom furniture shipping and crating in Austin, Texas. Platform beds, sleigh beds, dressers, armoires, and nightstands — white-glove collection, disassembly & delivery. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -193,7 +193,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/custom-handmade-furniture',
     title: 'Custom & Handmade Furniture Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Specialty shipping and crating for custom and handmade furniture in Austin, Texas. One-of-a-kind pieces built by local craftsmen deserve museum-quality protection. Call (512) 240-9818.',
+    description: 'Specialty shipping and crating for custom and handmade furniture in Austin, Texas. One-of-a-kind pieces built by local craftsmen deserve museum-quality protection. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -205,7 +205,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/executive-office-furniture',
     title: 'Executive & Office Furniture Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Specialist office and executive furniture shipping and crating in Austin, Texas. Executive desks, conference tables, credenzas, and full office sets — white-glove service. Call (512) 240-9818.',
+    description: 'Specialist office and executive furniture shipping and crating in Austin, Texas. Executive desks, conference tables, credenzas, and full office sets — white-glove service. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -217,7 +217,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/oversized-heavy-furniture',
     title: 'Oversized & Heavy Furniture Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Specialist oversized and heavy furniture shipping and crating in Austin, Texas. Pieces too large or heavy for standard carriers — custom crating, liftgate, and white-glove delivery. Call (512) 240-9818.',
+    description: 'Specialist oversized and heavy furniture shipping and crating in Austin, Texas. Pieces too large or heavy for standard carriers — custom crating, liftgate, and white-glove delivery. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -229,7 +229,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/outdoor-patio-furniture',
     title: 'Outdoor & Patio Furniture Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Specialist outdoor and patio furniture shipping and crating in Austin, Texas. Teak, wrought iron, wicker, and high-end outdoor collections — white-glove service. Call (512) 240-9818.',
+    description: 'Specialist outdoor and patio furniture shipping and crating in Austin, Texas. Teak, wrought iron, wicker, and high-end outdoor collections — white-glove service. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -241,7 +241,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/designer-chairs',
     title: 'Designer Chair Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Specialist shipping and crating for designer chairs in Austin, Texas. Eames, Herman Miller, Knoll, Barcelona, and Bertoia chairs — white-glove collection and delivery. Call (512) 240-9818.',
+    description: 'Specialist shipping and crating for designer chairs in Austin, Texas. Eames, Herman Miller, Knoll, Barcelona, and Bertoia chairs — white-glove collection and delivery. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -253,7 +253,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/cabinets-credenzas',
     title: 'Cabinet & Credenza Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Specialist cabinet and credenza shipping in Austin, Texas. Display cabinets, china cabinets, media credenzas, and sideboards — custom crating and white-glove delivery. Call (512) 240-9818.',
+    description: 'Specialist cabinet and credenza shipping in Austin, Texas. Display cabinets, china cabinets, media credenzas, and sideboards — custom crating and white-glove delivery. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -265,7 +265,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/grandfather-clock-shipping',
     title: 'Grandfather Clock Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Specialist grandfather clock shipping and crating in Austin, Texas. Pendulum removal, weight packaging, movement protection, and tall-case crating. Call (512) 240-9818.',
+    description: 'Specialist grandfather clock shipping and crating in Austin, Texas. Pendulum removal, weight packaging, movement protection, and tall-case crating. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -277,7 +277,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/marble-stone-furniture',
     title: 'Marble & Stone Furniture Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Expert marble and stone furniture shipping and crating in Austin, Texas. Marble dining tables, travertine tops, granite surfaces, and carved stone pieces — safe delivery nationwide. Call (512) 240-9818.',
+    description: 'Expert marble and stone furniture shipping and crating in Austin, Texas. Marble dining tables, travertine tops, granite surfaces, and carved stone pieces — safe delivery nationwide. Call (512) 551-9661.',
     publishDate: '2026-03-07',
     modifiedDate: '2026-03-07',
     category: 'Services',
@@ -368,7 +368,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/heavy-items',
     title: 'Heavy Item Collection & Shipping Austin TX | Austin Crate & Freight',
     description:
-      'Heavy package collection and oversized item shipping in Austin, TX. Custom crating for furniture, equipment, and machinery. Local collection. Call (512) 240-9818.',
+      'Heavy package collection and oversized item shipping in Austin, TX. Custom crating for furniture, equipment, and machinery. Local collection. Call (512) 551-9661.',
     publishDate: '2026-02-26',
     modifiedDate: '2026-04-27',
     category: 'Services',
@@ -394,7 +394,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/shipping-and-crating',
     title: 'Specialty Shipping & Custom Crating Austin TX | Tech, Industrial & Oversized',
     description:
-      'Custom crating and specialty freight for tech equipment, IT hardware, audio gear, large TVs, machinery, trade show displays, and oversized one-off items in Austin, TX. Call (512) 240-9818.',
+      'Custom crating and specialty freight for tech equipment, IT hardware, audio gear, large TVs, machinery, trade show displays, and oversized one-off items in Austin, TX. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -407,7 +407,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/shipping-and-crating/servers-it-hardware',
     title: 'Server & IT Hardware Shipping Austin TX | Rack Server & Network Equipment Crating',
     description:
-      'Custom crating and shipping for servers, networking gear, storage arrays, and rack equipment in Austin, TX. Anti-static packaging and component logging. Call (512) 240-9818.',
+      'Custom crating and shipping for servers, networking gear, storage arrays, and rack equipment in Austin, TX. Anti-static packaging and component logging. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -420,7 +420,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/shipping-and-crating/audio-equipment-studio-gear',
     title: 'Audio Equipment & Studio Gear Shipping Austin TX | Console & Monitor Crating',
     description:
-      'Specialist shipping for studio monitors, mixing consoles, rack gear, synthesizers, and PA systems in Austin, TX. Shock-isolated crating and humidity protection. Call (512) 240-9818.',
+      'Specialist shipping for studio monitors, mixing consoles, rack gear, synthesizers, and PA systems in Austin, TX. Shock-isolated crating and humidity protection. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -433,7 +433,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/shipping-and-crating/large-tvs-display-panels',
     title: 'Large TV & Display Panel Shipping Austin TX | OLED, LED Wall & Digital Signage',
     description:
-      'Specialist shipping for 65"+ TVs, OLED panels, LED video walls, and digital signage in Austin, TX. Vertical transport and shock-isolated panel crating. Call (512) 240-9818.',
+      'Specialist shipping for 65"+ TVs, OLED panels, LED video walls, and digital signage in Austin, TX. Vertical transport and shock-isolated panel crating. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -446,7 +446,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/shipping-and-crating/semiconductor-precision-tech',
     title: 'Semiconductor & Precision Tech Equipment Shipping Austin TX',
     description:
-      'Specialist shipping for semiconductor equipment, wafer inspection systems, probe stations, and metrology tools in Austin, TX. Vibration isolation and ESD protection. Call (512) 240-9818.',
+      'Specialist shipping for semiconductor equipment, wafer inspection systems, probe stations, and metrology tools in Austin, TX. Vibration isolation and ESD protection. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -459,7 +459,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/shipping-and-crating/machinery-manufacturing-equipment',
     title: 'Machinery & Manufacturing Equipment Shipping Austin TX | CNC & Industrial Freight',
     description:
-      'Heavy equipment crating and freight for CNC machines, laser cutters, industrial presses, and robotic cells in Austin, TX. Rigging, skid prep, and LTL coordination. Call (512) 240-9818.',
+      'Heavy equipment crating and freight for CNC machines, laser cutters, industrial presses, and robotic cells in Austin, TX. Rigging, skid prep, and LTL coordination. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -472,7 +472,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/shipping-and-crating/trade-show-booths-displays',
     title: 'Trade Show Booth & Display Shipping Austin TX | Exhibit Freight',
     description:
-      'On-time shipping for trade show booths, modular exhibits, LED lightboxes, and display systems in Austin, TX. Return shipping coordination and inventory logging. Call (512) 240-9818.',
+      'On-time shipping for trade show booths, modular exhibits, LED lightboxes, and display systems in Austin, TX. Return shipping coordination and inventory logging. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -485,7 +485,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/shipping-and-crating/large-custom-built-objects',
     title: 'Large Custom-Built Object Shipping Austin TX | Art, Props & Fabrications',
     description:
-      'Specialist shipping for art installations, film props, architectural models, and custom fabrications in Austin, TX. Built-to-fit custom crating for non-standard shapes. Call (512) 240-9818.',
+      'Specialist shipping for art installations, film props, architectural models, and custom fabrications in Austin, TX. Built-to-fit custom crating for non-standard shapes. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -498,7 +498,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/shipping-and-crating/aerospace-specialty-parts',
     title: 'Aerospace & Specialty Parts Shipping Austin TX | Avionics & Composite Crating',
     description:
-      'Specialist crating and freight for aerospace components, avionics assemblies, composite panels, and precision hardware in Austin, TX. Chain-of-custody documentation. Call (512) 240-9818.',
+      'Specialist crating and freight for aerospace components, avionics assemblies, composite panels, and precision hardware in Austin, TX. Chain-of-custody documentation. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -511,7 +511,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/services/shipping-and-crating/oversized-one-off-items',
     title: 'Oversized One-Off Item Shipping Austin TX — When UPS & FedEx Say No',
     description:
-      'Custom crating and freight for oversized, overweight, or one-of-a-kind items that standard carriers refuse in Austin, TX. We quote it, crate it, and ship it. Call (512) 240-9818.',
+      'Custom crating and freight for oversized, overweight, or one-of-a-kind items that standard carriers refuse in Austin, TX. We quote it, crate it, and ship it. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -526,7 +526,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/round-rock',
     title: 'Specialty Shipping & Crating Round Rock TX | Furniture Shipping | Austin Crate',
     description:
-      'Specialty shipping & custom crating in Round Rock, TX — furniture shipping and crating, fine art transport, heavy item collection & medical equipment. White-glove service. Call (512) 240-9818.',
+      'Specialty shipping & custom crating in Round Rock, TX — furniture shipping and crating, fine art transport, heavy item collection & medical equipment. White-glove service. Call (512) 551-9661.',
     publishDate: '2024-01-01',
     modifiedDate: '2026-04-27',
     category: 'Locations',
@@ -539,7 +539,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/cedar-park',
     title: 'Specialty Shipping & Crating Cedar Park TX | Furniture Shipping | Austin Crate',
     description:
-      'Specialty shipping & custom crating in Cedar Park, TX — furniture shipping and crating, fine art transport, heavy item collection & medical equipment. White-glove service. Call (512) 240-9818.',
+      'Specialty shipping & custom crating in Cedar Park, TX — furniture shipping and crating, fine art transport, heavy item collection & medical equipment. White-glove service. Call (512) 551-9661.',
     publishDate: '2024-01-01',
     modifiedDate: '2026-04-27',
     category: 'Locations',
@@ -552,7 +552,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/georgetown',
     title: 'Specialty Shipping & Crating Georgetown TX | Furniture & Antique Shipping | Austin Crate',
     description:
-      'Specialty shipping & custom crating in Georgetown, TX — furniture shipping and crating, antique transport, fine art shipping, heavy item collection & medical equipment. White-glove. Call (512) 240-9818.',
+      'Specialty shipping & custom crating in Georgetown, TX — furniture shipping and crating, antique transport, fine art shipping, heavy item collection & medical equipment. White-glove. Call (512) 551-9661.',
     publishDate: '2024-01-01',
     modifiedDate: '2026-04-27',
     category: 'Locations',
@@ -566,7 +566,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/pflugerville',
     title: 'Specialty Shipping & Crating Pflugerville TX | Furniture Shipping | Austin Crate',
     description:
-      'Specialty shipping & custom crating in Pflugerville, TX — furniture shipping and crating, fine art transport, heavy item collection & oversized freight. White-glove service. Call (512) 240-9818.',
+      'Specialty shipping & custom crating in Pflugerville, TX — furniture shipping and crating, fine art transport, heavy item collection & oversized freight. White-glove service. Call (512) 551-9661.',
     publishDate: '2026-04-27',
     modifiedDate: '2026-04-27',
     category: 'Locations',
@@ -579,7 +579,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/leander',
     title: 'Specialty Shipping & Crating Leander TX | Furniture Shipping | Austin Crate',
     description:
-      'Specialty shipping & custom crating in Leander, TX — furniture shipping and crating, fine art transport, heavy item collection & oversized freight. White-glove service. Call (512) 240-9818.',
+      'Specialty shipping & custom crating in Leander, TX — furniture shipping and crating, fine art transport, heavy item collection & oversized freight. White-glove service. Call (512) 551-9661.',
     publishDate: '2026-04-27',
     modifiedDate: '2026-04-27',
     category: 'Locations',
@@ -592,7 +592,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/kyle',
     title: 'Specialty Shipping & Crating Kyle TX | Furniture Shipping | Austin Crate',
     description:
-      'Specialty shipping & custom crating in Kyle, TX — furniture shipping and crating, fine art transport, heavy item collection & oversized freight. White-glove service. Call (512) 240-9818.',
+      'Specialty shipping & custom crating in Kyle, TX — furniture shipping and crating, fine art transport, heavy item collection & oversized freight. White-glove service. Call (512) 551-9661.',
     publishDate: '2026-04-27',
     modifiedDate: '2026-04-27',
     category: 'Locations',
@@ -605,7 +605,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/lakeway',
     title: 'Specialty Shipping & Crating Lakeway TX | Fine Art & Luxury Furniture | Austin Crate',
     description:
-      'Specialty shipping & custom crating in Lakeway & Bee Cave, TX — fine art crating, luxury furniture shipping, antique transport & high-value item delivery. White-glove service. Call (512) 240-9818.',
+      'Specialty shipping & custom crating in Lakeway & Bee Cave, TX — fine art crating, luxury furniture shipping, antique transport & high-value item delivery. White-glove service. Call (512) 551-9661.',
     publishDate: '2026-04-27',
     modifiedDate: '2026-04-27',
     category: 'Locations',
@@ -618,7 +618,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/dripping-springs',
     title: 'Specialty Shipping Dripping Springs TX | Fine Art & Antique Shipping | Austin Crate',
     description:
-      'Specialty shipping & custom crating in Dripping Springs, TX — fine art crating, antique furniture shipping, luxury home delivery & Hill Country freight. White-glove service. Call (512) 240-9818.',
+      'Specialty shipping & custom crating in Dripping Springs, TX — fine art crating, antique furniture shipping, luxury home delivery & Hill Country freight. White-glove service. Call (512) 551-9661.',
     publishDate: '2026-04-27',
     modifiedDate: '2026-04-27',
     category: 'Locations',
@@ -631,7 +631,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/buda',
     title: 'Specialty Shipping & Crating Buda TX | Furniture Shipping | Austin Crate',
     description:
-      'Specialty shipping & custom crating in Buda, TX — furniture shipping and crating, fine art transport, heavy item collection & oversized freight. White-glove service. Call (512) 240-9818.',
+      'Specialty shipping & custom crating in Buda, TX — furniture shipping and crating, fine art transport, heavy item collection & oversized freight. White-glove service. Call (512) 551-9661.',
     publishDate: '2026-04-27',
     modifiedDate: '2026-04-27',
     category: 'Locations',
@@ -644,7 +644,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/hutto',
     title: 'Specialty Shipping & Crating Hutto TX | Furniture & Industrial Shipping | Austin Crate',
     description:
-      'Specialty shipping & custom crating in Hutto, TX — furniture shipping, fine art transport, industrial crating, heavy item collection & oversized freight. White-glove service. Call (512) 240-9818.',
+      'Specialty shipping & custom crating in Hutto, TX — furniture shipping, fine art transport, industrial crating, heavy item collection & oversized freight. White-glove service. Call (512) 551-9661.',
     publishDate: '2026-04-27',
     modifiedDate: '2026-04-27',
     category: 'Locations',
@@ -657,7 +657,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/manor',
     title: 'Specialty Shipping & Crating Manor TX | Furniture Shipping | Austin Crate',
     description:
-      'Specialty shipping & custom crating in Manor, TX — furniture shipping and crating, fine art transport, heavy item collection & oversized freight. White-glove service. Call (512) 240-9818.',
+      'Specialty shipping & custom crating in Manor, TX — furniture shipping and crating, fine art transport, heavy item collection & oversized freight. White-glove service. Call (512) 551-9661.',
     publishDate: '2026-04-27',
     modifiedDate: '2026-04-27',
     category: 'Locations',
@@ -977,7 +977,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/san-marcos',
     title: 'Specialty Shipping & Crating in San Marcos, TX | Austin Crate & Freight',
     description:
-      'Specialty shipping and custom crating in San Marcos, TX. Antique shipping, furniture crating, fine art transport, heavy item collection. Serving all of Hays County. Call (512) 240-9818.',
+      'Specialty shipping and custom crating in San Marcos, TX. Antique shipping, furniture crating, fine art transport, heavy item collection. Serving all of Hays County. Call (512) 551-9661.',
     publishDate: '2026-07-08',
     modifiedDate: '2026-07-08',
     category: 'Locations',
@@ -990,7 +990,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/taylor',
     title: 'Specialty Shipping & Crating in Taylor, TX | Austin Crate & Freight',
     description:
-      'Specialty shipping and custom crating in Taylor, TX. Industrial equipment crating, heavy item collection, furniture shipping, and medical equipment transport. Serving Williamson County. Call (512) 240-9818.',
+      'Specialty shipping and custom crating in Taylor, TX. Industrial equipment crating, heavy item collection, furniture shipping, and medical equipment transport. Serving Williamson County. Call (512) 551-9661.',
     publishDate: '2026-07-08',
     modifiedDate: '2026-07-08',
     category: 'Locations',
@@ -1003,7 +1003,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/wimberley',
     title: 'Specialty Shipping & Crating in Wimberley, TX | Austin Crate & Freight',
     description:
-      'Specialty shipping and custom crating in Wimberley, TX. Fine art shipping, antique crating, furniture transport, and high-value item shipping for Hill Country homes and galleries. Call (512) 240-9818.',
+      'Specialty shipping and custom crating in Wimberley, TX. Fine art shipping, antique crating, furniture transport, and high-value item shipping for Hill Country homes and galleries. Call (512) 551-9661.',
     publishDate: '2026-07-08',
     modifiedDate: '2026-07-08',
     category: 'Locations',
@@ -1016,7 +1016,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/bastrop',
     title: 'Specialty Shipping & Crating in Bastrop, TX | Austin Crate & Freight',
     description:
-      'Specialty shipping and custom crating in Bastrop, TX. Furniture shipping, antique crating, heavy item collection, and fine art transport for Bastrop homes and businesses. Call (512) 240-9818.',
+      'Specialty shipping and custom crating in Bastrop, TX. Furniture shipping, antique crating, heavy item collection, and fine art transport for Bastrop homes and businesses. Call (512) 551-9661.',
     publishDate: '2026-07-08',
     modifiedDate: '2026-07-08',
     category: 'Locations',
@@ -1029,7 +1029,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/marble-falls',
     title: 'Specialty Shipping & Crating in Marble Falls, TX | Austin Crate & Freight',
     description:
-      'Specialty shipping and custom crating in Marble Falls, TX. Fine art shipping, antique crating, furniture transport, and high-value item shipping for Highland Lakes estates and galleries. Call (512) 240-9818.',
+      'Specialty shipping and custom crating in Marble Falls, TX. Fine art shipping, antique crating, furniture transport, and high-value item shipping for Highland Lakes estates and galleries. Call (512) 551-9661.',
     publishDate: '2026-07-08',
     modifiedDate: '2026-07-08',
     category: 'Locations',
@@ -1042,7 +1042,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/lockhart',
     title: 'Specialty Shipping & Crating in Lockhart, TX | Austin Crate & Freight',
     description:
-      'Specialty shipping and custom crating in Lockhart, TX. Furniture shipping, heavy item collection, antique crating, and custom packaging for Lockhart homes and businesses. Serving Caldwell County. Call (512) 240-9818.',
+      'Specialty shipping and custom crating in Lockhart, TX. Furniture shipping, heavy item collection, antique crating, and custom packaging for Lockhart homes and businesses. Serving Caldwell County. Call (512) 551-9661.',
     publishDate: '2026-07-08',
     modifiedDate: '2026-07-08',
     category: 'Locations',
@@ -1055,7 +1055,7 @@ export const contentRegistry: ContentEntry[] = [
     slug: '/locations/elgin',
     title: 'Specialty Shipping & Crating in Elgin, TX | Austin Crate & Freight',
     description:
-      'Specialty shipping and custom crating in Elgin, TX. Furniture shipping, heavy item collection, industrial crating, and custom packaging for Elgin homes and businesses. Serving Bastrop County. Call (512) 240-9818.',
+      'Specialty shipping and custom crating in Elgin, TX. Furniture shipping, heavy item collection, industrial crating, and custom packaging for Elgin homes and businesses. Serving Bastrop County. Call (512) 551-9661.',
     publishDate: '2026-07-08',
     modifiedDate: '2026-07-08',
     category: 'Locations',
@@ -1084,7 +1084,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/heavy-items/pool-table-shipping',
     title: 'Pool Table Shipping & Crating Austin Texas | Austin Crate & Freight',
-    description: 'Professional pool table shipping, disassembly, and crating in Austin, Texas. Slate protection, felt preservation, and white-glove reassembly at destination. Call (512) 240-9818.',
+    description: 'Professional pool table shipping, disassembly, and crating in Austin, Texas. Slate protection, felt preservation, and white-glove reassembly at destination. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1096,7 +1096,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/heavy-items/motorcycle-crating',
     title: 'Motorcycle Crating & Shipping Austin Texas | Austin Crate & Freight',
-    description: 'Expert motorcycle crating and freight shipping in Austin, TX. Custom floor base, wheel chocks, foam padding, fuel compliance, and freight coordination. All makes and models. Call (512) 240-9818.',
+    description: 'Expert motorcycle crating and freight shipping in Austin, TX. Custom floor base, wheel chocks, foam padding, fuel compliance, and freight coordination. All makes and models. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1108,7 +1108,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/fine-art/fragile-item-shipping',
     title: 'Fragile Item Shipping & Crating Austin Texas | Austin Crate & Freight',
-    description: 'Professional fragile item shipping and custom crating in Austin, Texas. Glass, ceramics, electronics, sculptures, and delicate antiques — custom foam inserts and white-glove handling. Call (512) 240-9818.',
+    description: 'Professional fragile item shipping and custom crating in Austin, Texas. Glass, ceramics, electronics, sculptures, and delicate antiques — custom foam inserts and white-glove handling. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1120,7 +1120,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/oversized-shipping/when-carriers-refuse',
     title: 'When UPS & FedEx Refuse: Oversized Shipping Solutions Austin TX | Austin Crate & Freight',
-    description: 'What to do when UPS, FedEx, or USPS refuses your shipment. Specialty freight solutions for oversized, overweight, and carrier-rejected items in Austin, Texas. Call (512) 240-9818.',
+    description: 'What to do when UPS, FedEx, or USPS refuses your shipment. Specialty freight solutions for oversized, overweight, and carrier-rejected items in Austin, Texas. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1132,7 +1132,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/heavy-items/heavy-equipment-austin',
     title: 'Heavy Equipment Shipping for Austin Businesses | Austin Crate & Freight',
-    description: 'Heavy equipment shipping and crating in Austin, Texas. Industrial machinery, manufacturing equipment, trade show displays, and commercial fixtures — liftgate service and LTL freight. Call (512) 240-9818.',
+    description: 'Heavy equipment shipping and crating in Austin, Texas. Industrial machinery, manufacturing equipment, trade show displays, and commercial fixtures — liftgate service and LTL freight. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1144,7 +1144,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/furniture/antique-furniture-shipping',
     title: 'Antique Furniture Shipping Across Texas | Austin Crate & Freight',
-    description: 'Expert antique furniture shipping across Texas. Custom crating, padded blanket wrap, and white-glove delivery for Victorian, Mid-Century, French Provincial, and all antique styles. Call (512) 240-9818.',
+    description: 'Expert antique furniture shipping across Texas. Custom crating, padded blanket wrap, and white-glove delivery for Victorian, Mid-Century, French Provincial, and all antique styles. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1156,7 +1156,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/fine-art/painting-shipping',
     title: 'Painting Shipping & Crating Austin Texas | Austin Crate & Freight',
-    description: 'Expert painting shipping and crating in Austin, TX. Canvas, framed, and mixed media — acid-free protocols, custom foam, white-glove handling. Call (512) 240-9818.',
+    description: 'Expert painting shipping and crating in Austin, TX. Canvas, framed, and mixed media — acid-free protocols, custom foam, white-glove handling. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1168,7 +1168,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/fine-art/sculpture-shipping',
     title: 'Sculpture Shipping & Crating Austin Texas | Austin Crate & Freight',
-    description: 'Specialist sculpture shipping and crating in Austin, TX. Bronze, stone, ceramic, wood, and glass sculpture — custom cradles and vibration isolation. Call (512) 240-9818.',
+    description: 'Specialist sculpture shipping and crating in Austin, TX. Bronze, stone, ceramic, wood, and glass sculpture — custom cradles and vibration isolation. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1180,7 +1180,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/fine-art/art-installation-shipping',
     title: 'Art Installation Shipping & Crating Austin Texas | Austin Crate & Freight',
-    description: 'Complex art installation shipping and logistics in Austin, TX. Multi-component crating, inventory management, and reinstallation support for large-scale works. Call (512) 240-9818.',
+    description: 'Complex art installation shipping and logistics in Austin, TX. Multi-component crating, inventory management, and reinstallation support for large-scale works. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1192,7 +1192,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/fine-art/gallery-exhibit-shipping',
     title: 'Gallery Exhibit Shipping & Crating Austin Texas | Austin Crate & Freight',
-    description: 'Full-service gallery exhibit shipping in Austin, TX. Outgoing and return logistics, condition reporting, art fair shipping, and multi-work crating for gallery shows. Call (512) 240-9818.',
+    description: 'Full-service gallery exhibit shipping in Austin, TX. Outgoing and return logistics, condition reporting, art fair shipping, and multi-work crating for gallery shows. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1204,7 +1204,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/fine-art/antique-artifacts-shipping',
     title: 'Antique Artifact Shipping & Crating Austin Texas | Austin Crate & Freight',
-    description: 'Museum-quality antique artifact shipping and crating in Austin, TX. Pre-Columbian objects, Asian antiques, tribal art, and archaeological pieces. Call (512) 240-9818.',
+    description: 'Museum-quality antique artifact shipping and crating in Austin, TX. Pre-Columbian objects, Asian antiques, tribal art, and archaeological pieces. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1216,7 +1216,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/fine-art/rare-collectibles-shipping',
     title: 'Rare Collectibles Shipping & Crating Austin Texas | Austin Crate & Freight',
-    description: 'Specialist rare collectibles shipping in Austin, TX — coins, sports memorabilia, graded cards, vintage toys, autographed items. Tamper-evident, insured, documented. Call (512) 240-9818.',
+    description: 'Specialist rare collectibles shipping in Austin, TX — coins, sports memorabilia, graded cards, vintage toys, autographed items. Tamper-evident, insured, documented. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1228,7 +1228,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/fine-art/glass-art-shipping',
     title: 'Glass Art Shipping & Crating Austin Texas | Austin Crate & Freight',
-    description: 'Specialist glass art shipping and crating in Austin, TX. Blown glass, cast glass, stained glass panels, glass sculpture. Vibration isolation engineering. Call (512) 240-9818.',
+    description: 'Specialist glass art shipping and crating in Austin, TX. Blown glass, cast glass, stained glass panels, glass sculpture. Vibration isolation engineering. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1240,7 +1240,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/fine-art/museum-display-shipping',
     title: 'Museum Display Shipping & Logistics Austin Texas | Austin Crate & Freight',
-    description: 'Institutional-grade museum display shipping in Austin, TX. Object ID documentation, condition reporting, loan compliance, and courier coordination. Call (512) 240-9818.',
+    description: 'Institutional-grade museum display shipping in Austin, TX. Object ID documentation, condition reporting, loan compliance, and courier coordination. Call (512) 551-9661.',
     publishDate: '2026-03-18',
     modifiedDate: '2026-03-18',
     category: 'Services',
@@ -1253,7 +1253,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/heavy-items/piano-shipping',
     title: 'Piano Shipping & Crating Austin TX | Austin Crate & Freight',
-    description: 'Custom piano crating and white-glove piano shipping in Austin, TX. Uprights, baby grands, and concert grands protected with skid boards and insured freight. Call (512) 240-9818.',
+    description: 'Custom piano crating and white-glove piano shipping in Austin, TX. Uprights, baby grands, and concert grands protected with skid boards and insured freight. Call (512) 551-9661.',
     publishDate: '2026-12-04',
     modifiedDate: '2026-12-04',
     category: 'Services',
@@ -1265,7 +1265,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/heavy-items/safe-vault-moving',
     title: 'Safe & Gun Vault Moving & Crating Austin TX | Austin Crate & Freight',
-    description: 'Heavy safe, gun vault, and commercial vault crating and freight shipping in Austin, TX. Reinforced palletizing, discreet crating, and insured transport. Call (512) 240-9818.',
+    description: 'Heavy safe, gun vault, and commercial vault crating and freight shipping in Austin, TX. Reinforced palletizing, discreet crating, and insured transport. Call (512) 551-9661.',
     publishDate: '2026-12-04',
     modifiedDate: '2026-12-04',
     category: 'Services',
@@ -1277,7 +1277,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/fine-art/chandelier-mirror-crating',
     title: 'Chandelier & Oversized Mirror Crating Austin TX | Austin Crate & Freight',
-    description: 'Custom crating and white-glove shipping for crystal chandeliers, Murano glass fixtures, and oversized antique mirrors in Austin, TX. Call (512) 240-9818.',
+    description: 'Custom crating and white-glove shipping for crystal chandeliers, Murano glass fixtures, and oversized antique mirrors in Austin, TX. Call (512) 551-9661.',
     publishDate: '2026-12-04',
     modifiedDate: '2026-12-04',
     category: 'Services',
@@ -1289,7 +1289,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/heavy-items/auto-parts-engine-crating',
     title: 'Engine, Transmission & Auto Parts Crating Austin TX | Austin Crate & Freight',
-    description: 'Custom wood crating and freight shipping for engines, transmissions, classic car parts, and body panels in Austin, TX. Call (512) 240-9818.',
+    description: 'Custom wood crating and freight shipping for engines, transmissions, classic car parts, and body panels in Austin, TX. Call (512) 551-9661.',
     publishDate: '2026-12-04',
     modifiedDate: '2026-12-04',
     category: 'Services',
@@ -1301,7 +1301,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/interior-designer-freight-receiving',
     title: 'Interior Designer Freight Receiving & White-Glove Delivery Austin TX | Austin Crate & Freight',
-    description: 'Austin receiving warehouse, freight damage inspection, consolidation, and white-glove client delivery for interior designers and home stagers. Call (512) 240-9818.',
+    description: 'Austin receiving warehouse, freight damage inspection, consolidation, and white-glove client delivery for interior designers and home stagers. Call (512) 551-9661.',
     publishDate: '2026-12-04',
     modifiedDate: '2026-12-04',
     category: 'Services',
@@ -1313,7 +1313,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/estate-auction-shipping',
     title: 'Estate Sale, Auction & Heirloom Shipping Austin TX | Austin Crate & Freight',
-    description: 'Custom crating and insured shipping for Austin estate sales, auction house purchases, and inherited family heirlooms nationwide. Call (512) 240-9818.',
+    description: 'Custom crating and insured shipping for Austin estate sales, auction house purchases, and inherited family heirlooms nationwide. Call (512) 551-9661.',
     publishDate: '2026-12-04',
     modifiedDate: '2026-12-04',
     category: 'Services',
@@ -1325,7 +1325,7 @@ export const contentRegistry: ContentEntry[] = [
   {
     slug: '/services/marketplace-freight-shipping',
     title: '1stDibs, Chairish, eBay & Marketplace Freight Shipping Austin TX | Austin Crate & Freight',
-    description: 'Custom crating and nationwide freight shipping for 1stDibs, Chairish, eBay, and Facebook Marketplace purchases in Austin, TX. Call (512) 240-9818.',
+    description: 'Custom crating and nationwide freight shipping for 1stDibs, Chairish, eBay, and Facebook Marketplace purchases in Austin, TX. Call (512) 551-9661.',
     publishDate: '2026-12-04',
     modifiedDate: '2026-12-04',
     category: 'Services',

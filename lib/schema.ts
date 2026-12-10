@@ -10,7 +10,7 @@ export const organizationSchema = {
   logo: 'https://austincrate.com/logo.png',
   description: 'Premier white-glove specialty shipping company in Austin, Texas providing museum-quality crating and transport for fine art, designer furniture, and medical equipment. HIPAA-compliant, climate-controlled, fully insured services serving Central Texas since 2010.',
   url: 'https://austincrate.com',
-  telephone: '+15122409818',
+  telephone: '+15125519661',
   email: 'info@austincrate.com',
   address: {
     '@type': 'PostalAddress',
@@ -156,7 +156,7 @@ export const servicesSchema = {
         provider: {
           '@type': 'LocalBusiness',
           name: 'Austin Crate & Freight',
-          telephone: '+15122409818',
+          telephone: '+15125519661',
         },
         areaServed: {
           '@type': 'City',
@@ -206,7 +206,7 @@ export const servicesSchema = {
         provider: {
           '@type': 'LocalBusiness',
           name: 'Austin Crate & Freight',
-          telephone: '+15122409818',
+          telephone: '+15125519661',
         },
         areaServed: {
           '@type': 'City',
@@ -226,7 +226,7 @@ export const servicesSchema = {
         provider: {
           '@type': 'LocalBusiness',
           name: 'Austin Crate & Freight',
-          telephone: '+15122409818',
+          telephone: '+15125519661',
         },
         areaServed: {
           '@type': 'City',
@@ -367,7 +367,7 @@ export const faqSchema = {
       name: 'How do I get a quote for shipping services?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Contact Austin Crate at (512) 240-9818 or visit our office at 3112 Windsor Rd, Austin, TX 78703 for a free consultation and detailed quote. We assess your specific shipping needs, item dimensions, destination, and special handling requirements to provide accurate pricing.',
+        text: 'Contact Austin Crate at (512) 551-9661 or visit our office at 3112 Windsor Rd, Austin, TX 78703 for a free consultation and detailed quote. We assess your specific shipping needs, item dimensions, destination, and special handling requirements to provide accurate pricing.',
       },
     },
   ],

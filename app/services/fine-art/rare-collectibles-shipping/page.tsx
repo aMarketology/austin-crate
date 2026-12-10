@@ -13,7 +13,7 @@ const SLUG = '/services/fine-art/rare-collectibles-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Rare Collectibles Shipping & Crating Austin Texas',
-    description: 'Specialist shipping for rare collectibles in Austin, Texas, coins, sports memorabilia, graded cards, vintage toys, autographed items, and numismatic collections. Tamper-evident, insured, and documented. Call (512) 240-9818.',
+    description: 'Specialist shipping for rare collectibles in Austin, Texas, coins, sports memorabilia, graded cards, vintage toys, autographed items, and numismatic collections. Tamper-evident, insured, and documented. Call (512) 551-9661.',
     keywords: [
       'rare collectibles shipping Austin TX',
       'coin collection shipping Austin Texas',

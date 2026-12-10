@@ -65,7 +65,7 @@ export default function MovingToAustinShipValuables() {
         name: 'How do I ship furniture to Austin TX?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'The safest way to ship furniture to Austin is through a specialty crating and freight company like Austin Crate & Freight. We collect from your origin, build a custom wood crate specific to your piece, and coordinate white-glove delivery to your Austin address. Standard movers use blanket wrap and pads — fine for short local moves, but inadequate for cross-country transit. For valuable or designer furniture, custom crating is the right approach. Call (512) 240-9818 for a quote.',
+          text: 'The safest way to ship furniture to Austin is through a specialty crating and freight company like Austin Crate & Freight. We collect from your origin, build a custom wood crate specific to your piece, and coordinate white-glove delivery to your Austin address. Standard movers use blanket wrap and pads — fine for short local moves, but inadequate for cross-country transit. For valuable or designer furniture, custom crating is the right approach. Call (512) 551-9661 for a quote.',
         },
       },
       {
@@ -89,7 +89,7 @@ export default function MovingToAustinShipValuables() {
         name: 'How much does it cost to ship valuables to Austin?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Costs depend on what you are shipping and from where. A single framed painting from the East Coast typically runs $400–$1,200 including crating and white-glove delivery. A piece of designer furniture from California is usually $600–$2,500 depending on size. Heavy items like safes start around $500 for custom crating plus freight. Call (512) 240-9818 for a free quote — we will give you a real number, not a range.',
+          text: 'Costs depend on what you are shipping and from where. A single framed painting from the East Coast typically runs $400–$1,200 including crating and white-glove delivery. A piece of designer furniture from California is usually $600–$2,500 depending on size. Heavy items like safes start around $500 for custom crating plus freight. Call (512) 551-9661 for a free quote — we will give you a real number, not a range.',
         },
       },
       {
@@ -224,7 +224,7 @@ export default function MovingToAustinShipValuables() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Moving to Austin? Let's Handle the Valuable Stuff.</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> for a free consultation. We will figure out which items need specialty handling and give you a real quote before anything moves.
+                Call <strong>(512) 551-9661</strong> for a free consultation. We will figure out which items need specialty handling and give you a real quote before anything moves.
               </p>
               <Link
                 href="/contact"
@@ -314,7 +314,7 @@ export default function MovingToAustinShipValuables() {
 
             <h3>How much does it cost to ship valuables to Austin?</h3>
             <p>
-              A framed painting from the East Coast typically runs $400–$1,200 including crating and white-glove delivery. Designer furniture from California is usually $600–$2,500 depending on size. Safes start around $500 for crating plus freight. Call (512) 240-9818 for an exact quote on your specific items.
+              A framed painting from the East Coast typically runs $400–$1,200 including crating and white-glove delivery. Designer furniture from California is usually $600–$2,500 depending on size. Safes start around $500 for crating plus freight. Call (512) 551-9661 for an exact quote on your specific items.
             </p>
 
             <h3>Do you deliver to all Austin neighborhoods?</h3>
@@ -325,7 +325,7 @@ export default function MovingToAustinShipValuables() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Ready to Plan the Valuables Portion of Your Austin Move?</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> or request a quote online. We specialize in exactly this — the items your mover is not equipped to handle.
+                Call <strong>(512) 551-9661</strong> or request a quote online. We specialize in exactly this — the items your mover is not equipped to handle.
               </p>
               <Link
                 href="/contact"

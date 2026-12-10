@@ -13,7 +13,7 @@ const SLUG = '/services/oversized-shipping/when-carriers-refuse'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'When UPS & FedEx Refuse: Oversized Shipping Solutions Austin Texas',
-    description: 'What to do when UPS, FedEx, or USPS refuses your shipment. Specialty freight solutions for oversized, overweight, and carrier-rejected items in Austin, Texas. Call (512) 240-9818.',
+    description: 'What to do when UPS, FedEx, or USPS refuses your shipment. Specialty freight solutions for oversized, overweight, and carrier-rejected items in Austin, Texas. Call (512) 551-9661.',
     keywords: [
       'oversized package shipping options Austin',
       'when carriers refuse shipment Austin',

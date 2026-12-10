@@ -13,7 +13,7 @@ const SLUG = '/services/medical-equipment/imaging-equipment'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Medical Imaging Equipment Shipping Austin Texas',
-    description: 'Specialist shipping and crating for medical imaging equipment in Austin, Texas. X-ray machines, ultrasound units, MRI systems, CT scanners, HIPAA-compliant transport with calibration protection. Call (512) 240-9818.',
+    description: 'Specialist shipping and crating for medical imaging equipment in Austin, Texas. X-ray machines, ultrasound units, MRI systems, CT scanners, HIPAA-compliant transport with calibration protection. Call (512) 551-9661.',
     keywords: [
       'imaging equipment shipping Austin Texas',
       'X-ray machine shipping Austin TX',
@@ -155,7 +155,7 @@ export default function ImagingEquipmentShipping() {
                 { q: 'Do you handle the radiation control compliance documentation for X-ray transport?', a: 'We provide chain-of-custody transport documentation and work with your facility\'s radiation safety officer or biomedical team. Regulatory compliance (e.g., state radiation control program notifications) is the facility\'s responsibility, but we provide the transport records that support those filings.' },
                 { q: 'Can you ship an MRI machine?', a: 'We transport MRI components, gradient coil assemblies, RF cages, patient tables, and associated electronics. Full magnet system transport (requiring magnet quench and re-ramping) requires coordination with the OEM or a specialist MRI rigging company; we can refer you to appropriate partners for that scope.' },
                 { q: 'How do you protect ultrasound transducers during transport?', a: 'Transducer arrays are among the most fragile components in any imaging system, the piezoelectric elements inside crack under point impact. We individually wrap each transducer with custom profile foam inserts, and they travel in a dedicated padded case or compartment inside the main crate.' },
-                { q: 'What does imaging equipment transport cost?', a: 'Local Austin transport for portable imaging units typically starts at $300–$600. Multi-component system transport (CT, fixed X-ray) is priced per project based on the component count and preparation required. Call (512) 240-9818 for a free assessment.' },
+                { q: 'What does imaging equipment transport cost?', a: 'Local Austin transport for portable imaging units typically starts at $300–$600. Multi-component system transport (CT, fixed X-ray) is priced per project based on the component count and preparation required. Call (512) 551-9661 for a free assessment.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-white border border-gray-200 rounded-xl p-5">
                   <h3 className="font-bold text-gray-900 mb-2">{faq.q}</h3>

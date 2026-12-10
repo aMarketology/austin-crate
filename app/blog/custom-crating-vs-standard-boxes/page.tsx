@@ -232,7 +232,7 @@ export default function CustomCratingVsStandardBoxes() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Not Sure What Your Item Needs?</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> and describe what you are shipping. We will tell you exactly what packaging it needs and give you a quote on the spot.
+                Call <strong>(512) 551-9661</strong> and describe what you are shipping. We will tell you exactly what packaging it needs and give you a quote on the spot.
               </p>
               <Link
                 href="/contact"

@@ -13,7 +13,7 @@ const SLUG = '/services/furniture/marble-stone-furniture'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Marble & Stone Furniture Shipping Austin Texas',
-    description: 'Expert marble and stone furniture shipping and crating in Austin, Texas. Marble dining tables, marble top dressers, travertine, granite, and custom stone pieces, safe delivery nationwide. Call (512) 240-9818.',
+    description: 'Expert marble and stone furniture shipping and crating in Austin, Texas. Marble dining tables, marble top dressers, travertine, granite, and custom stone pieces, safe delivery nationwide. Call (512) 551-9661.',
     keywords: [
       'marble furniture shipping Austin Texas',
       'stone table shipping Austin TX',
@@ -160,7 +160,7 @@ export default function MarbleStoneFurnitureShipping() {
                 { q: 'Is marble furniture safe to ship cross-country?', a: 'Yes, with proper crating. Marble that is fully supported across its span, with polished edges protected by dense foam, and loaded in the correct orientation, will arrive safely across any distance. The risk comes from under-built crates or improper orientation, both of which we engineer against.' },
                 { q: 'Can you ship a large round marble dining table?', a: 'Yes. Round and oval tops are among the pieces most prone to chipping at the edges during shipping (because the entire perimeter is edge). We use continuous edge foam that follows the full circumference of the table, not just corner blocks.' },
                 { q: 'Do I need to detach the marble top before you arrive?', a: 'No, we will detach it during the packing appointment. We document the original assembly with photos so the top can be reinstalled correctly at the destination.' },
-                { q: 'How much does marble furniture shipping cost?', a: 'Local Austin marble table delivery typically starts at $350–$600 depending on weight and dimensions. Long-distance pricing depends on the freight lane and crate size. Call (512) 240-9818 for a specific quote for your piece.' },
+                { q: 'How much does marble furniture shipping cost?', a: 'Local Austin marble table delivery typically starts at $350–$600 depending on weight and dimensions. Long-distance pricing depends on the freight lane and crate size. Call (512) 551-9661 for a specific quote for your piece.' },
                 { q: 'What is the difference between shipping marble vs. granite?', a: 'Granite is generally harder and less prone to flex-cracking than marble, but it is often heavier, both require the same weight-rated crating approach. Our process is the same for both: separated top crating, continuous edge protection, and oriented face-up with midspan support.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-white border border-gray-200 rounded-xl p-5">

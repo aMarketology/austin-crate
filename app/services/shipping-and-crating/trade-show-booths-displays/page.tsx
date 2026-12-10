@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Trade Show Booth & Display Shipping Austin TX',
     description:
-      'On-time shipping for trade show booths, modular exhibits, LED lightboxes, and display systems in Austin, TX. Reusable crating, inventory logging, and return shipping coordination. Call (512) 240-9818.',
+      'On-time shipping for trade show booths, modular exhibits, LED lightboxes, and display systems in Austin, TX. Reusable crating, inventory logging, and return shipping coordination. Call (512) 551-9661.',
     keywords: [
       'trade show booth shipping Austin TX',
       'exhibit display shipping Austin',

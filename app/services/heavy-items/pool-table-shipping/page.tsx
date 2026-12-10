@@ -13,7 +13,7 @@ const SLUG = '/services/heavy-items/pool-table-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Pool Table Shipping & Crating Austin Texas',
-    description: 'Professional pool table shipping, disassembly, and crating in Austin, Texas. Slate protection, felt preservation, and white-glove reassembly at destination. Call (512) 240-9818.',
+    description: 'Professional pool table shipping, disassembly, and crating in Austin, Texas. Slate protection, felt preservation, and white-glove reassembly at destination. Call (512) 551-9661.',
     keywords: [
       'pool table shipping Austin TX',
       'pool table moving Austin Texas',
@@ -62,7 +62,7 @@ export default function PoolTableShipping() {
               Pool tables require expert disassembly, professional slate crating, and precision reassembly at destination. Austin Crate &amp; Freight handles every step, from the first bolt to the final level.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>
@@ -145,7 +145,7 @@ export default function PoolTableShipping() {
             <h2 className="text-3xl font-bold text-gray-900 mb-8">Frequently Asked Questions</h2>
             <div className="space-y-5">
               {[
-                { q: 'How much does it cost to ship a pool table in Austin?', a: 'Local Austin pool table moves (under 50 miles) typically run $400-$800 including disassembly and reassembly. Long-distance Texas shipping adds freight carrier costs. Call (512) 240-9818 for a fast quote based on your specific table and move.' },
+                { q: 'How much does it cost to ship a pool table in Austin?', a: 'Local Austin pool table moves (under 50 miles) typically run $400-$800 including disassembly and reassembly. Long-distance Texas shipping adds freight carrier costs. Call (512) 551-9661 for a fast quote based on your specific table and move.' },
                 { q: 'Do you reassemble the pool table at the destination?', a: 'Yes. We provide full reassembly including precise slate leveling, felt stretching, and rail installation. We do not leave until the table is level and playable.' },
                 { q: 'Can you ship a pool table from Austin to another state?', a: 'Absolutely. We have crated and shipped pool tables across the US. We build custom slate crates at our Austin facility and coordinate with vetted freight carriers for long-haul moves.' },
                 { q: 'Do I need new felt after the move?', a: 'Not necessarily. Felt in good condition can be removed, preserved, and reinstalled. Felt that is already worn or has existing damage is a good candidate for replacement during the move, we can arrange that.' },
@@ -173,7 +173,7 @@ export default function PoolTableShipping() {
             <h2 className="text-3xl font-bold mb-4">Get a Pool Table Shipping Quote in Austin</h2>
             <p className="text-grey-300 text-lg mb-8">Tell us the table brand, size, and destination. We will come back with a fair quote, usually within a few hours.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:(512) 240-9818" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
+              <a href="tel:(512) 551-9661" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald rounded-lg font-semibold text-white hover:bg-emerald/90 transition">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
                 {SITE_CONFIG.phone}
               </a>

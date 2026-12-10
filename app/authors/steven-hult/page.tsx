@@ -255,10 +255,10 @@ export default function StevenHultAuthorPage() {
                   Get a Free Quote
                 </Link>
                 <a
-                  href="tel:5122409818"
+                  href="tel:5125519661"
                   className="block text-center mt-3 text-sm text-gray-300 hover:text-white transition-colors"
                 >
-                  📞 (512) 240-9818
+                  📞 (512) 551-9661
                 </a>
               </div>
 

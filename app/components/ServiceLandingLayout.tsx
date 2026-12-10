@@ -132,7 +132,7 @@ export default function ServiceLandingLayout({
                     Get Free Quote →
                   </a>
                   <a
-                    href="tel:(512) 240-9818"
+                    href="tel:(512) 551-9661"
                     className="inline-flex items-center justify-center gap-3 px-7 py-4 bg-grey-800/50 border border-grey-700 rounded-lg font-medium text-grey-200 hover:bg-grey-700/50 backdrop-blur-sm transition-all duration-300"
                   >
                     {SITE_CONFIG.phone}

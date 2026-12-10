@@ -210,7 +210,7 @@ export default function AntiqueShippingGuide() {
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Shipping an Antique from Austin?</p>
               <p className="text-grey-700 mb-4">
-                Call <strong>(512) 240-9818</strong> to describe your piece. We will recommend the right crating approach, give you a quote, and walk you through insurance options before anything moves.
+                Call <strong>(512) 551-9661</strong> to describe your piece. We will recommend the right crating approach, give you a quote, and walk you through insurance options before anything moves.
               </p>
               <Link
                 href="/contact"
@@ -327,7 +327,7 @@ export default function AntiqueShippingGuide() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-grey-500 text-xs mt-3">Estimates include custom crating. Final pricing depends on dimensions, fragility, and destination. Call (512) 240-9818 for an exact quote.</p>
+              <p className="text-grey-500 text-xs mt-3">Estimates include custom crating. Final pricing depends on dimensions, fragility, and destination. Call (512) 551-9661 for an exact quote.</p>
             </div>
 
             <h2>Frequently Asked Questions</h2>
@@ -354,13 +354,13 @@ export default function AntiqueShippingGuide() {
 
             <h3>How much does it cost to ship an antique piece of furniture?</h3>
             <p>
-              For antique furniture shipped within Texas, costs typically run $300–$900 depending on size and crating complexity. Interstate antique furniture shipments generally run $600–$2,500 including custom crating. Call us at (512) 240-9818 for an exact quote on your specific piece.
+              For antique furniture shipped within Texas, costs typically run $300–$900 depending on size and crating complexity. Interstate antique furniture shipments generally run $600–$2,500 including custom crating. Call us at (512) 551-9661 for an exact quote on your specific piece.
             </p>
 
             <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 my-8 not-prose">
               <p className="font-semibold text-emerald-800 mb-3 text-lg">📞 Ready to Ship Your Antique Safely?</p>
               <p className="text-grey-700 mb-4">
-                We specialize in antique furniture crating and shipping throughout Austin, Central Texas, and nationwide. Call <strong>(512) 240-9818</strong> or request a quote online.
+                We specialize in antique furniture crating and shipping throughout Austin, Central Texas, and nationwide. Call <strong>(512) 551-9661</strong> or request a quote online.
               </p>
               <Link
                 href="/contact"

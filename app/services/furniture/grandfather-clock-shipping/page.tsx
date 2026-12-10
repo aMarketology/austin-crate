@@ -13,7 +13,7 @@ const SLUG = '/services/furniture/grandfather-clock-shipping'
 export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: 'Grandfather Clock Shipping Austin Texas',
-    description: 'Specialist grandfather clock shipping and crating in Austin, Texas. Pendulum removal, weight bob packaging, movement protection, and tall-case crating by certified packers. Call (512) 240-9818.',
+    description: 'Specialist grandfather clock shipping and crating in Austin, Texas. Pendulum removal, weight bob packaging, movement protection, and tall-case crating by certified packers. Call (512) 551-9661.',
     keywords: [
       'grandfather clock shipping Austin Texas',
       'grandfather clock crating Austin TX',
@@ -154,7 +154,7 @@ export default function GrandfatherClockShipping() {
                 { q: 'Do I need to do anything to the clock before you arrive?', a: 'Ideally, let the clock run down naturally or stop the pendulum a few hours before collection. If you are unsure how to stop it safely, leave it, our technicians will stop the movement and remove the pendulum during the packing appointment.' },
                 { q: 'Can you ship an antique grandfather clock cross-country?', a: 'Yes. We regularly ship antique longcase clocks from Austin to other states. The clock travels crated, not on an open truck. We can coordinate with a white-glove freight carrier for cross-country routes.' },
                 { q: 'Will the clock need to be re-calibrated after shipping?', a: 'The pendulum will need to be re-hung and the clock set into beat at the destination, this is always required after moving a pendulum clock. Our packing documentation includes the suspension spring position and bob adjustment notes to make this easier for you or a local clocksmith.' },
-                { q: 'What does crating a grandfather clock cost?', a: 'Basic local grandfather clock delivery starts at around $300–$450 including packing, crating, and setup. Long-distance pricing depends on freight lane and clock dimensions. Call (512) 240-9818 for a specific quote.' },
+                { q: 'What does crating a grandfather clock cost?', a: 'Basic local grandfather clock delivery starts at around $300–$450 including packing, crating, and setup. Long-distance pricing depends on freight lane and clock dimensions. Call (512) 551-9661 for a specific quote.' },
                 { q: 'Can you also move the clock from inside my house?', a: 'Yes. Our crew will carefully move the crated clock from any room, including up or down stairs. We use specialized furniture dollies and always have two technicians for clock moves, tipping is the primary risk and it requires two people to manage safely.' },
               ].map((faq, i) => (
                 <div key={i} className="bg-white border border-gray-200 rounded-xl p-5">

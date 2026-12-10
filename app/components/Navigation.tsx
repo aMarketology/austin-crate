@@ -100,8 +100,8 @@ export default function Navigation() {
               Contact
             </Link>
 
-            <a href="tel:(512) 240-9818" className="px-6 py-2.5 rounded-lg bg-emerald text-white font-bold hover:bg-emerald-600 transition-all shadow-md">
-              (512) 240-9818
+            <a href="tel:(512) 551-9661" className="px-6 py-2.5 rounded-lg bg-emerald text-white font-bold hover:bg-emerald-600 transition-all shadow-md">
+              (512) 551-9661
             </a>
           </div>
 
@@ -135,8 +135,8 @@ export default function Navigation() {
               </Link>
 
               <div className="px-4 pt-2">
-                <a href="tel:(512) 240-9818" className="block w-full bg-emerald hover:bg-emerald-600 text-white text-center font-bold px-6 py-3 rounded-lg transition shadow-md">
-                  (512) 240-9818
+                <a href="tel:(512) 551-9661" className="block w-full bg-emerald hover:bg-emerald-600 text-white text-center font-bold px-6 py-3 rounded-lg transition shadow-md">
+                  (512) 551-9661
                 </a>
               </div>
             </div>

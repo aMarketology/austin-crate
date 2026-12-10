@@ -8,7 +8,7 @@ export function generateMetadata(): Metadata {
   return generateServiceMetadata({
     serviceName: '1stDibs, Chairish, eBay & Marketplace Freight Shipping Austin TX',
     description:
-      'Bought or sold an oversized item in Austin on 1stDibs, Chairish, eBay, or Facebook Marketplace? We crate and ship furniture, art, and equipment nationwide. Call (512) 240-9818.',
+      'Bought or sold an oversized item in Austin on 1stDibs, Chairish, eBay, or Facebook Marketplace? We crate and ship furniture, art, and equipment nationwide. Call (512) 551-9661.',
     keywords: [
       '1stDibs shipping Austin TX',
       'Chairish freight shipping Austin',
