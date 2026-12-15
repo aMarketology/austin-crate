@@ -59,7 +59,7 @@ export default function Home() {
     getParentDimensions()
     window.addEventListener('resize', getParentDimensions)
 
-    const dotSpacing = 24
+    const dotSpacing = 12
     const baseDotSize = 1.5
     const maxDotSize = 6 // Increased from 4 for bigger dots
     const trailLength = 250 // Increased from 150 for longer trails
@@ -124,8 +124,8 @@ export default function Home() {
           for (let i = 0; i < mouseTrail.length; i++) {
             const trailPoint = mouseTrail[i]
             const distFromTrail = Math.sqrt((x - trailPoint.x) ** 2 + (y - trailPoint.y) ** 2)
-            const trailRadius = 80 - (i * 0.2) // Increased from 35, bigger surface area
-            const influence = Math.max(0, 1 - distFromTrail / Math.max(trailRadius, 20)) // Increased min from 12
+            const trailRadius = 18 - (i * 0.05) // 3 dots wide (dotSpacing = 12)
+            const influence = Math.max(0, 1 - distFromTrail / Math.max(trailRadius, 6))
             const fadedInfluence = influence * (1 - (i / trailLength) * 0.75) // Reduced fade from 0.85 for more visibility
             
             if (fadedInfluence > maxInfluence) {
@@ -213,6 +213,8 @@ export default function Home() {
       <section className="lg:hidden relative min-h-screen flex items-center overflow-hidden bg-grey-50 pt-20 pb-16 px-4">
         {/* Subtle gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-grey-100/40" style={{ zIndex: 0 }} />
+        <div className="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-emerald/15 blur-3xl" style={{ zIndex: 1 }} />
+        <div className="pointer-events-none absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-emerald/10 blur-3xl" style={{ zIndex: 1 }} />
         
         {/* Interactive Dot Canvas */}
         <canvas 
@@ -220,6 +222,8 @@ export default function Home() {
           className="absolute inset-0 pointer-events-none"
           style={{ zIndex: 1 }}
         />
+        {/* Soft blur overlay on top of hero animation */}
+        <div className="pointer-events-none absolute inset-0 backdrop-blur-[2px] bg-white/15" style={{ zIndex: 2 }} />
         
         <div className="max-w-xl mx-auto text-center relative z-10 w-full">
           {/* Badge */}
@@ -228,8 +232,8 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-3 px-4 py-2 border border-grey-900 bg-white mb-6">
-              <span className="w-2 h-2 bg-emerald" />
+            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-emerald/30 bg-white/80 backdrop-blur-md shadow-sm mb-6">
+              <span className="w-2 h-2 rounded-full bg-emerald" />
               <span className="text-xs font-semibold text-grey-800 uppercase tracking-[0.2em]">Austin, Texas</span>
             </div>
           </motion.div>
@@ -239,7 +243,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative bg-white border-2 border-grey-900 rounded-2xl shadow-[4px_4px_0_0_#111827] px-4 pt-14 pb-6 mb-8"
+            className="relative bg-white/80 backdrop-blur-md border border-grey-200/80 rounded-3xl shadow-xl px-5 pt-14 pb-7 mb-8"
           >
             <HeroBadge className="-top-6 -right-4" sizeClass="w-[91px] sm:w-[104px]" />
 
@@ -266,7 +270,7 @@ export default function Home() {
           >
             <a
               href="tel:(512) 551-9661"
-              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-emerald hover:bg-emerald-600 border-2 border-emerald font-semibold text-white text-base shadow-[4px_4px_0_0_#111827] active:shadow-none active:translate-x-1 active:translate-y-1 transition-all"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-emerald hover:bg-emerald-600 font-semibold text-white text-base shadow-lg hover:shadow-xl transition-all"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -275,7 +279,7 @@ export default function Home() {
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white border-2 border-grey-900 font-semibold text-grey-900 text-base hover:bg-grey-900 hover:text-white transition-all"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/85 backdrop-blur-md border border-grey-300 font-semibold text-grey-900 text-base hover:bg-grey-900 hover:text-white shadow-sm transition-all"
             >
               <span>Get a Free Quote</span>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -296,7 +300,7 @@ export default function Home() {
               { value: '100%', label: 'Fully Insured' },
               { value: '5 ★', label: 'Google Rating' }
             ].map((stat, i) => (
-              <div key={i} className="p-4 bg-white border-2 border-grey-900">
+              <div key={i} className="p-4 rounded-2xl bg-white/75 backdrop-blur-md border border-grey-200/80 shadow-sm">
                 <div className="text-2xl sm:text-3xl font-bold text-emerald mb-0.5">{stat.value}</div>
                 <div className="text-[10px] sm:text-xs text-grey-500 uppercase tracking-wider font-medium leading-tight">{stat.label}</div>
               </div>
@@ -338,6 +342,8 @@ export default function Home() {
       <section className="hidden lg:flex relative min-h-screen items-center overflow-hidden bg-grey-50">
         {/* Subtle gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-white/50 via-transparent to-grey-100/30" style={{ zIndex: 0 }} />
+        <div className="pointer-events-none absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-emerald/15 blur-3xl" style={{ zIndex: 1 }} />
+        <div className="pointer-events-none absolute -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-emerald/10 blur-3xl" style={{ zIndex: 1 }} />
         
         {/* Interactive Dot Canvas */}
         <canvas 
@@ -345,6 +351,8 @@ export default function Home() {
           className="absolute inset-0 pointer-events-none"
           style={{ zIndex: 1 }}
         />
+        {/* Soft blur overlay on top of hero animation */}
+        <div className="pointer-events-none absolute inset-0 backdrop-blur-[2px] bg-white/15" style={{ zIndex: 2 }} />
 
         {/* Content Container */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-8 py-20">
@@ -358,8 +366,8 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="inline-flex items-center gap-3 px-4 py-2 border border-grey-900 bg-white">
-                  <span className="w-2 h-2 bg-emerald" />
+                <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-emerald/30 bg-white/80 backdrop-blur-md shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-emerald" />
                   <span className="text-xs font-semibold text-grey-800 uppercase tracking-[0.2em]">Austin, Texas</span>
                 </div>
               </motion.div>
@@ -369,7 +377,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative bg-white border-2 border-grey-900 rounded-2xl shadow-[4px_4px_0_0_#111827] p-6 xl:p-8 space-y-6"
+                className="relative bg-white/80 backdrop-blur-md border border-grey-200/80 rounded-3xl shadow-xl p-6 xl:p-8 space-y-6"
               >
                 <HeroBadge className="-top-8 -right-6 xl:-top-10 xl:-right-8" sizeClass="w-[117px] xl:w-[168px]" />
 
@@ -402,7 +410,7 @@ export default function Home() {
               >
                 <a
                   href="tel:(512) 551-9661"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald border-2 border-emerald font-semibold text-white hover:bg-emerald-600 hover:border-emerald-600 shadow-[4px_4px_0_0_#111827] hover:shadow-[2px_2px_0_0_#111827] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-200"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-emerald font-semibold text-white hover:bg-emerald-600 shadow-lg hover:shadow-xl transition-all duration-200"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -412,7 +420,7 @@ export default function Home() {
                 
                 <Link
                   href="/services"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white border-2 border-grey-900 font-semibold text-grey-900 hover:bg-grey-900 hover:text-white transition-all duration-200"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white/85 backdrop-blur-md border border-grey-300 font-semibold text-grey-900 hover:bg-grey-900 hover:text-white shadow-sm transition-all duration-200"
                 >
                   Our Services
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -461,14 +469,14 @@ export default function Home() {
               >
                 {/* Featured Image - Furniture Transport */}
                 <Link href="/services/furniture" className="block">
-                  <div className="relative h-52 overflow-hidden border-2 border-grey-900 bg-white hover:border-emerald transition-colors cursor-pointer">
+                  <div className="relative h-52 rounded-3xl overflow-hidden border border-grey-200/80 bg-white/80 backdrop-blur-md shadow-md hover:border-emerald transition-all cursor-pointer">
                     <Image
                       src="/2.jpg"
                       alt="Furniture Shipping and Crating Austin TX - White Glove Transport"
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       className="object-cover"
-                      quality={75}
+                      quality={65}
                       priority
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-grey-900/60 to-transparent flex items-end p-6">
@@ -480,14 +488,14 @@ export default function Home() {
                 {/* Two Column Grid */}
                 <div className="grid grid-cols-2 gap-4">
                   <Link href="/services/fine-art" className="block">
-                    <div className="relative h-32 overflow-hidden border-2 border-grey-900 bg-white hover:border-emerald transition-colors cursor-pointer">
+                    <div className="relative h-32 rounded-2xl overflow-hidden border border-grey-200/80 bg-white/80 backdrop-blur-md shadow-md hover:border-emerald transition-all cursor-pointer">
                       <Image
                         src="/1.jpg"
                         alt="Fine Art Crating and Shipping Austin TX - Museum Quality Transport"
                         fill
                         sizes="(max-width: 1024px) 50vw, 25vw"
                         className="object-cover"
-                        quality={75}
+                        quality={65}
                         loading="lazy"
                         placeholder="blur"
                         blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAUH/8QAIhAAAgIBAwQDAAAAAAAAAAAAAQIDBAAFESEGEjFBE1Fx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAZEQACAwEAAAAAAAAAAAAAAAABAgADESH/2gAMAwEAAhEDEEEECCDggEeD5rR+mdQu3tFr2b0rTTsZcyP7Pnf2ffsV1EaFEBBqAn//2Q=="
@@ -498,14 +506,14 @@ export default function Home() {
                     </div>
                   </Link>
                   <Link href="/services/medical-equipment" className="block">
-                    <div className="relative h-32 overflow-hidden border-2 border-grey-900 bg-white hover:border-emerald transition-colors cursor-pointer">
+                    <div className="relative h-32 rounded-2xl overflow-hidden border border-grey-200/80 bg-white/80 backdrop-blur-md shadow-md hover:border-emerald transition-all cursor-pointer">
                       <Image
                         src="/3.jpg"
                         alt="Medical Equipment Shipping Austin TX - Compliant Device Crating and Transport"
                         fill
                         sizes="(max-width: 1024px) 50vw, 25vw"
                         className="object-cover"
-                        quality={75}
+                        quality={65}
                         loading="lazy"
                         placeholder="blur"
                         blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAUH/8QAIhAAAgIBAwQDAAAAAAAAAAAAAQIDBAAFESEGEjFBE1Fx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAZEQACAwEAAAAAAAAAAAAAAAABAgADESH/2gAMAwEAAhEDEEEECCDggEeD5rR+mdQu3tFr2b0rTTsZcyP7Pnf2ffsV1EaFEBBqAn//2Q=="
@@ -519,14 +527,14 @@ export default function Home() {
 
                 {/* General Shipping Box */}
                 <Link href="/services/shipping-and-crating" className="block">
-                  <div className="relative h-32 overflow-hidden border-2 border-grey-900 bg-white mt-4 hover:border-emerald transition-colors cursor-pointer">
+                  <div className="relative h-32 rounded-2xl overflow-hidden border border-grey-200/80 bg-white/80 backdrop-blur-md shadow-md mt-4 hover:border-emerald transition-all cursor-pointer">
                   <Image
                     src="/IMG_4446_1703172460423.jpg"
                     alt="Specialty Shipping and Custom Crating Austin TX"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
-                    quality={75}
+                    quality={65}
                     loading="lazy"
                     placeholder="blur"
                     blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAUH/8QAIhAAAgIBAwQDAAAAAAAAAAAAAQIDBAAFESEGEjFBE1Fx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAZEQACAwEAAAAAAAAAAAAAAAABAgADESH/2gAMAwEAAhEZEQA/ANE6Z1C7e0WvZvStNOxlzI/s+d/Z9+xXURoUQEGoCf/Z"
@@ -539,15 +547,15 @@ export default function Home() {
 
                 {/* Stats Row */}
                 <div className="pt-3 grid grid-cols-3 gap-3">
-                  <div className="p-3 bg-white border-2 border-grey-900 text-center">
+                  <div className="p-3 rounded-2xl bg-white/75 backdrop-blur-md border border-grey-200/80 shadow-sm text-center">
                     <div className="text-2xl font-bold text-emerald">15+</div>
                     <div className="text-[10px] text-grey-500 font-medium uppercase tracking-wider">Years</div>
                   </div>
-                  <div className="p-3 bg-white border-2 border-grey-900 text-center">
+                  <div className="p-3 rounded-2xl bg-white/75 backdrop-blur-md border border-grey-200/80 shadow-sm text-center">
                     <div className="text-2xl font-bold text-emerald">100%</div>
                     <div className="text-[10px] text-grey-500 font-medium uppercase tracking-wider">Insured</div>
                   </div>
-                  <div className="p-3 bg-white border-2 border-grey-900 text-center">
+                  <div className="p-3 rounded-2xl bg-white/75 backdrop-blur-md border border-grey-200/80 shadow-sm text-center">
                     <div className="text-2xl font-bold text-emerald">5 ★</div>
                     <div className="text-[10px] text-grey-500 font-medium uppercase tracking-wider">Rated</div>
                   </div>
@@ -703,7 +711,7 @@ export default function Home() {
           <div className="text-center py-8 md:py-12">
             <a
               href="tel:(512) 551-9661"
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-5 bg-emerald hover:bg-emerald-600 rounded-lg font-bold text-base md:text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300"
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-5 bg-emerald hover:bg-emerald-600 rounded-full font-bold text-base md:text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300"
             >
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -838,7 +846,7 @@ export default function Home() {
             <p className="text-base md:text-lg text-grey-700 mb-4 md:mb-6 font-medium">Need service in your area?</p>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-5 bg-white border-2 border-emerald rounded-lg font-bold text-base md:text-lg text-emerald hover:bg-emerald hover:text-white transition-all duration-300 shadow-md"
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-5 bg-white border-2 border-emerald rounded-full font-bold text-base md:text-lg text-emerald hover:bg-emerald hover:text-white transition-all duration-300 shadow-md"
             >
               Request a Quote
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -866,7 +874,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
             <a
               href="tel:(512) 551-9661"
-              className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 py-3 md:px-10 md:py-5 bg-emerald hover:bg-emerald-600 rounded-lg font-bold text-sm md:text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 py-3 md:px-10 md:py-5 bg-emerald hover:bg-emerald-600 rounded-full font-bold text-sm md:text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300"
             >
               <svg className="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -876,7 +884,7 @@ export default function Home() {
             
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 py-3 md:px-10 md:py-5 bg-zinc-900/50 border-2 border-zinc-800 rounded-lg font-semibold text-sm md:text-lg text-zinc-300 hover:bg-zinc-800/50 hover:border-zinc-700 backdrop-blur-sm transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 py-3 md:px-10 md:py-5 bg-zinc-900/50 border-2 border-zinc-800 rounded-full font-semibold text-sm md:text-lg text-zinc-300 hover:bg-zinc-800/50 hover:border-zinc-700 backdrop-blur-sm transition-all duration-300"
             >
               Get Free Quote
             </Link>

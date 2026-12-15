@@ -32,7 +32,7 @@ export default function HomeClient() {
     getParentDimensions()
     window.addEventListener('resize', getParentDimensions)
 
-    const dotSpacing = 24
+    const dotSpacing = 12
     const baseDotSize = 1.5
     const maxDotSize = 6 // Increased from 4 for bigger dots
     const trailLength = 250 // Increased from 150 for longer trails
@@ -97,8 +97,8 @@ export default function HomeClient() {
           for (let i = 0; i < mouseTrail.length; i++) {
             const trailPoint = mouseTrail[i]
             const distFromTrail = Math.sqrt((x - trailPoint.x) ** 2 + (y - trailPoint.y) ** 2)
-            const trailRadius = 80 - (i * 0.2) // Increased from 35, bigger surface area
-            const influence = Math.max(0, 1 - distFromTrail / Math.max(trailRadius, 20)) // Increased min from 12
+            const trailRadius = 18 - (i * 0.05) // 3 dots wide (dotSpacing = 12)
+            const influence = Math.max(0, 1 - distFromTrail / Math.max(trailRadius, 6))
             const fadedInfluence = influence * (1 - (i / trailLength) * 0.75) // Reduced fade from 0.85 for more visibility
             
             if (fadedInfluence > maxInfluence) {
@@ -190,8 +190,10 @@ export default function HomeClient() {
           className="absolute inset-0 pointer-events-none"
           style={{ zIndex: 1 }}
         />
+        <div className="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-emerald/15 blur-3xl" style={{ zIndex: 1 }} />
+        <div className="pointer-events-none absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-emerald/10 blur-3xl" style={{ zIndex: 1 }} />
         
-        <div className="max-w-xl mx-auto text-center relative z-10 w-full">
+        <div className="max-w-xl mx-auto text-center relative z-10 w-full rounded-3xl bg-white/70 backdrop-blur-md border border-white/60 p-6 shadow-xl">
           {/* Badge with enhanced glow */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -248,7 +250,7 @@ export default function HomeClient() {
           >
             <a
               href="tel:(512) 551-9661"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald hover:bg-emerald-600 rounded-xl font-bold text-white text-base shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald hover:bg-emerald-600 rounded-full font-bold text-white text-base shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -257,7 +259,7 @@ export default function HomeClient() {
             </a>
             <Link
               href="/services"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white border-2 border-emerald rounded-xl font-bold text-emerald text-base hover:bg-emerald hover:text-white transition-all hover:scale-[1.02] active:scale-95"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white border-2 border-emerald rounded-full font-bold text-emerald text-base hover:bg-emerald hover:text-white transition-all hover:scale-[1.02] active:scale-95"
             >
               <span>Our Services</span>
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -404,13 +406,15 @@ export default function HomeClient() {
           className="absolute inset-0 pointer-events-none"
           style={{ zIndex: 1 }}
         />
+        <div className="pointer-events-none absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-emerald/15 blur-3xl" style={{ zIndex: 1 }} />
+        <div className="pointer-events-none absolute -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-emerald/10 blur-3xl" style={{ zIndex: 1 }} />
 
         {/* Content Container */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-8 py-20">
           <div className="grid grid-cols-12 gap-12 items-center">
             
             {/* Left Column - Text Content */}
-            <div className="col-span-7 space-y-8">
+            <div className="col-span-7 space-y-8 rounded-3xl bg-white/70 backdrop-blur-md border border-white/70 p-10 shadow-xl">
               {/* Premium Badge */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -467,7 +471,7 @@ export default function HomeClient() {
               >
                 <a
                   href="tel:(512) 551-9661"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-bold text-white hover:bg-emerald-600 shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-full font-bold text-white hover:bg-emerald-600 shadow-lg hover:shadow-xl transition-all duration-300"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -477,7 +481,7 @@ export default function HomeClient() {
                 
                 <Link
                   href="/services"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white border-2 border-emerald rounded-lg font-bold text-emerald hover:bg-emerald hover:text-white transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white border-2 border-emerald rounded-full font-bold text-emerald hover:bg-emerald hover:text-white transition-all duration-300"
                 >
                   Our Services
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -759,7 +763,7 @@ export default function HomeClient() {
           <div className="text-center py-8 md:py-12">
             <a
               href="tel:(512) 551-9661"
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-5 bg-emerald hover:bg-emerald-600 rounded-lg font-bold text-base md:text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300"
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-5 bg-emerald hover:bg-emerald-600 rounded-full font-bold text-base md:text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300"
             >
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -905,7 +909,7 @@ export default function HomeClient() {
             <p className="text-base md:text-lg text-grey-700 mb-4 md:mb-6 font-medium">Need service in your area?</p>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-5 bg-white border-2 border-emerald rounded-lg font-bold text-base md:text-lg text-emerald hover:bg-emerald hover:text-white transition-all duration-300 shadow-md"
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-5 bg-white border-2 border-emerald rounded-full font-bold text-base md:text-lg text-emerald hover:bg-emerald hover:text-white transition-all duration-300 shadow-md"
             >
               Request a Quote
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1045,10 +1049,10 @@ export default function HomeClient() {
                   Our blog is written by the same people who build your crates — firsthand expertise, real Austin pricing, no fluff.
                 </p>
                 <div className="flex gap-3">
-                  <Link href="/about" className="flex-1 text-center text-sm font-semibold bg-white/10 hover:bg-white/20 text-white py-2.5 rounded-lg transition-colors">
+                  <Link href="/about" className="flex-1 text-center text-sm font-semibold bg-white/10 hover:bg-white/20 text-white py-2.5 rounded-full transition-colors">
                     About Us →
                   </Link>
-                  <Link href="/blog" className="flex-1 text-center text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-lg transition-colors">
+                  <Link href="/blog" className="flex-1 text-center text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-full transition-colors">
                     Read the Blog →
                   </Link>
                 </div>
@@ -1075,7 +1079,7 @@ export default function HomeClient() {
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
             <a
               href="tel:(512) 551-9661"
-              className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 py-3 md:px-10 md:py-5 bg-emerald hover:bg-emerald-600 rounded-lg font-bold text-sm md:text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 py-3 md:px-10 md:py-5 bg-emerald hover:bg-emerald-600 rounded-full font-bold text-sm md:text-lg text-white shadow-lg hover:shadow-xl transition-all duration-300"
             >
               <svg className="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -1085,7 +1089,7 @@ export default function HomeClient() {
             
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 py-3 md:px-10 md:py-5 bg-zinc-900/50 border-2 border-zinc-800 rounded-lg font-semibold text-sm md:text-lg text-zinc-300 hover:bg-zinc-800/50 hover:border-zinc-700 backdrop-blur-sm transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 py-3 md:px-10 md:py-5 bg-zinc-900/50 border-2 border-zinc-800 rounded-full font-semibold text-sm md:text-lg text-zinc-300 hover:bg-zinc-800/50 hover:border-zinc-700 backdrop-blur-sm transition-all duration-300"
             >
               Get Free Quote
             </Link>

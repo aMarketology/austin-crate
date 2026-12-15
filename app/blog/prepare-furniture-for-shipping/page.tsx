@@ -39,7 +39,7 @@ export default function PrepareFurnitureForShipping() {
     headline: 'How to Prepare Furniture for Shipping: A Step-by-Step Checklist',
     description:
       'A practical, step-by-step guide to preparing furniture for collection and transit — disassembly, documentation, padding, and what to leave for the pros.',
-    image: 'https://austincrate.com/og-default.jpg',
+    image: 'https://austincrate.com/IMG_2980.jpg',
     datePublished: '2026-06-24',
     dateModified: '2026-06-24',
     author: {

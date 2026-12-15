@@ -39,7 +39,7 @@ export default function FineArtShippingAustin() {
     headline: 'Fine Art Shipping in Austin, TX: The Complete 2026 Guide',
     description:
       'How to ship fine art in Austin, Texas — crating methods, insurance, carrier selection, climate concerns, and real costs from Austin Crate & Freight.',
-    image: 'https://austincrate.com/og-default.jpg',
+    image: 'https://austincrate.com/IMG_2980.jpg',
     datePublished: '2026-07-01',
     dateModified: '2026-07-01',
     author: {

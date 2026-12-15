@@ -39,7 +39,7 @@ export default function OversizedFurnitureShippingAustin() {
     headline: 'Oversized Furniture Shipping in Austin, TX: What to Expect & What It Costs',
     description:
       'A complete guide to shipping oversized furniture in Austin — what qualifies as oversized, which carriers will and won\'t take it, crating options, and real 2026 cost ranges.',
-    image: 'https://austincrate.com/og-default.jpg',
+    image: 'https://austincrate.com/IMG_2980.jpg',
     datePublished: '2026-07-01',
     dateModified: '2026-07-01',
     author: {
@@ -372,6 +372,14 @@ export default function OversizedFurnitureShippingAustin() {
               <Link href="/services/oversized-shipping/when-carriers-refuse" className="p-5 bg-white rounded-xl shadow hover:shadow-lg transition group">
                 <h3 className="font-bold text-lg text-grey-900 group-hover:text-emerald-600 transition-colors mb-1">When Carriers Refuse</h3>
                 <p className="text-grey-600 text-sm">We ship what UPS, FedEx, and standard freight companies won't accept.</p>
+              </Link>
+              <Link href="/services/marketplace-freight-shipping" className="p-5 bg-white rounded-xl shadow hover:shadow-lg transition group">
+                <h3 className="font-bold text-lg text-grey-900 group-hover:text-emerald-600 transition-colors mb-1">Marketplace Freight Shipping</h3>
+                <p className="text-grey-600 text-sm">Bought a local-only item on 1stDibs, Chairish, eBay, or FB Marketplace? We crate &amp; ship it.</p>
+              </Link>
+              <Link href="/services/interior-designer-freight-receiving" className="p-5 bg-white rounded-xl shadow hover:shadow-lg transition group">
+                <h3 className="font-bold text-lg text-grey-900 group-hover:text-emerald-600 transition-colors mb-1">Interior Designer Receiving</h3>
+                <p className="text-grey-600 text-sm">Local Austin receiving warehouse, damage inspection, consolidation, and white-glove install.</p>
               </Link>
             </div>
 

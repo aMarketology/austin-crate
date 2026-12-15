@@ -1,4 +1,4 @@
-﻿import { Metadata } from 'next'
+import { Metadata } from 'next'
 import Link from 'next/link'
 import Navigation from '@/app/components/Navigation'
 import Footer from '@/app/components/Footer'
@@ -421,6 +421,14 @@ export default function CostToShipHeavyItemsBlog() {
               <Link href="/buy-a-crate" className="p-4 bg-white rounded-lg shadow hover:shadow-lg transition">
                 <h3 className="font-bold text-lg text-gray-900 mb-2">Buy a Custom Crate</h3>
                 <p className="text-gray-600 text-sm">Custom wood shipping crates built to your exact specifications.</p>
+              </Link>
+              <Link href="/services/heavy-items/auto-parts-engine-crating" className="p-4 bg-white rounded-lg shadow hover:shadow-lg transition">
+                <h3 className="font-bold text-lg text-gray-900 mb-2">Engines &amp; Auto Parts Crating</h3>
+                <p className="text-gray-600 text-sm">Bolted skid crates and oil-contained LTL freight for engines, transmissions, and car panels.</p>
+              </Link>
+              <Link href="/services/heavy-items/safe-vault-moving" className="p-4 bg-white rounded-lg shadow hover:shadow-lg transition">
+                <h3 className="font-bold text-lg text-gray-900 mb-2">Safe &amp; Gun Vault Moving</h3>
+                <p className="text-gray-600 text-sm">Reinforced 4x4 skids and discreet enclosed crating for 300–3,000+ lb safes.</p>
               </Link>
             </div>
 

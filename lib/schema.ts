@@ -6,7 +6,7 @@ export const organizationSchema = {
   name: 'Austin Crate & Freight',
   alternateName: 'Austin Crate',
   legalName: 'Austin Crate & Freight LLC',
-  image: 'https://austincrate.com/og-image.jpg',
+  image: 'https://austincrate.com/IMG_2980.jpg',
   logo: 'https://austincrate.com/logo.png',
   description: 'Premier white-glove specialty shipping company in Austin, Texas providing museum-quality crating and transport for fine art, designer furniture, and medical equipment. HIPAA-compliant, climate-controlled, fully insured services serving Central Texas since 2010.',
   url: 'https://austincrate.com',

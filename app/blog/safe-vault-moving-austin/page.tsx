@@ -41,7 +41,7 @@ export default function SafeVaultMovingAustin() {
     headline: 'Safe & Vault Moving in Austin, TX: What It Actually Takes (2026 Guide)',
     description:
       "Everything Austin homeowners and businesses need to know before moving a safe or vault — weight limits, stair fees, what movers won't touch, and how custom crating protects your investment.",
-    image: 'https://austincrate.com/og-default.jpg',
+    image: 'https://austincrate.com/IMG_2980.jpg',
     datePublished: '2026-05-21',
     dateModified: '2026-05-21',
     author: [
@@ -378,6 +378,10 @@ export default function SafeVaultMovingAustin() {
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl font-bold mb-6">Related Articles &amp; Services</h2>
             <div className="grid gap-4">
+              <Link href="/services/heavy-items/safe-vault-moving" className="p-4 bg-white rounded-lg shadow hover:shadow-lg transition">
+                <h3 className="font-bold text-lg text-grey-900 mb-2">Safe &amp; Gun Vault Moving &amp; Crating — Austin, TX</h3>
+                <p className="text-grey-600 text-sm">Reinforced 4x4 skids, discreet enclosed crating, and insured LTL freight for 300–3,000+ lb safes.</p>
+              </Link>
               <Link href="/services/heavy-items" className="p-4 bg-white rounded-lg shadow hover:shadow-lg transition">
                 <h3 className="font-bold text-lg text-grey-900 mb-2">Heavy Items Shipping &amp; Crating — Austin, TX</h3>
                 <p className="text-grey-600 text-sm">Pool tables, motorcycles, safes, industrial equipment — if it&apos;s over 100 lbs and awkward, this is what we do.</p>

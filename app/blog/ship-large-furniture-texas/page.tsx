@@ -39,7 +39,7 @@ export default function ShipLargeFurnitureTexas() {
     headline: 'How to Ship Large Furniture Across Texas (Without the Headaches)',
     description:
       'Complete guide to shipping large furniture across Texas, custom crating, preparation tips, costs, and how to find the right specialty carrier.',
-    image: 'https://austincrate.com/og-default.jpg',
+    image: 'https://austincrate.com/IMG_2980.jpg',
     datePublished: '2026-03-18',
     dateModified: '2026-03-18',
     author: [

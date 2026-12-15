@@ -39,7 +39,7 @@ export default function AntiqueShippingGuide() {
     headline: 'Antique Shipping Guide: How to Protect Heirlooms in Transit',
     description:
       'Everything you need to know before shipping an antique — insurance, crating methods, what carriers to avoid, and how to document your piece before it moves.',
-    image: 'https://austincrate.com/og-default.jpg',
+    image: 'https://austincrate.com/IMG_2980.jpg',
     datePublished: '2026-06-24',
     dateModified: '2026-06-24',
     author: {
@@ -392,6 +392,14 @@ export default function AntiqueShippingGuide() {
               <Link href="/services/fine-art/rare-collectibles-shipping" className="p-5 bg-white rounded-xl shadow hover:shadow-lg transition group">
                 <h3 className="font-bold text-lg text-grey-900 group-hover:text-emerald-600 transition-colors mb-1">Rare Collectibles Shipping</h3>
                 <p className="text-grey-600 text-sm">Vintage items, rare collectibles, and one-of-a-kind pieces shipped with full documentation.</p>
+              </Link>
+              <Link href="/services/estate-auction-shipping" className="p-5 bg-white rounded-xl shadow hover:shadow-lg transition group">
+                <h3 className="font-bold text-lg text-grey-900 group-hover:text-emerald-600 transition-colors mb-1">Estate &amp; Auction Shipping</h3>
+                <p className="text-grey-600 text-sm">Fast auction-window collection, museum crating, and multi-destination heirloom shipping.</p>
+              </Link>
+              <Link href="/services/fine-art/chandelier-mirror-crating" className="p-5 bg-white rounded-xl shadow hover:shadow-lg transition group">
+                <h3 className="font-bold text-lg text-grey-900 group-hover:text-emerald-600 transition-colors mb-1">Chandelier &amp; Mirror Crating</h3>
+                <p className="text-grey-600 text-sm">Suspension-rigged crates and upright vertical mirror crates for zero-breakage shipping.</p>
               </Link>
             </div>
 

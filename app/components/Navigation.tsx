@@ -50,7 +50,7 @@ export default function Navigation() {
   ]
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 bg-white shadow-md border-b-2 border-grey-200 transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-grey-200/80 transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
       <div className="max-w-7xl mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-4">
@@ -85,9 +85,9 @@ export default function Navigation() {
 
               {servicesOpen && (
                 <div className="absolute top-full left-0 pt-2 z-[100]">
-                  <div className="w-72 bg-white border-2 border-grey-200 rounded-lg shadow-xl max-h-[80vh] overflow-y-auto">
+                  <div className="w-72 bg-white/95 backdrop-blur-md border border-grey-200 rounded-2xl shadow-xl max-h-[80vh] overflow-y-auto">
                     {services.map((service, i) => (
-                      <Link key={i} href={service.href} className="block px-4 py-2.5 text-sm text-grey-700 font-medium hover:bg-emerald/10 hover:text-emerald transition-all border-b border-grey-200 last:border-b-0 first:rounded-t-lg last:rounded-b-lg">
+                      <Link key={i} href={service.href} className="block px-4 py-2.5 text-sm text-grey-700 font-medium hover:bg-emerald/10 hover:text-emerald transition-all border-b border-grey-100 last:border-b-0 first:rounded-t-2xl last:rounded-b-2xl">
                         {service.name}
                       </Link>
                     ))}
@@ -100,7 +100,7 @@ export default function Navigation() {
               Contact
             </Link>
 
-            <a href="tel:(512) 551-9661" className="px-6 py-2.5 rounded-lg bg-emerald text-white font-bold hover:bg-emerald-600 transition-all shadow-md">
+            <a href="tel:(512) 551-9661" className="px-6 py-2.5 rounded-full bg-emerald text-white font-bold hover:bg-emerald-600 transition-all shadow-md">
               (512) 551-9661
             </a>
           </div>

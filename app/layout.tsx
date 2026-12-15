@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next'
+import type { Metadata } from 'next'
 import { Fraunces, DM_Sans } from 'next/font/google'
 import { organizationSchema, servicesSchema, reviewSchema } from '@/lib/schema'
 import { websiteSchema } from '@/lib/website-schema'
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/IMG_2980.jpg',
         width: 1200,
         height: 630,
         alt: 'Austin Crate & Freight - Specialty Shipping Services',
@@ -89,7 +89,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Austin Crate & Freight | Specialty Shipping Austin, TX',
     description: 'White-glove specialty shipping for fine art, designer furniture, and medical equipment in Austin, Texas. Museum-quality care and expert handling.',
-    images: ['/og-image.jpg'],
+    images: ['/IMG_2980.jpg'],
   },
   robots: {
     index: true,
@@ -104,11 +104,9 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code',
-    yandex: 'your-yandex-verification-code',
-    yahoo: 'your-yahoo-verification-code',
-  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   category: 'Business Services',
 }
 
@@ -145,8 +143,6 @@ export default function RootLayout({
             __html: JSON.stringify(websiteSchema),
           }}
         />
-        {/* Google Search Console Verification */}
-        <meta name="google-site-verification" content="your-google-verification" />
         {/* Additional Meta Tags */}
         <meta name="theme-color" content="#50c878" />
         <meta name="apple-mobile-web-app-capable" content="yes" />

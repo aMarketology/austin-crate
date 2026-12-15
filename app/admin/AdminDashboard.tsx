@@ -1,65 +1,38 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
+import type { Lead, LeadStatus } from '@/lib/leads-store'
 
-// ─── Mock Data ────────────────────────────────────────────────────────────────
-
-type OrderStatus = 'Quoted' | 'Picked Up' | 'Crating' | 'Shipped' | 'Delivered' | 'Follow-Up Sent'
-
-interface Order {
-  id: string
-  customer: string
-  email: string
-  phone: string
-  city: string
-  item: string
-  value: string
-  pickupDate: string
-  deliveryDate: string
-  status: OrderStatus
-  referredBy: string | null
-  referralCode: string
-  loyaltyPoints: number
-  outreachSent: boolean
-  reviewLeft: boolean
-  referralsMade: number
-  notes: string
-}
-
-const MOCK_ORDERS: Order[] = [
-  { id: 'ACF-2026-041', customer: 'Sandra Whitmore', email: 'sandra.whitmore@email.com', phone: '(512) 884-2210', city: 'Wimberley', item: 'Victorian mahogany secretary desk', value: '$4,200', pickupDate: 'Jul 2, 2026', deliveryDate: 'Jul 7, 2026', status: 'Delivered', referredBy: null, referralCode: 'SANDRA-WIM', loyaltyPoints: 420, outreachSent: false, reviewLeft: false, referralsMade: 0, notes: 'Delicate veneer. Customer was very happy with pickup.' },
-  { id: 'ACF-2026-042', customer: 'Marcus Chen', email: 'mchen@techco.io', phone: '(512) 340-7751', city: 'Taylor', item: 'Precision optical testing equipment (2 units)', value: '$18,500', pickupDate: 'Jul 3, 2026', deliveryDate: 'Jul 8, 2026', status: 'Delivered', referredBy: null, referralCode: 'MARCUS-TAY', loyaltyPoints: 1850, outreachSent: true, reviewLeft: true, referralsMade: 1, notes: 'Samsung fab adjacent. Repeat potential — ask about Q3 equipment shipments.' },
-  { id: 'ACF-2026-043', customer: 'Diane & Robert Kessler', email: 'd.kessler@gmail.com', phone: '(512) 601-4488', city: 'Marble Falls', item: 'Oil painting (36"x48") + bronze sculpture', value: '$11,000', pickupDate: 'Jul 5, 2026', deliveryDate: '', status: 'Shipped', referredBy: 'Marcus Chen', referralCode: 'KESSLER-MF', loyaltyPoints: 1100, outreachSent: false, reviewLeft: false, referralsMade: 0, notes: 'Referred by Marcus Chen. Lake LBJ estate.' },
-  { id: 'ACF-2026-044', customer: 'Tom Hargrove', email: 'tom@hargrovedesign.com', phone: '(512) 220-8834', city: 'Austin', item: 'Custom walnut dining table (96")', value: '$3,800', pickupDate: 'Jul 7, 2026', deliveryDate: '', status: 'Crating', referredBy: null, referralCode: 'TOM-ATX', loyaltyPoints: 380, outreachSent: false, reviewLeft: false, referralsMade: 0, notes: 'Interior designer. High referral potential — handles 8-10 client moves/year.' },
-  { id: 'ACF-2026-045', customer: 'Priya Nambiar', email: 'priya.n@utexas.edu', phone: '(512) 773-9920', city: 'San Marcos', item: 'Antique Rajasthani cabinet (TXST faculty relocation)', value: '$6,500', pickupDate: 'Jul 9, 2026', deliveryDate: '', status: 'Picked Up', referredBy: null, referralCode: 'PRIYA-SM', loyaltyPoints: 650, outreachSent: false, reviewLeft: false, referralsMade: 0, notes: 'TXST faculty. Moving to Boston. Very particular about fragile inlay work.' },
-  { id: 'ACF-2026-046', customer: 'James Okafor', email: 'jokafor@bastropbiz.com', phone: '(512) 458-2291', city: 'Bastrop', item: 'Gun safe (750 lbs) + antique armoire', value: '$2,100', pickupDate: '', deliveryDate: '', status: 'Quoted', referredBy: null, referralCode: 'JAMES-BAS', loyaltyPoints: 0, outreachSent: false, reviewLeft: false, referralsMade: 0, notes: 'Quote sent Jul 9. Follow up if no reply by Jul 12.' },
-]
-
-const STATUS_COLORS: Record<OrderStatus, string> = {
-  'Quoted':         'bg-gray-100 text-gray-600 border border-gray-200',
-  'Picked Up':      'bg-blue-50 text-blue-700 border border-blue-200',
-  'Crating':        'bg-amber-50 text-amber-700 border border-amber-200',
-  'Shipped':        'bg-purple-50 text-purple-700 border border-purple-200',
-  'Delivered':      'bg-emerald-50 text-emerald-700 border border-emerald-200',
+const STATUS_COLORS: Record<LeadStatus, string> = {
+  Quoted: 'bg-gray-100 text-gray-700 border border-gray-200',
+  Scheduled: 'bg-blue-50 text-blue-700 border border-blue-200',
+  Crating: 'bg-amber-50 text-amber-700 border border-amber-200',
+  Shipped: 'bg-purple-50 text-purple-700 border border-purple-200',
+  Delivered: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
   'Follow-Up Sent': 'bg-teal-50 text-teal-700 border border-teal-200',
 }
 
-const PIPELINE: OrderStatus[] = ['Quoted', 'Picked Up', 'Crating', 'Shipped', 'Delivered', 'Follow-Up Sent']
+const PIPELINE: LeadStatus[] = [
+  'Quoted',
+  'Scheduled',
+  'Crating',
+  'Shipped',
+  'Delivered',
+  'Follow-Up Sent',
+]
 
 const EMAIL_TEMPLATES = [
   {
     id: 'delivery',
-    label: '📦 Post-Delivery (Day 0)',
-    subject: 'Your crate arrived — a few things to know',
+    label: '📦 Delivery Notification',
+    subject: 'Your Austin Crate shipment has arrived — opening instructions',
     body: `Hi [NAME],
 
-Great news — your [ITEM] has been delivered. A quick note on safely opening your crate:
+Great news — your [ITEM] has been delivered! A quick note on safely opening your crate:
 
-1. Use a flathead screwdriver on the screw-closure lid — don't use a pry bar
+1. Use a screwdriver on the screw-closure lid rather than a pry bar
 2. Remove the top foam layer first and set aside
 3. Inspect the item before signing any freight paperwork
-
-We documented condition before crating — those photos are attached.
 
 If anything looks off, call us immediately at (512) 551-9661.
 
@@ -67,17 +40,16 @@ If anything looks off, call us immediately at (512) 551-9661.
   },
   {
     id: 'review',
-    label: '⭐ Review Request (Day 3)',
-    subject: 'How did we do? (30 seconds)',
+    label: '⭐ Review + Referral Request',
+    subject: 'How did we do with your shipment? (30 seconds)',
     body: `Hi [NAME],
 
-We hope [ITEM] is exactly where it belongs.
+We hope [ITEM] is right where it belongs.
 
-If we took good care of you, we'd be really grateful for a quick Google review — it takes about 30 seconds and means the world to a small Austin business.
+If we took good care of you, we would be grateful for a quick Google review — it takes 30 seconds and helps a local Austin shop grow:
+https://g.page/r/austincrate/review
 
-👉 https://g.page/r/austincrate/review
-
-Use your referral code [CODE] for $50 off your next shipment — and anyone you refer gets $50 off their first too.
+Also, your personal referral code is [CODE] — anyone you refer gets $50 off their first crate or shipment, and you get $50 credit toward your next one.
 
 Thanks for trusting us with something valuable.
 
@@ -86,15 +58,15 @@ Thanks for trusting us with something valuable.
   },
   {
     id: 'referral',
-    label: '🤝 Referral Nudge (Day 14)',
-    subject: 'Know anyone else who needs a crate?',
+    label: '🤝 Referral Follow-Up',
+    subject: 'Know anyone else who needs a custom crate or freight?',
     body: `Hi [NAME],
 
-Just a quick note — your referral code [CODE] is still active.
+Just a quick note — your referral code [CODE] is active.
 
-Anyone you send our way gets $50 off their first shipment. You get $50 credit toward your next one.
+Anyone you send our way gets $50 off their first shipment, and you receive $50 credit toward your next one.
 
-Homebuyers, antique collectors, gallery owners, people relocating to Austin — if they've got something valuable that needs moving properly, we'd love to help.
+Interior designers, antique collectors, galleries, or friends relocating to Austin — if they have something heavy, fragile, or oddly shaped that needs shipping properly, we would love to help.
 
 Reply anytime or call (512) 551-9661.
 
@@ -102,7 +74,25 @@ Reply anytime or call (512) 551-9661.
   },
 ]
 
-function StatCard({ label, value, sub, accent }: { label: string; value: string; sub: string; accent: string }) {
+function fillTemplate(text: string, lead: Lead): string {
+  const firstName = lead.customer.trim().split(/\s+/)[0] || 'there'
+  return text
+    .replace(/\[NAME\]/g, firstName)
+    .replace(/\[ITEM\]/g, lead.item || 'shipment')
+    .replace(/\[CODE\]/g, lead.referralCode)
+}
+
+function StatCard({
+  label,
+  value,
+  sub,
+  accent,
+}: {
+  label: string
+  value: string
+  sub: string
+  accent: string
+}) {
   return (
     <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
       <p className={`text-xs font-bold uppercase tracking-widest mb-1 ${accent}`}>{label}</p>
@@ -114,115 +104,296 @@ function StatCard({ label, value, sub, accent }: { label: string; value: string;
 
 export default function AdminDashboard() {
   const [authed, setAuthed] = useState(false)
+  const [loginEmail, setLoginEmail] = useState('')
   const [pw, setPw] = useState('')
   const [pwError, setPwError] = useState(false)
-  const ADMIN_PW = process.env.NEXT_PUBLIC_ADMIN_PASSWORD ?? '1597'
+  const [loading, setLoading] = useState(false)
 
-  const [orders, setOrders] = useState<Order[]>(MOCK_ORDERS)
-  const [selected, setSelected] = useState<Order | null>(null)
-  const [activeTab, setActiveTab] = useState<'pipeline' | 'outreach' | 'loyalty' | 'templates'>('pipeline')
-  const [templateIdx, setTemplateIdx] = useState(0)
+  const [leads, setLeads] = useState<Lead[]>([])
+  const [sheetConnected, setSheetConnected] = useState<boolean | null>(null)
+  const [sheetNote, setSheetNote] = useState<string | null>(null)
+  const [selected, setSelected] = useState<Lead | null>(null)
+  const [activeTab, setActiveTab] = useState<'pipeline' | 'outreach' | 'templates'>('pipeline')
   const [searchQ, setSearchQ] = useState('')
+  const [statusFilter, setStatusFilter] = useState<string>('ALL')
+
+  // Email composer state
+  const [templateIdx, setTemplateIdx] = useState(0)
+  const [emailSubject, setEmailSubject] = useState('')
+  const [emailBody, setEmailBody] = useState('')
+  const [sendingEmail, setSendingEmail] = useState(false)
+  const [toast, setToast] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
+
+  // Manual lead modal
+  const [showAddModal, setShowAddModal] = useState(false)
+  const [newLead, setNewLead] = useState({
+    customer: '',
+    email: '',
+    phone: '',
+    city: 'Austin, TX',
+    item: '',
+    dimensions: '',
+    weight: '',
+    value: '',
+    notes: '',
+  })
+
+  const showToast = (type: 'ok' | 'err', text: string) => {
+    setToast({ type, text })
+    setTimeout(() => setToast(null), 4000)
+  }
+
+  const fetchLeads = useCallback(async (email: string, passcode: string) => {
+    setLoading(true)
+    try {
+      const res = await fetch('/api/admin/leads', {
+        headers: {
+          'x-admin-email': email,
+          'x-admin-passcode': passcode,
+        },
+      })
+      if (res.status === 401) {
+        setPwError(true)
+        setAuthed(false)
+        return
+      }
+      const data = await res.json()
+      setLeads(data.leads || [])
+      setSheetConnected(Boolean(data.sheetConnected))
+      setSheetNote(data.sheetNote || null)
+      setAuthed(true)
+      setPwError(false)
+    } catch {
+      showToast('err', 'Failed to load leads.')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  const openLead = (lead: Lead, initialTemplateIdx = 0) => {
+    setSelected(lead)
+    setTemplateIdx(initialTemplateIdx)
+    const tpl = EMAIL_TEMPLATES[initialTemplateIdx]
+    setEmailSubject(fillTemplate(tpl.subject, lead))
+    setEmailBody(fillTemplate(tpl.body, lead))
+  }
+
+  const selectTemplateForLead = (idx: number, lead: Lead) => {
+    setTemplateIdx(idx)
+    const tpl = EMAIL_TEMPLATES[idx]
+    setEmailSubject(fillTemplate(tpl.subject, lead))
+    setEmailBody(fillTemplate(tpl.body, lead))
+  }
+
+  const updateLeadField = async (
+    id: string,
+    patch: Partial<Pick<Lead, 'status' | 'notes' | 'value'>>
+  ) => {
+    try {
+      const res = await fetch('/api/admin/leads', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-email': loginEmail,
+          'x-admin-passcode': pw,
+        },
+        body: JSON.stringify({ id, ...patch }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error)
+      setLeads((prev) => prev.map((l) => (l.id === id ? data.lead : l)))
+      if (selected?.id === id) setSelected(data.lead)
+      showToast('ok', 'Lead updated.')
+    } catch {
+      showToast('err', 'Could not update lead.')
+    }
+  }
+
+  const sendResendEmail = async () => {
+    if (!selected) return
+    setSendingEmail(true)
+    try {
+      const tpl = EMAIL_TEMPLATES[templateIdx]
+      const res = await fetch('/api/admin/send-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-email': loginEmail,
+          'x-admin-passcode': pw,
+        },
+        body: JSON.stringify({
+          leadId: selected.id,
+          templateId: tpl.id,
+          to: selected.email,
+          subject: emailSubject,
+          body: emailBody,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Failed to send')
+      if (data.lead) {
+        setLeads((prev) => prev.map((l) => (l.id === selected.id ? data.lead : l)))
+        setSelected(data.lead)
+      }
+      showToast('ok', `Sent "${tpl.label}" via Resend to ${selected.email}`)
+    } catch (err: any) {
+      showToast('err', err.message || 'Resend email failed.')
+    } finally {
+      setSendingEmail(false)
+    }
+  }
+
+  const createManualLead = async (e: React.FormEvent) => {
+    e.preventDefault()
+    try {
+      const res = await fetch('/api/admin/leads', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-email': loginEmail,
+          'x-admin-passcode': pw,
+        },
+        body: JSON.stringify(newLead),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error)
+      setLeads((prev) => [data.lead, ...prev])
+      setShowAddModal(false)
+      setNewLead({
+        customer: '',
+        email: '',
+        phone: '',
+        city: 'Austin, TX',
+        item: '',
+        dimensions: '',
+        weight: '',
+        value: '',
+        notes: '',
+      })
+      showToast('ok', `Added ${data.lead.customer}`)
+    } catch (err: any) {
+      showToast('err', err.message || 'Failed to add lead.')
+    }
+  }
 
   if (!authed) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
         <div className="bg-white rounded-2xl p-10 w-full max-w-sm border border-gray-200 shadow-xl">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M18 8a6 6 0 01-7.743 5.743L10 14l-1 1-1 1H6v2H2v-4l4.257-4.257A6 6 0 1118 8zm-6-4a1 1 0 100 2 2 2 0 012 2 1 1 0 102 0 4 4 0 00-4-4z" clipRule="evenodd" />
-              </svg>
+            <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-bold">
+              AC
             </div>
             <div>
               <p className="text-gray-900 font-bold text-lg leading-tight">Austin Crate</p>
-              <p className="text-gray-400 text-xs">Admin Dashboard</p>
+              <p className="text-gray-400 text-xs">Leads &amp; Outreach Admin</p>
             </div>
           </div>
-          <label className="block text-gray-500 text-sm mb-2">Passcode</label>
+          <label className="block text-gray-500 text-sm mb-1.5">Email</label>
+          <input
+            type="email"
+            value={loginEmail}
+            onChange={(e) => {
+              setLoginEmail(e.target.value)
+              setPwError(false)
+            }}
+            className="w-full bg-gray-50 border border-gray-300 rounded-lg px-4 py-3 text-gray-900 text-sm focus:outline-none focus:border-emerald-500 mb-4"
+            placeholder="stephenhult90@gmail.com"
+            autoFocus
+          />
+          <label className="block text-gray-500 text-sm mb-1.5">Password</label>
           <input
             type="password"
             value={pw}
-            onChange={e => { setPw(e.target.value); setPwError(false) }}
-            onKeyDown={e => { if (e.key === 'Enter') { if (pw === ADMIN_PW) setAuthed(true); else setPwError(true) } }}
-            className="w-full bg-gray-50 border border-gray-300 rounded-lg px-4 py-3 text-gray-900 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 mb-3"
-            placeholder="Enter passcode"
-            autoFocus
+            onChange={(e) => {
+              setPw(e.target.value)
+              setPwError(false)
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') fetchLeads(loginEmail, pw)
+            }}
+            className="w-full bg-gray-50 border border-gray-300 rounded-lg px-4 py-3 text-gray-900 text-sm focus:outline-none focus:border-emerald-500 mb-3"
+            placeholder="Enter password"
           />
-          {pwError && <p className="text-red-500 text-sm mb-3">Incorrect passcode</p>}
+          {pwError && <p className="text-red-500 text-sm mb-3">Invalid email or password</p>}
           <button
-            onClick={() => { if (pw === ADMIN_PW) setAuthed(true); else setPwError(true) }}
+            onClick={() => fetchLeads(loginEmail, pw)}
+            disabled={loading}
             className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-lg transition-colors"
           >
-            Sign In
+            {loading ? 'Signing In...' : 'Sign In'}
           </button>
-          <p className="text-gray-400 text-xs text-center mt-4">Mock dashboard — real auth coming soon</p>
         </div>
       </div>
     )
   }
 
-  const delivered = orders.filter(o => o.status === 'Delivered')
-  const outreachQueue = delivered.filter(o => !o.outreachSent)
-  const totalReferrals = orders.reduce((a, o) => a + o.referralsMade, 0)
-
-  const filtered = orders.filter(o =>
-    [o.customer, o.city, o.item, o.id].some(f => f.toLowerCase().includes(searchQ.toLowerCase()))
+  const delivered = leads.filter((l) => l.status === 'Delivered')
+  const outreachQueue = leads.filter(
+    (l) => (l.status === 'Delivered' || l.status === 'Shipped') && !l.outreachSent
   )
+  const followUpsSent = leads.filter((l) => l.outreachSent).length
 
-  function markOutreachSent(id: string) {
-    setOrders(prev => prev.map(o => o.id === id ? { ...o, outreachSent: true, status: 'Follow-Up Sent' as OrderStatus } : o))
-    if (selected?.id === id) setSelected(prev => prev ? { ...prev, outreachSent: true, status: 'Follow-Up Sent' } : prev)
-  }
-
-  function advanceStatus(id: string) {
-    setOrders(prev => prev.map(o => {
-      if (o.id !== id) return o
-      const next = PIPELINE[Math.min(PIPELINE.indexOf(o.status) + 1, PIPELINE.length - 1)]
-      return { ...o, status: next }
-    }))
-    if (selected?.id === id) setSelected(prev => {
-      if (!prev) return prev
-      const next = PIPELINE[Math.min(PIPELINE.indexOf(prev.status) + 1, PIPELINE.length - 1)]
-      return { ...prev, status: next }
-    })
-  }
-
-  const tabs = [
-    { key: 'pipeline',   label: '📋 Pipeline' },
-    { key: 'outreach',   label: `📬 Outreach${outreachQueue.length > 0 ? ` (${outreachQueue.length})` : ''}` },
-    { key: 'loyalty',    label: '🏆 Loyalty & Referrals' },
-    { key: 'templates',  label: '✉️ Templates' },
-  ] as const
+  const filtered = leads.filter((l) => {
+    const matchesSearch = [l.customer, l.city, l.item, l.id, l.email, l.phone].some((f) =>
+      f.toLowerCase().includes(searchQ.toLowerCase())
+    )
+    const matchesStatus = statusFilter === 'ALL' || l.status === statusFilter
+    return matchesSearch && matchesStatus
+  })
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800 flex flex-col">
+      {toast && (
+        <div
+          className={`fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl shadow-lg text-sm font-semibold text-white ${
+            toast.type === 'ok' ? 'bg-emerald-600' : 'bg-red-600'
+          }`}
+        >
+          {toast.text}
+        </div>
+      )}
 
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between shadow-sm">
+      <header className="bg-white border-b border-gray-200 px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
-            <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z" />
-              <path fillRule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm5 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" clipRule="evenodd" />
-            </svg>
+          <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">
+            AC
           </div>
           <div>
-            <span className="font-bold text-gray-900">Austin Crate & Freight</span>
-            <span className="ml-2 text-xs text-gray-400 bg-gray-100 border border-gray-200 px-2 py-0.5 rounded-full">Admin · Mock</span>
+            <span className="font-bold text-gray-900">Austin Crate &amp; Freight</span>
+            <span className="ml-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">
+              {sheetConnected ? 'Google Sheet Synced · Resend Ready' : 'Leads · Resend Ready'}
+            </span>
           </div>
         </div>
-        <div className="text-sm text-gray-400">July 10, 2026</div>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => fetchLeads(loginEmail, pw)}
+            className="px-3.5 py-2 text-xs font-semibold border border-gray-300 rounded-lg hover:bg-gray-50"
+          >
+            ↻ Refresh
+          </button>
+          <button
+            onClick={() => setShowAddModal(true)}
+            className="px-4 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg"
+          >
+            + Add Phone Lead
+          </button>
+        </div>
       </header>
 
       <div className="flex flex-1 overflow-hidden">
-
         {/* Sidebar */}
-        <aside className="w-56 bg-white border-r border-gray-200 flex flex-col py-6 px-3 gap-1 shrink-0">
-          {tabs.map(t => (
+        <aside className="w-56 bg-white border-r border-gray-200 hidden md:flex flex-col py-6 px-3 gap-1 shrink-0">
+          {[
+            { key: 'pipeline', label: `📋 Inbound Leads (${leads.length})` },
+            { key: 'outreach', label: `📬 Outreach Due (${outreachQueue.length})` },
+            { key: 'templates', label: '✉️ Resend Templates' },
+          ].map((t) => (
             <button
               key={t.key}
-              onClick={() => setActiveTab(t.key)}
+              onClick={() => setActiveTab(t.key as any)}
               className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 activeTab === t.key
                   ? 'bg-emerald-600 text-white shadow-sm'
@@ -233,363 +404,401 @@ export default function AdminDashboard() {
             </button>
           ))}
           <div className="mt-auto pt-6 px-4">
-            <button onClick={() => setAuthed(false)} className="text-xs text-gray-400 hover:text-gray-600 transition-colors">Sign out</button>
+            <button
+              onClick={() => setAuthed(false)}
+              className="text-xs text-gray-400 hover:text-gray-600"
+            >
+              Sign out
+            </button>
           </div>
         </aside>
 
         {/* Main */}
         <main className="flex-1 overflow-auto p-6">
-
-          {/* PIPELINE */}
           {activeTab === 'pipeline' && (
             <div>
-              <div className="mb-6 flex items-center justify-between gap-4">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl font-bold text-gray-900">Order Pipeline</h1>
-                  <p className="text-gray-400 text-sm mt-1">Track every job from quote to delivered</p>
+                  <h1 className="text-2xl font-bold text-gray-900">Inbound Leads &amp; Pipeline</h1>
+                  <p className="text-gray-500 text-sm mt-1">
+                    {sheetNote ? sheetNote : 'Synced with Google Sheet + live inbound quotes from /contact and service pages.'}
+                  </p>
                 </div>
-                <input
-                  type="text"
-                  placeholder="Search customer, city, item…"
-                  value={searchQ}
-                  onChange={e => setSearchQ(e.target.value)}
-                  className="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 w-64 shadow-sm"
+                <div className="flex flex-wrap gap-3">
+                  <select
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value)}
+                    className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm"
+                  >
+                    <option value="ALL">All Statuses</option>
+                    {PIPELINE.map((s) => (
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="text"
+                    placeholder="Search name, email, item, ZIP…"
+                    value={searchQ}
+                    onChange={(e) => setSearchQ(e.target.value)}
+                    className="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm w-64"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <StatCard
+                  label="Total Leads"
+                  value={String(leads.length)}
+                  sub="inbound + phone"
+                  accent="text-gray-500"
+                />
+                <StatCard
+                  label="Active Jobs"
+                  value={String(
+                    leads.filter((l) => !['Delivered', 'Follow-Up Sent'].includes(l.status)).length
+                  )}
+                  sub="quoted to shipped"
+                  accent="text-blue-600"
+                />
+                <StatCard
+                  label="Delivered"
+                  value={String(delivered.length)}
+                  sub="ready for review"
+                  accent="text-emerald-600"
+                />
+                <StatCard
+                  label="Resend Outreach"
+                  value={String(followUpsSent)}
+                  sub="notifications & referrals sent"
+                  accent="text-teal-600"
                 />
               </div>
 
-              <div className="grid grid-cols-4 gap-4 mb-8">
-                <StatCard label="Active Jobs" value={String(orders.filter(o => !['Delivered','Follow-Up Sent'].includes(o.status)).length)} sub="in progress" accent="text-gray-500" />
-                <StatCard label="Delivered" value={String(delivered.length)} sub="this month" accent="text-emerald-600" />
-                <StatCard label="Outreach Due" value={String(outreachQueue.length)} sub="need follow-up" accent="text-amber-600" />
-                <StatCard label="Referrals" value={String(totalReferrals)} sub="from loyalty program" accent="text-purple-600" />
-              </div>
-
-              {/* Kanban */}
-              <div className="grid grid-cols-3 xl:grid-cols-6 gap-3 mb-8">
-                {PIPELINE.map(stage => {
-                  const cols = filtered.filter(o => o.status === stage)
-                  return (
-                    <div key={stage} className="bg-white rounded-xl p-3 border border-gray-200 min-h-32 shadow-sm">
-                      <div className="flex items-center justify-between mb-3">
-                        <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_COLORS[stage]}`}>{stage}</span>
-                        <span className="text-gray-400 text-xs">{cols.length}</span>
-                      </div>
-                      <div className="space-y-2">
-                        {cols.map(o => (
-                          <button key={o.id} onClick={() => setSelected(o)}
-                            className="w-full text-left bg-gray-50 hover:bg-emerald-50 rounded-lg p-2.5 border border-gray-200 hover:border-emerald-300 transition-all">
-                            <p className="text-gray-900 text-xs font-semibold truncate">{o.customer}</p>
-                            <p className="text-gray-400 text-xs truncate mt-0.5">{o.item}</p>
-                            <p className="text-emerald-600 text-xs mt-1 font-semibold">{o.value}</p>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-
-              {/* Table */}
-              <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
-                <table className="w-full text-sm">
-                  <thead className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider border-b border-gray-200">
-                    <tr>
-                      {['ID','Customer','City','Item','Value','Status','Outreach','Action'].map(h => (
-                        <th key={h} className="px-4 py-3 text-left">{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100">
-                    {filtered.map(o => (
-                      <tr key={o.id} className="hover:bg-gray-50 cursor-pointer transition-colors" onClick={() => setSelected(o)}>
-                        <td className="px-4 py-3 text-gray-400 font-mono text-xs">{o.id}</td>
-                        <td className="px-4 py-3 text-gray-900 font-semibold">{o.customer}</td>
-                        <td className="px-4 py-3 text-gray-500">{o.city}</td>
-                        <td className="px-4 py-3 text-gray-600 max-w-[180px] truncate">{o.item}</td>
-                        <td className="px-4 py-3 text-emerald-600 font-bold">{o.value}</td>
-                        <td className="px-4 py-3">
-                          <span className={`text-xs font-semibold px-2 py-1 rounded-full ${STATUS_COLORS[o.status]}`}>{o.status}</span>
-                        </td>
-                        <td className="px-4 py-3">
-                          {o.status === 'Delivered' && !o.outreachSent
-                            ? <span className="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-semibold">Due</span>
-                            : o.outreachSent
-                            ? <span className="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full">Sent ✓</span>
-                            : <span className="text-gray-300 text-xs">—</span>}
-                        </td>
-                        <td className="px-4 py-3">
-                          <button
-                            onClick={e => { e.stopPropagation(); advanceStatus(o.id) }}
-                            disabled={o.status === 'Follow-Up Sent'}
-                            className="text-xs bg-gray-100 hover:bg-emerald-600 hover:text-white text-gray-600 px-3 py-1 rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed border border-gray-200 hover:border-emerald-600"
-                          >
-                            Advance →
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-
-          {/* OUTREACH */}
-          {activeTab === 'outreach' && (
-            <div>
-              <div className="mb-6">
-                <h1 className="text-2xl font-bold text-gray-900">Post-Delivery Outreach Queue</h1>
-                <p className="text-gray-400 text-sm mt-1">Customers who received their crate and need a follow-up sequence</p>
-              </div>
-
-              {outreachQueue.length === 0 ? (
-                <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center shadow-sm">
-                  <p className="text-4xl mb-3">✅</p>
-                  <p className="text-gray-900 font-bold text-lg">All caught up</p>
-                  <p className="text-gray-400 text-sm mt-1">No delivered orders are waiting for outreach</p>
+              {leads.length === 0 ? (
+                <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center">
+                  <p className="text-gray-900 font-semibold text-lg mb-2">No inbound leads yet</p>
+                  <p className="text-gray-500 text-sm mb-5">
+                    Submit a test quote on /contact or any service page, or add a phone lead manually.
+                  </p>
+                  <button
+                    onClick={() => setShowAddModal(true)}
+                    className="px-5 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-lg"
+                  >
+                    + Add Phone Lead
+                  </button>
                 </div>
               ) : (
-                <div className="space-y-4">
-                  {outreachQueue.map(o => (
-                    <div key={o.id} className="bg-white rounded-2xl border border-amber-200 p-6 flex items-start gap-6 shadow-sm">
-                      <div className="w-12 h-12 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-center text-2xl shrink-0">📦</div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-3 mb-1 flex-wrap">
-                          <h3 className="text-gray-900 font-bold">{o.customer}</h3>
-                          <span className="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-semibold">Outreach Due</span>
-                          {o.referredBy && <span className="text-xs bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full">Referred by {o.referredBy}</span>}
-                        </div>
-                        <p className="text-gray-500 text-sm">{o.item} · {o.city} · Delivered {o.deliveryDate || 'recently'}</p>
-                        <p className="text-gray-400 text-sm mt-1">📧 {o.email} · 📞 {o.phone}</p>
-                        <p className="text-gray-400 text-xs mt-2 italic">{o.notes}</p>
-                        <div className="flex gap-2 mt-4">
-                          {['Day 0 — Delivery confirmation + opening guide|"Your crate arrived…"', `Day 3 — Google review + referral code|Code: ${o.referralCode} · $50 off both`, 'Day 14 — Referral nudge|"Know anyone who needs a crate?"'].map(s => {
-                            const [title, sub] = s.split('|')
-                            return (
-                              <div key={title} className="bg-gray-50 border border-gray-200 rounded-lg p-3 text-xs flex-1">
-                                <p className="font-semibold text-gray-800 mb-1">{title}</p>
-                                <p className="text-gray-400">{sub}</p>
-                              </div>
-                            )
-                          })}
-                        </div>
-                      </div>
-                      <div className="flex flex-col gap-2 shrink-0">
-                        <button onClick={() => markOutreachSent(o.id)} className="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors whitespace-nowrap shadow-sm">Send Day 0 Email</button>
-                        <button onClick={() => setSelected(o)} className="bg-gray-100 hover:bg-gray-200 text-gray-600 text-sm px-5 py-2 rounded-xl transition-colors border border-gray-200">View Full Record</button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {delivered.filter(o => o.outreachSent).length > 0 && (
-                <div className="mt-8">
-                  <h2 className="text-gray-400 text-sm font-semibold uppercase tracking-widest mb-4">Outreach Sent</h2>
-                  <div className="space-y-2">
-                    {delivered.filter(o => o.outreachSent).map(o => (
-                      <div key={o.id} className="bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between shadow-sm">
-                        <div>
-                          <span className="text-gray-900 font-medium">{o.customer}</span>
-                          <span className="text-gray-400 text-sm ml-3">{o.item}</span>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          {o.reviewLeft && <span className="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">⭐ Review Left</span>}
-                          {o.referralsMade > 0 && <span className="text-xs bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full">🤝 {o.referralsMade} referral</span>}
-                          <span className="text-xs text-teal-600 font-medium">Follow-up sent ✓</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* LOYALTY */}
-          {activeTab === 'loyalty' && (
-            <div>
-              <div className="mb-6">
-                <h1 className="text-2xl font-bold text-gray-900">Loyalty & Referral Program</h1>
-                <p className="text-gray-400 text-sm mt-1">Every customer gets a referral code. Every referral earns $50 for them and $50 credit for you.</p>
-              </div>
-              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 mb-8 grid md:grid-cols-3 gap-6">
-                {[
-                  { title: '💰 How It Works', body: 'Customer refers a friend using their unique code. Friend gets $50 off. Customer gets $50 credit toward next shipment.' },
-                  { title: '🏆 Loyalty Points', body: '1 point per $1 spent. 500 pts = $25 credit. 1,000 pts = $75 credit (bonus tier). 2,000+ = VIP status + priority scheduling.' },
-                  { title: '📬 When to Send', body: 'Day 0: delivery confirmation. Day 3: review request + referral code reveal. Day 14: referral nudge if no referrals yet.' },
-                ].map(({ title, body }) => (
-                  <div key={title}>
-                    <p className="text-emerald-700 font-bold mb-1">{title}</p>
-                    <p className="text-gray-600 text-sm">{body}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="grid grid-cols-4 gap-4 mb-8">
-                <StatCard label="Total Referrals" value={String(totalReferrals)} sub="all time" accent="text-purple-600" />
-                <StatCard label="Review Rate" value="50%" sub="1 of 2 delivered" accent="text-amber-600" />
-                <StatCard label="Top Earner" value="Marcus Chen" sub="1,850 pts · 1 referral" accent="text-emerald-600" />
-                <StatCard label="Revenue from Referrals" value="$11K" sub="Kessler job via Marcus" accent="text-blue-600" />
-              </div>
-              <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
-                <div className="px-6 py-4 border-b border-gray-200">
-                  <h2 className="text-gray-900 font-bold">Customer Loyalty Ledger</h2>
-                </div>
-                <table className="w-full text-sm">
-                  <thead className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider border-b border-gray-200">
-                    <tr>{['Customer','City','Referral Code','Points','Tier','Referrals','Review','Referred By'].map(h => <th key={h} className="px-4 py-3 text-left">{h}</th>)}</tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100">
-                    {orders.filter(o => o.status !== 'Quoted').map(o => {
-                      const tier = o.loyaltyPoints >= 2000 ? 'VIP 👑' : o.loyaltyPoints >= 1000 ? 'Gold 🥇' : o.loyaltyPoints >= 500 ? 'Silver 🥈' : 'Member'
-                      const tc = o.loyaltyPoints >= 2000 ? 'text-yellow-600' : o.loyaltyPoints >= 1000 ? 'text-amber-600' : o.loyaltyPoints >= 500 ? 'text-gray-500' : 'text-gray-400'
-                      return (
-                        <tr key={o.id} className="hover:bg-gray-50 transition-colors">
-                          <td className="px-4 py-3 text-gray-900 font-semibold">{o.customer}</td>
-                          <td className="px-4 py-3 text-gray-500">{o.city}</td>
-                          <td className="px-4 py-3 font-mono text-emerald-600 text-xs">{o.referralCode}</td>
-                          <td className="px-4 py-3 text-gray-900 font-bold">{o.loyaltyPoints.toLocaleString()}</td>
-                          <td className={`px-4 py-3 font-bold text-xs ${tc}`}>{tier}</td>
-                          <td className="px-4 py-3"><span className={`font-bold ${o.referralsMade > 0 ? 'text-purple-600' : 'text-gray-300'}`}>{o.referralsMade > 0 ? `${o.referralsMade} ✓` : '0'}</span></td>
-                          <td className="px-4 py-3">{o.reviewLeft ? <span className="text-emerald-600 text-xs font-semibold">⭐ Left</span> : o.outreachSent ? <span className="text-amber-500 text-xs">Pending</span> : <span className="text-gray-300 text-xs">—</span>}</td>
-                          <td className="px-4 py-3 text-gray-400 text-xs">{o.referredBy || '—'}</td>
+                <div className="bg-white rounded-2xl border border-gray-200 overflow-x-auto shadow-sm">
+                  <table className="w-full text-sm">
+                    <thead className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider border-b border-gray-200">
+                      <tr>
+                        {['ID', 'Customer', 'ZIP / City', 'Item / Service', 'Status', 'Outreach', 'Actions'].map(
+                          (h) => (
+                            <th key={h} className="px-4 py-3 text-left">
+                              {h}
+                            </th>
+                          )
+                        )}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100">
+                      {filtered.map((l) => (
+                        <tr
+                          key={l.id}
+                          onClick={() => openLead(l)}
+                          className="hover:bg-gray-50 cursor-pointer transition-colors"
+                        >
+                          <td className="px-4 py-3 font-mono text-xs text-gray-400">{l.id}</td>
+                          <td className="px-4 py-3">
+                            <p className="font-semibold text-gray-900">{l.customer}</p>
+                            <p className="text-xs text-gray-400">{l.email}</p>
+                          </td>
+                          <td className="px-4 py-3 text-gray-600">{l.city}</td>
+                          <td className="px-4 py-3 text-gray-700 max-w-[220px] truncate">
+                            {l.item}
+                          </td>
+                          <td className="px-4 py-3">
+                            <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${STATUS_COLORS[l.status]}`}>
+                              {l.status}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3">
+                            {l.outreachSent ? (
+                              <span className="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full">
+                                Sent ✓
+                              </span>
+                            ) : (
+                              <span className="text-xs text-gray-400">Pending</span>
+                            )}
+                          </td>
+                          <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
+                            <button
+                              onClick={() => openLead(l, 0)}
+                              className="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg"
+                            >
+                              Send Email →
+                            </button>
+                          </td>
                         </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           )}
 
-          {/* TEMPLATES */}
-          {activeTab === 'templates' && (
+          {activeTab === 'outreach' && (
             <div>
-              <div className="mb-6">
-                <h1 className="text-2xl font-bold text-gray-900">Email Templates</h1>
-                <p className="text-gray-400 text-sm mt-1">Post-delivery outreach sequence — 3 touchpoints per customer</p>
-              </div>
-              <div className="grid md:grid-cols-3 gap-3 mb-6">
-                {EMAIL_TEMPLATES.map((t, i) => (
-                  <button key={t.id} onClick={() => setTemplateIdx(i)}
-                    className={`p-4 rounded-xl border text-left transition-all ${templateIdx === i ? 'border-emerald-500 bg-emerald-50 shadow-sm' : 'border-gray-200 bg-white hover:border-gray-300 hover:shadow-sm'}`}>
-                    <p className="font-semibold text-gray-900 mb-1">{t.label}</p>
-                    <p className="text-gray-400 text-xs">{t.subject}</p>
-                  </button>
-                ))}
-              </div>
-              <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
-                <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between flex-wrap gap-3">
-                  <div>
-                    <p className="text-gray-900 font-bold">{EMAIL_TEMPLATES[templateIdx].label}</p>
-                    <p className="text-gray-400 text-sm mt-0.5">Subject: <span className="text-gray-700">{EMAIL_TEMPLATES[templateIdx].subject}</span></p>
-                  </div>
-                  <div className="flex gap-2 flex-wrap">
-                    {['[NAME] = customer name','[ITEM] = item shipped','[CODE] = referral code'].map(t => (
-                      <span key={t} className="text-xs bg-gray-100 text-gray-500 border border-gray-200 px-3 py-1 rounded-full">{t}</span>
-                    ))}
-                  </div>
+              <h1 className="text-2xl font-bold text-gray-900 mb-2">Delivery &amp; Referral Outreach Queue</h1>
+              <p className="text-gray-500 text-sm mb-6">
+                Shipped or delivered jobs that have not received a delivery notification or referral follow-up yet.
+              </p>
+              {outreachQueue.length === 0 ? (
+                <div className="bg-white rounded-2xl border border-gray-200 p-10 text-center text-gray-500 text-sm">
+                  All caught up — no pending delivery or referral follow-ups.
                 </div>
-                <pre className="px-6 py-6 text-gray-600 text-sm whitespace-pre-wrap font-sans leading-relaxed bg-gray-50">
-                  {EMAIL_TEMPLATES[templateIdx].body}
-                </pre>
-              </div>
-              <div className="mt-6 bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-                <h2 className="text-gray-900 font-bold mb-6">Sequence Timeline</h2>
-                <div className="flex items-start">
-                  {[
-                    { day: 'Day 0',  label: 'Delivery Confirmation', desc: 'Crate opening guide + condition photos', color: 'bg-emerald-600' },
-                    { day: 'Day 3',  label: 'Review Request',        desc: 'Google review link + referral code reveal', color: 'bg-blue-600' },
-                    { day: 'Day 14', label: 'Referral Nudge',        desc: '"Know anyone?" — if no referrals yet', color: 'bg-purple-600' },
-                    { day: 'Day 90', label: 'Check-In',              desc: 'Seasonal check-in + repeat customer offer', color: 'bg-gray-400' },
-                  ].map((step, i, arr) => (
-                    <div key={step.day} className="flex-1 flex items-start">
-                      <div className="flex flex-col items-center mr-4">
-                        <div className={`w-9 h-9 ${step.color} rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 shadow-sm`}>{i + 1}</div>
-                        {i < arr.length - 1 && <div className="w-px flex-1 bg-gray-200 my-1 min-h-8" />}
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {outreachQueue.map((l) => (
+                    <div key={l.id} className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+                      <div className="flex justify-between items-start mb-3">
+                        <div>
+                          <p className="font-bold text-gray-900">{l.customer}</p>
+                          <p className="text-xs text-gray-500">
+                            {l.email} · {l.phone}
+                          </p>
+                        </div>
+                        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${STATUS_COLORS[l.status]}`}>
+                          {l.status}
+                        </span>
                       </div>
-                      <div className="pb-8">
-                        <p className="text-xs text-gray-400 font-semibold">{step.day}</p>
-                        <p className="text-gray-900 font-semibold text-sm">{step.label}</p>
-                        <p className="text-gray-400 text-xs mt-0.5">{step.desc}</p>
+                      <p className="text-sm text-gray-700 mb-4">{l.item}</p>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          onClick={() => openLead(l, 0)}
+                          className="text-xs font-semibold bg-emerald-600 text-white px-3 py-2 rounded-lg"
+                        >
+                          📦 Send Delivery Notice
+                        </button>
+                        <button
+                          onClick={() => openLead(l, 1)}
+                          className="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-2 rounded-lg"
+                        >
+                          ⭐ Ask Review + Referral
+                        </button>
                       </div>
                     </div>
                   ))}
                 </div>
-              </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'templates' && (
+            <div className="max-w-3xl space-y-5">
+              <h1 className="text-2xl font-bold text-gray-900">Resend Email Templates</h1>
+              <p className="text-gray-500 text-sm">
+                Click any lead in the Inbound Leads table to auto-fill and send these templates via Resend.
+              </p>
+              {EMAIL_TEMPLATES.map((tpl) => (
+                <div key={tpl.id} className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+                  <h2 className="font-bold text-gray-900 mb-1">{tpl.label}</h2>
+                  <p className="text-xs text-gray-500 mb-3">Subject: {tpl.subject}</p>
+                  <pre className="whitespace-pre-wrap text-xs text-gray-700 bg-gray-50 p-4 rounded-xl border border-gray-100 font-sans">
+                    {tpl.body}
+                  </pre>
+                </div>
+              ))}
             </div>
           )}
         </main>
-
-        {/* Detail Drawer */}
-        {selected && (
-          <aside className="w-80 bg-white border-l border-gray-200 flex flex-col overflow-auto shrink-0 shadow-lg">
-            <div className="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
-              <p className="text-gray-900 font-bold">Order Detail</p>
-              <button onClick={() => setSelected(null)} className="text-gray-400 hover:text-gray-700 text-xl leading-none">×</button>
-            </div>
-            <div className="px-5 py-5 flex-1 space-y-5">
-              <div>
-                <p className="text-gray-400 text-xs uppercase tracking-widest mb-1">Customer</p>
-                <p className="text-gray-900 font-bold text-lg">{selected.customer}</p>
-                <p className="text-gray-500 text-sm">{selected.email}</p>
-                <p className="text-gray-500 text-sm">{selected.phone}</p>
-              </div>
-              <div>
-                <p className="text-gray-400 text-xs uppercase tracking-widest mb-1">Item</p>
-                <p className="text-gray-700">{selected.item}</p>
-                <p className="text-emerald-600 font-bold">{selected.value}</p>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                {[['City', selected.city], ['Order ID', selected.id], ['Pickup', selected.pickupDate || '—'], ['Delivered', selected.deliveryDate || '—']].map(([k, v]) => (
-                  <div key={k}>
-                    <p className="text-gray-400 text-xs mb-1">{k}</p>
-                    <p className="text-gray-800 text-sm font-mono">{v}</p>
-                  </div>
-                ))}
-              </div>
-              <div>
-                <p className="text-gray-400 text-xs uppercase tracking-widest mb-2">Status</p>
-                <span className={`text-xs font-bold px-3 py-1.5 rounded-full ${STATUS_COLORS[selected.status]}`}>{selected.status}</span>
-              </div>
-              <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 space-y-2">
-                <p className="text-gray-400 text-xs uppercase tracking-widest mb-2">Loyalty</p>
-                {[
-                  ['Points', selected.loyaltyPoints.toLocaleString()],
-                  ['Referral Code', selected.referralCode],
-                  ['Referrals Made', String(selected.referralsMade)],
-                  ['Referred By', selected.referredBy || '—'],
-                  ['Review Left', selected.reviewLeft ? 'Yes ⭐' : 'No'],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex justify-between text-sm">
-                    <span className="text-gray-500">{k}</span>
-                    <span className={`font-semibold ${k === 'Review Left' && selected.reviewLeft ? 'text-emerald-600' : k === 'Referral Code' ? 'text-emerald-600 font-mono text-xs' : 'text-gray-800'}`}>{v}</span>
-                  </div>
-                ))}
-              </div>
-              <div>
-                <p className="text-gray-400 text-xs uppercase tracking-widest mb-2">Notes</p>
-                <p className="text-gray-600 text-sm leading-relaxed">{selected.notes}</p>
-              </div>
-              <div className="space-y-2 pt-2">
-                {selected.status === 'Delivered' && !selected.outreachSent && (
-                  <button onClick={() => markOutreachSent(selected.id)}
-                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition-colors shadow-sm">
-                    Send Day 0 Email
-                  </button>
-                )}
-                <button
-                  onClick={() => advanceStatus(selected.id)}
-                  disabled={selected.status === 'Follow-Up Sent'}
-                  className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-200 py-2.5 rounded-xl text-sm transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-                >
-                  Advance Status →
-                </button>
-              </div>
-            </div>
-          </aside>
-        )}
       </div>
+
+      {/* Lead Detail + Resend Composer Drawer */}
+      {selected && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex justify-end" onClick={() => setSelected(null)}>
+          <div
+            className="w-full max-w-xl bg-white h-full overflow-y-auto p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between mb-6">
+              <div>
+                <p className="text-xs font-mono text-gray-400">{selected.id}</p>
+                <h2 className="text-xl font-bold text-gray-900">{selected.customer}</h2>
+                <p className="text-sm text-gray-500">
+                  {selected.email} · {selected.phone}
+                </p>
+              </div>
+              <button
+                onClick={() => setSelected(null)}
+                className="text-gray-400 hover:text-gray-700 text-xl font-bold px-2"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 bg-gray-50 p-4 rounded-xl border border-gray-200 text-xs mb-5">
+              <div>
+                <span className="text-gray-400 block">Service / Item</span>
+                <span className="font-semibold text-gray-800">{selected.item}</span>
+              </div>
+              <div>
+                <span className="text-gray-400 block">Destination / City</span>
+                <span className="font-semibold text-gray-800">{selected.city}</span>
+              </div>
+              <div>
+                <span className="text-gray-400 block">Dimensions / Weight</span>
+                <span className="font-semibold text-gray-800">
+                  {selected.dimensions} · {selected.weight}
+                </span>
+              </div>
+              <div>
+                <span className="text-gray-400 block">Referral Code</span>
+                <span className="font-mono font-bold text-emerald-700">{selected.referralCode}</span>
+              </div>
+            </div>
+
+            <div className="mb-6">
+              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                Pipeline Status
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {PIPELINE.map((st) => (
+                  <button
+                    key={st}
+                    onClick={() => updateLeadField(selected.id, { status: st })}
+                    className={`text-xs font-semibold px-3 py-1.5 rounded-full border transition ${
+                      selected.status === st
+                        ? 'bg-emerald-600 text-white border-emerald-600'
+                        : 'bg-white text-gray-600 border-gray-300 hover:border-emerald-500'
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Resend Email Composer */}
+            <div className="border-t border-gray-200 pt-5">
+              <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-3">
+                Send Notification / Follow-Up via Resend
+              </h3>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {EMAIL_TEMPLATES.map((tpl, i) => (
+                  <button
+                    key={tpl.id}
+                    onClick={() => selectTemplateForLead(i, selected)}
+                    className={`text-xs font-semibold px-3 py-1.5 rounded-lg border ${
+                      templateIdx === i
+                        ? 'bg-gray-900 text-white border-gray-900'
+                        : 'bg-gray-50 text-gray-700 border-gray-200'
+                    }`}
+                  >
+                    {tpl.label}
+                  </button>
+                ))}
+              </div>
+
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Subject</label>
+              <input
+                type="text"
+                value={emailSubject}
+                onChange={(e) => setEmailSubject(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm mb-3"
+              />
+
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Message</label>
+              <textarea
+                rows={9}
+                value={emailBody}
+                onChange={(e) => setEmailBody(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm mb-4"
+              />
+
+              <button
+                onClick={sendResendEmail}
+                disabled={sendingEmail}
+                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-400 text-white font-semibold rounded-lg text-sm"
+              >
+                {sendingEmail ? 'Sending via Resend...' : `Send to ${selected.email} via Resend →`}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Add Phone Lead Modal */}
+      {showAddModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+          <form
+            onSubmit={createManualLead}
+            className="bg-white rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-3"
+          >
+            <h2 className="text-lg font-bold text-gray-900">Add Phone / Manual Lead</h2>
+            <input
+              required
+              placeholder="Customer Name *"
+              value={newLead.customer}
+              onChange={(e) => setNewLead({ ...newLead, customer: e.target.value })}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+            />
+            <input
+              required
+              type="email"
+              placeholder="Email *"
+              value={newLead.email}
+              onChange={(e) => setNewLead({ ...newLead, email: e.target.value })}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+            />
+            <input
+              required
+              placeholder="Phone *"
+              value={newLead.phone}
+              onChange={(e) => setNewLead({ ...newLead, phone: e.target.value })}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+            />
+            <input
+              placeholder="Item / Service (e.g. Baby grand piano)"
+              value={newLead.item}
+              onChange={(e) => setNewLead({ ...newLead, item: e.target.value })}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+            />
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                placeholder="Destination City / ZIP"
+                value={newLead.city}
+                onChange={(e) => setNewLead({ ...newLead, city: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              />
+              <input
+                placeholder="Quote Value (e.g. $850)"
+                value={newLead.value}
+                onChange={(e) => setNewLead({ ...newLead, value: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+              />
+            </div>
+            <div className="flex gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAddModal(false)}
+                className="flex-1 py-2.5 border border-gray-300 rounded-lg text-sm font-semibold"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="flex-1 py-2.5 bg-emerald-600 text-white rounded-lg text-sm font-semibold"
+              >
+                Save Lead
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   )
 }

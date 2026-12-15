@@ -39,7 +39,7 @@ export default function MovingToAustinShipValuables() {
     headline: 'Moving to Austin? Ship Your Valuables First — A Practical Guide',
     description:
       'How to ship furniture, fine art, heirlooms, and heavy items to Austin TX before or during your move. Costs, carriers, and what not to trust to a standard mover.',
-    image: 'https://austincrate.com/og-default.jpg',
+    image: 'https://austincrate.com/IMG_2980.jpg',
     datePublished: '2026-07-08',
     dateModified: '2026-07-08',
     author: {

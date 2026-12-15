@@ -125,7 +125,7 @@ export default function ServiceQuoteForm({
   }
 
   return (
-    <div id="quote-form" className="bg-white rounded-2xl border border-gray-200 shadow-lg p-6 md:p-8 text-gray-900">
+    <div id="quote-form" className="bg-white/95 backdrop-blur-md rounded-3xl border border-gray-200/80 shadow-xl p-6 md:p-8 text-gray-900">
       <div className="mb-6">
         <span className="inline-block text-xs font-semibold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mb-2">
           {serviceName}
@@ -282,13 +282,13 @@ export default function ServiceQuoteForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full sm:flex-1 py-3.5 px-6 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-400 text-white font-semibold rounded-lg transition-colors text-sm"
+            className="w-full sm:flex-1 py-3.5 px-6 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-400 text-white font-semibold rounded-full transition-colors text-sm shadow-md"
           >
             {isSubmitting ? 'Sending Request...' : 'Request Free Quote →'}
           </button>
           <a
             href="tel:(512) 551-9661"
-            className="w-full sm:w-auto text-center py-3.5 px-5 border border-gray-300 hover:border-emerald-600 text-gray-800 font-semibold rounded-lg transition-colors text-sm"
+            className="w-full sm:w-auto text-center py-3.5 px-6 border border-gray-300 hover:border-emerald-600 text-gray-800 font-semibold rounded-full transition-colors text-sm"
           >
             Call (512) 551-9661
           </a>

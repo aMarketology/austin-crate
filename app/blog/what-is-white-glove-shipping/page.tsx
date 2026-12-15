@@ -39,7 +39,7 @@ export default function WhiteGloveShippingBlog() {
     headline: 'What Is White-Glove Shipping? (And Is It Worth It?)',
     description:
       'A plain-English explanation of white-glove shipping, what it includes, when to use it, and whether the cost is worth it for your specific item.',
-    image: 'https://austincrate.com/og-default.jpg',
+    image: 'https://austincrate.com/IMG_2980.jpg',
     datePublished: '2026-03-25',
     dateModified: '2026-03-25',
     author: [

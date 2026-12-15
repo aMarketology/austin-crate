@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { addLead } from '@/lib/leads-store'
 
 interface ContactPayload {
   name?: string
@@ -115,6 +116,26 @@ export async function POST(req: NextRequest) {
       )
     }
 
+    // Save lead to local/admin pipeline store
+    let savedLeadId: string | null = null
+    try {
+      const savedLead = addLead({
+        customer: name,
+        email,
+        phone,
+        city: zipcode,
+        serviceType,
+        item: message.slice(0, 120),
+        dimensions,
+        weight,
+        sourceUrl,
+        notes: message,
+      })
+      savedLeadId = savedLead.id
+    } catch (leadErr) {
+      console.error('⚠️ Failed to save lead to store:', leadErr)
+    }
+
     // Forward to Google Sheets webhook if configured (best-effort, does not fail email delivery)
     const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL
     let sheetSaved = false
@@ -144,7 +165,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    return NextResponse.json({ success: true, emailSent: true, sheetSaved })
+    return NextResponse.json({ success: true, emailSent: true, sheetSaved, leadId: savedLeadId })
   } catch (err) {
     console.error('❌ Contact API error:', err)
     return NextResponse.json({ success: false, error: 'Internal error' }, { status: 500 })

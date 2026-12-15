@@ -39,7 +39,7 @@ export default function HowToChooseSpecialtyShipping() {
     headline: 'How to Choose a Specialty Shipping Company in Austin, TX',
     description:
       'What to look for, what questions to ask, and what red flags to avoid when hiring a specialty shipping and crating company in Austin, Texas.',
-    image: 'https://austincrate.com/og-default.jpg',
+    image: 'https://austincrate.com/IMG_2980.jpg',
     datePublished: '2026-07-08',
     dateModified: '2026-07-08',
     author: {

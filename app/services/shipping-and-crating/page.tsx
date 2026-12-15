@@ -1,10 +1,11 @@
-﻿import Navigation from '@/app/components/Navigation'
+import Navigation from '@/app/components/Navigation'
 import Footer from '@/app/components/Footer'
 import Breadcrumbs from '@/app/components/Breadcrumbs'
 import ServicesGrid from '@/app/components/ServicesGrid'
 import Link from 'next/link'
 import { generateServiceMetadata, generateServiceSchema, SITE_CONFIG } from '@/lib/seo-utils'
 import SEOWrapper from '@/app/components/SEOWrapper'
+import ServiceQuoteForm from '@/app/components/ServiceQuoteForm'
 
 const SLUG = '/services/shipping-and-crating'
 
@@ -92,7 +93,9 @@ export default function ShippingAndCrating() {
         <Breadcrumbs />
 
         {/* Hero */}
-        <section className="bg-gradient-to-br from-grey-900 to-grey-800 text-white pt-28 md:pt-32 pb-16 px-4">
+        <section className="relative overflow-hidden bg-gradient-to-br from-grey-900 to-grey-800 text-white pt-28 md:pt-32 pb-16 px-4">
+        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald/15 blur-3xl" />
           <div className="max-w-5xl mx-auto">
             <h1 className="text-5xl md:text-6xl font-bold mb-6">Specialty Shipping & Custom Crating in Austin, TX</h1>
             <p className="text-xl text-grey-300 mb-8 max-w-3xl">
@@ -101,7 +104,7 @@ export default function ShippingAndCrating() {
             <div className="flex flex-col sm:flex-row gap-4">
               <a
                 href={`tel:${SITE_CONFIG.phone}`}
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-full font-medium shadow-lg text-white hover:bg-emerald/90 transition-all duration-300"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -110,7 +113,7 @@ export default function ShippingAndCrating() {
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-grey-800/50 border border-grey-700 rounded-lg font-medium text-grey-200 hover:bg-grey-700/50 backdrop-blur-sm transition-all duration-300"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-grey-800/50 border border-grey-700 rounded-full font-medium text-grey-200 hover:bg-grey-700/50 backdrop-blur-sm transition-all duration-300"
               >
                 Request a Quote
               </Link>
@@ -161,6 +164,23 @@ export default function ShippingAndCrating() {
                 </a>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Export & Commercial Crating Callout + Inline Quote Form */}
+        <section className="py-16 px-4 bg-white">
+          <div className="max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+              <Link href="/services/ispm-15-export-crating" className="p-6 bg-gray-50 border border-gray-200 rounded-xl hover:border-emerald-400 hover:shadow-md transition-all">
+                <h3 className="font-bold text-gray-900 mb-2">ISPM-15 Export &amp; International Crating →</h3>
+                <p className="text-sm text-gray-600">Certified heat-treated (HT) wood crates stamped for international air and ocean freight.</p>
+              </Link>
+              <Link href="/services/commercial-equipment-crating" className="p-6 bg-gray-50 border border-gray-200 rounded-xl hover:border-emerald-400 hover:shadow-md transition-all">
+                <h3 className="font-bold text-gray-900 mb-2">Commercial, Lab &amp; Office Crating →</h3>
+                <p className="text-sm text-gray-600">ESD-safe, shock-isolated crating and COI-ready logistics for servers, labs, and clinics.</p>
+              </Link>
+            </div>
+            <ServiceQuoteForm serviceName="Specialty Shipping & Custom Crating" />
           </div>
         </section>
 

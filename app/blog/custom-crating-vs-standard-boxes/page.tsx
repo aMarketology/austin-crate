@@ -1,4 +1,4 @@
-﻿import { Metadata } from 'next'
+import { Metadata } from 'next'
 import Link from 'next/link'
 import Navigation from '@/app/components/Navigation'
 import Footer from '@/app/components/Footer'
@@ -39,7 +39,7 @@ export default function CustomCratingVsStandardBoxes() {
     headline: 'Custom Crating vs. Standard Boxes: When You Actually Need a Crate',
     description:
       'Not everything needs a custom wood crate, but some items absolutely do. A clear breakdown of when to crate vs. when standard packaging is fine, with real examples.',
-    image: 'https://austincrate.com/og-default.jpg',
+    image: 'https://austincrate.com/IMG_2980.jpg',
     datePublished: '2026-03-28',
     dateModified: '2026-03-28',
     author: [
@@ -264,6 +264,14 @@ export default function CustomCratingVsStandardBoxes() {
               <Link href="/buy-a-crate" className="p-4 bg-white rounded-lg shadow hover:shadow-lg transition">
                 <h3 className="font-bold text-lg text-grey-900 mb-2">Order a Custom Crate</h3>
                 <p className="text-grey-600 text-sm">Need a one-off crate for a specific item? Get a quote and order directly from our crate shop.</p>
+              </Link>
+              <Link href="/services/ispm-15-export-crating" className="p-4 bg-white rounded-lg shadow hover:shadow-lg transition">
+                <h3 className="font-bold text-lg text-grey-900 mb-2">ISPM-15 Export Crating in Austin</h3>
+                <p className="text-grey-600 text-sm">Certified heat-treated wood crates stamped for international air and ocean freight.</p>
+              </Link>
+              <Link href="/services/commercial-equipment-crating" className="p-4 bg-white rounded-lg shadow hover:shadow-lg transition">
+                <h3 className="font-bold text-lg text-grey-900 mb-2">Commercial, Lab &amp; Office Crating</h3>
+                <p className="text-grey-600 text-sm">Shock-isolated, ESD-safe crating for servers, lab instruments, and clinic gear.</p>
               </Link>
             </div>
           </div>

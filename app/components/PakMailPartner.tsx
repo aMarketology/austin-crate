@@ -4,7 +4,7 @@ import Link from 'next/link'
 export default function PakMailPartner() {
   return (
     <div className="py-12">
-      <div className="bg-white border-2 border-grey-900 rounded-2xl shadow-[4px_4px_0_0_#111827] p-6 md:p-8 grid md:grid-cols-12 gap-6 md:gap-8 items-center">
+      <div className="bg-white/90 backdrop-blur-md border border-grey-200 rounded-3xl shadow-lg p-6 md:p-8 grid md:grid-cols-12 gap-6 md:gap-8 items-center">
         <div className="md:col-span-4">
           <a href="https://www.pakmail.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit PakMail.com" className="inline-block">
             <Image

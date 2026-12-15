@@ -1,4 +1,4 @@
-﻿import { Metadata } from 'next'
+import { Metadata } from 'next'
 import Link from 'next/link'
 import Navigation from '@/app/components/Navigation'
 import Footer from '@/app/components/Footer'
@@ -39,7 +39,7 @@ export default function PianoShippingAustin() {
     headline: 'Piano Shipping in Austin, Texas: Complete Guide & Costs for 2026',
     description:
       'Complete guide to piano shipping in Austin, TX, uprights to concert grands. Costs, custom crating process, and what to ask before booking a piano transport company.',
-    image: 'https://austincrate.com/og-default.jpg',
+    image: 'https://austincrate.com/IMG_2980.jpg',
     datePublished: '2026-03-22',
     dateModified: '2026-03-22',
     author: [
@@ -219,12 +219,20 @@ export default function PianoShippingAustin() {
               <p className="text-grey-700 mb-4">
                 Call <strong>(512) 551-9661</strong> or fill out our contact form. Share the piano type, dimensions, and destination and we will respond fast, usually within a few hours.
               </p>
-              <Link
-                href="/contact"
-                className="inline-block bg-emerald-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-emerald-700 transition"
-              >
-                Get a Free Quote →
-              </Link>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/services/heavy-items/piano-shipping"
+                  className="inline-block bg-emerald-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-emerald-700 transition"
+                >
+                  Piano Shipping &amp; Crating Service →
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-block border border-emerald-600 text-emerald-700 px-6 py-3 rounded-lg font-bold hover:bg-emerald-100 transition"
+                >
+                  Get a Free Quote →
+                </Link>
+              </div>
             </div>
           </article>
         </section>
@@ -234,6 +242,10 @@ export default function PianoShippingAustin() {
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl font-bold mb-6">Related Articles</h2>
             <div className="grid gap-4">
+              <Link href="/services/heavy-items/piano-shipping" className="p-4 bg-white rounded-lg shadow hover:shadow-lg transition">
+                <h3 className="font-bold text-lg text-grey-900 mb-2">Piano Shipping &amp; Crating in Austin, TX</h3>
+                <p className="text-grey-600 text-sm">Dedicated service page for upright, baby grand, and concert grand piano crating &amp; insured freight.</p>
+              </Link>
               <Link href="/blog/ship-large-furniture-texas" className="p-4 bg-white rounded-lg shadow hover:shadow-lg transition">
                 <h3 className="font-bold text-lg text-grey-900 mb-2">How to Ship Large Furniture Across Texas</h3>
                 <p className="text-grey-600 text-sm">Complete guide to custom crating and transporting large furniture pieces anywhere in Texas.</p>

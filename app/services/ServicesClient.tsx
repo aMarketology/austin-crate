@@ -120,14 +120,17 @@ export default function ServicesClient() {
             src="/IMG_3748.jpg"
             alt="Austin Crate Specialty Shipping Services"
             fill
-            className="object-cover opacity-30"
+            className="object-cover opacity-30 blur-[2px] scale-105"
+            quality={65}
+            sizes="100vw"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-grey-900 via-grey-900/95 to-grey-900/80" />
+          <div className="absolute inset-0 bg-gradient-to-r from-grey-900/95 via-grey-900/85 to-grey-900/75" />
+          <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald/20 blur-3xl" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-20">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-8 md:p-10 shadow-2xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -167,7 +170,7 @@ export default function ServicesClient() {
             >
               <a
                 href="tel:(512) 551-9661"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-bold text-white hover:bg-emerald-600 shadow-lg hover:shadow-xl transition-all duration-300"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-full font-bold text-white hover:bg-emerald-600 shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -176,7 +179,7 @@ export default function ServicesClient() {
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg font-bold text-white hover:bg-white/20 transition-all duration-300"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full font-bold text-white hover:bg-white/20 transition-all duration-300"
               >
                 Get Free Quote
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

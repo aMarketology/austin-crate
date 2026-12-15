@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: currentDate,
       changeFrequency: 'weekly' as const,
       priority: 1.0,
-      images: ['/hero-image.jpg', '/services-overview.jpg'],
+      images: ['/IMG_2980.jpg', '/IMG_2984.jpg'],
     },
     {
       url: `${baseUrl}/about`,

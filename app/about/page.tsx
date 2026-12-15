@@ -19,7 +19,7 @@ export const metadata: Metadata = generateMetadata({
     'white glove movers Austin',
   ],
   canonicalUrl: '/about',
-  ogImage: '/og-image.jpg',
+  ogImage: '/IMG_2980.jpg',
 })
 
 const organizationSchema = {
@@ -98,7 +98,7 @@ export default function About() {
                     fill
                     sizes="(max-width: 768px) 33vw, 25vw"
                     className="object-cover hover:scale-105 transition-transform duration-300"
-                    quality={75}
+                    quality={65}
                     loading="lazy"
                   />
                 </div>

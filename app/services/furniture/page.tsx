@@ -67,7 +67,9 @@ export default function FurnitureShipping() {
       <Breadcrumbs />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-grey-900 to-grey-800 text-white pt-28 md:pt-32 pb-16 md:pb-20 px-4">
+      <section className="relative overflow-hidden bg-gradient-to-br from-grey-900 to-grey-800 text-white pt-28 md:pt-32 pb-16 md:pb-20 px-4">
+        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald/15 blur-3xl" />
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -81,7 +83,7 @@ export default function FurnitureShipping() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <a
                   href="tel:(512) 551-9661"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-lg font-medium text-white hover:bg-emerald/90 transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald rounded-full font-medium shadow-lg text-white hover:bg-emerald/90 transition-all duration-300"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -90,13 +92,13 @@ export default function FurnitureShipping() {
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-grey-800/50 border border-grey-700 rounded-lg font-medium text-grey-200 hover:bg-grey-700/50 hover:border-grey-600 backdrop-blur-sm transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-grey-800/50 border border-grey-700 rounded-full font-medium text-grey-200 hover:bg-grey-700/50 hover:border-grey-600 backdrop-blur-sm transition-all duration-300"
                 >
                   Get Free Quote
                 </Link>
               </div>
             </div>
-            <div className="relative h-96 rounded-2xl overflow-hidden border-2 border-grey-700 shadow-xl">
+            <div className="relative h-96 rounded-3xl overflow-hidden border border-white/15 shadow-xl">
               <Image
                 src="/2.jpg"
                 alt="Designer furniture shipping and custom wood crating in Austin Texas by Austin Crate & Freight"

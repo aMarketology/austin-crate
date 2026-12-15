@@ -22,6 +22,28 @@ Use this checklist to ensure everything is ready before going live.
    - [x] `/services/marketplace-freight-shipping`
    - [x] `/services/ispm-15-export-crating`
    - [x] `/services/commercial-equipment-crating`
+4. **Phase 4 — Technical & Performance Hardening (Completed Dec 2026)**
+   - [x] Updated company phone number to `(512) 551-9661` site-wide
+   - [x] Migrated quote forms (`/contact` + inline `ServiceQuoteForm`) 100% to **Resend** (`/api/contact`)
+   - [x] Fixed `Navigation.tsx` visibility on inner pages and expanded Services dropdown
+   - [x] Added lazy loading + blur placeholders + real shop photo strips across service pages
+   - [x] Fixed missing `/og-image.jpg`, `/og-default.jpg`, and placeholder verification tags in `app/layout.tsx`
+   - [x] Added `<ServiceQuoteForm />` to `/services/medical-equipment` and `/services/oversized-shipping`
+   - [x] Published 6 succinct single-keyword blog posts linking directly to new service pages
+
+---
+
+## 🎯 2027 Plan — Becoming #1 in Austin (Authenticity, Oddball Heavy Items, Fine Art & Medical)
+
+1. **Real Job Case Studies (Authenticity & EEAT)**
+   - [ ] Add 4–6 real Austin job breakdowns with actual weights, dimensions, crate specs, origin neighborhoods, and before/after shop photos on `/`, `/services/heavy-items`, `/services/fine-art`, and `/services/medical-equipment`.
+2. **Real Team & Workshop Proof**
+   - [ ] Replace initial avatars (`SH`, `M`) on `/about` and `/authors/steven-hult` with real shop/team photos at 3112 Windsor Rd.
+3. **"Weirdly Shaped Items" Search Dominance**
+   - [ ] Add dedicated sections/landing pages for high-margin oddball items: arcade/pinball machines, taxidermy, commercial espresso machines, CNC routers, bronze sculptures, and imaging coils.
+4. **Off-Site Map Pack & Google Ads Scale**
+   - [ ] Upload real shop photos weekly to Google Business Profile and text/email the Google Review link after every completed job.
+   - [ ] Verify `RESEND_API_KEY` in Vercel, submit `sitemap.xml` in Google Search Console, and launch lean Google Ads (`PAID-ADS-PLAN.md`).
 
 ---
 
