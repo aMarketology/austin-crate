@@ -1,9 +1,11 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import type { Lead, LeadStatus } from '@/lib/leads-store'
+import type { ResendInboundEmail } from '@/app/api/admin/inbox/route'
 
 const STATUS_COLORS: Record<LeadStatus, string> = {
+  'Not Contacted': 'bg-rose-50 text-rose-700 border border-rose-200',
   Quoted: 'bg-gray-100 text-gray-700 border border-gray-200',
   Scheduled: 'bg-blue-50 text-blue-700 border border-blue-200',
   Crating: 'bg-amber-50 text-amber-700 border border-amber-200',
@@ -13,6 +15,7 @@ const STATUS_COLORS: Record<LeadStatus, string> = {
 }
 
 const PIPELINE: LeadStatus[] = [
+  'Not Contacted',
   'Quoted',
   'Scheduled',
   'Crating',
@@ -21,10 +24,89 @@ const PIPELINE: LeadStatus[] = [
   'Follow-Up Sent',
 ]
 
-const EMAIL_TEMPLATES = [
+interface EmailTemplate {
+  id: string
+  status: LeadStatus
+  label: string
+  subject: string
+  body: string
+}
+
+const DEFAULT_TEMPLATES: EmailTemplate[] = [
+  {
+    id: 'not-contacted',
+    status: 'Not Contacted',
+    label: '👋 Not Contacted — Initial Outreach',
+    subject: 'Your Austin Crate & Freight quote request',
+    body: `Hi [NAME],
+
+Thanks for reaching out to Austin Crate & Freight! We received your request for [ITEM] and would love to help get it crated and shipped safely.
+
+If you have approximate dimensions, weight, or a couple of quick photos, just reply to this email so we can put together an exact quote. You can also call us directly at (512) 551-9661.
+
+— Steven Hult & the Austin Crate team
+3112 Windsor Rd, Austin, TX 78703`,
+  },
+  {
+    id: 'quoted',
+    status: 'Quoted',
+    label: '💬 Quoted — Quote Follow-Up',
+    subject: 'Following up on your Austin Crate & Freight quote',
+    body: `Hi [NAME],
+
+Just checking in on the quote we sent over for [ITEM]. Let us know if you have any questions about custom crating, transit insurance, or scheduling — we can hold shop build time for you this week.
+
+Reply here or call (512) 551-9661 whenever you're ready to get started.
+
+— Steven Hult, Austin Crate & Freight`,
+  },
+  {
+    id: 'scheduled',
+    status: 'Scheduled',
+    label: '📅 Scheduled — Collection / Drop-Off Confirmed',
+    subject: 'Confirmed: Your Austin Crate & Freight schedule',
+    body: `Hi [NAME],
+
+You are officially on our schedule for [ITEM]! A couple of quick prep notes:
+
+• Please make sure the path/doorways are clear if our crew is collecting on-site
+• Let us know if there are any stairs, gate codes, or building COI requirements
+
+Questions before we arrive? Call (512) 551-9661.
+
+— Austin Crate & Freight`,
+  },
+  {
+    id: 'crating',
+    status: 'Crating',
+    label: '🪵 Crating — Workshop Build Update',
+    subject: 'Update: Custom crating in progress at our Austin workshop',
+    body: `Hi [NAME],
+
+Quick update from our shop at 3112 Windsor Rd — your [ITEM] is currently being custom-crated with high-density foam and reinforced wood framing.
+
+We will send tracking and dispatch details as soon as it is ready to roll.
+
+— Steven & the Austin Crate team
+(512) 551-9661`,
+  },
+  {
+    id: 'shipped',
+    status: 'Shipped',
+    label: '🚚 Shipped — In Transit Notice',
+    subject: 'On the way: Your Austin Crate shipment has dispatched',
+    body: `Hi [NAME],
+
+Great news — your [ITEM] has left our Austin facility and is in transit!
+
+When it arrives, please inspect the outside of the crate before signing the freight paperwork. Call us immediately at (512) 551-9661 if you have any questions during delivery.
+
+— Austin Crate & Freight`,
+  },
   {
     id: 'delivery',
-    label: '📦 Delivery Notification',
+    status: 'Delivered',
+    label: '📦 Delivered — Crate Opening Instructions',
     subject: 'Your Austin Crate shipment has arrived — opening instructions',
     body: `Hi [NAME],
 
@@ -40,7 +122,8 @@ If anything looks off, call us immediately at (512) 551-9661.
   },
   {
     id: 'review',
-    label: '⭐ Review + Referral Request',
+    status: 'Follow-Up Sent',
+    label: '⭐ Follow-Up — Review + $50 Referral',
     subject: 'How did we do with your shipment? (30 seconds)',
     body: `Hi [NAME],
 
@@ -56,22 +139,6 @@ Thanks for trusting us with something valuable.
 — Steven Hult, Austin Crate & Freight
 (512) 551-9661`,
   },
-  {
-    id: 'referral',
-    label: '🤝 Referral Follow-Up',
-    subject: 'Know anyone else who needs a custom crate or freight?',
-    body: `Hi [NAME],
-
-Just a quick note — your referral code [CODE] is active.
-
-Anyone you send our way gets $50 off their first shipment, and you receive $50 credit toward your next one.
-
-Interior designers, antique collectors, galleries, or friends relocating to Austin — if they have something heavy, fragile, or oddly shaped that needs shipping properly, we would love to help.
-
-Reply anytime or call (512) 551-9661.
-
-— Austin Crate & Freight`,
-  },
 ]
 
 function fillTemplate(text: string, lead: Lead): string {
@@ -80,6 +147,34 @@ function fillTemplate(text: string, lead: Lead): string {
     .replace(/\[NAME\]/g, firstName)
     .replace(/\[ITEM\]/g, lead.item || 'shipment')
     .replace(/\[CODE\]/g, lead.referralCode)
+}
+
+type SortKey = 'createdAt' | 'customer' | 'email' | 'serviceType' | 'city' | 'status'
+
+function formatTimestamp(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return iso || '—'
+  return d.toLocaleString('en-US', {
+    month: 'numeric',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+}
+
+function getLeadSourceLabel(sourceUrl: string): string {
+  if (!sourceUrl) return 'Website'
+  if (sourceUrl === '/admin') return 'Phone / Manual'
+  if (sourceUrl.includes('gclid') || sourceUrl.includes('utm_source=google')) return 'Google Ads'
+  if (sourceUrl.includes('/services/')) return 'Service Page'
+  if (sourceUrl.includes('/blog/')) return 'Blog SEO'
+  return 'Contact Page'
+}
+
+function parseDollarValue(val: string): number {
+  const num = Number(String(val || '').replace(/[^0-9.]/g, ''))
+  return Number.isFinite(num) ? num : 0
 }
 
 function StatCard({
@@ -110,19 +205,51 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(false)
 
   const [leads, setLeads] = useState<Lead[]>([])
+  const [inboxEmails, setInboxEmails] = useState<ResendInboundEmail[]>([])
+  const [inboxNote, setInboxNote] = useState<string | null>(null)
   const [sheetConnected, setSheetConnected] = useState<boolean | null>(null)
   const [sheetNote, setSheetNote] = useState<string | null>(null)
   const [selected, setSelected] = useState<Lead | null>(null)
-  const [activeTab, setActiveTab] = useState<'pipeline' | 'outreach' | 'templates'>('pipeline')
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [activeTab, setActiveTab] = useState<'pipeline' | 'inbox' | 'templates' | 'referrals'>('pipeline')
   const [searchQ, setSearchQ] = useState('')
   const [statusFilter, setStatusFilter] = useState<string>('ALL')
+  const [categoryFilter, setCategoryFilter] = useState<string>('ALL')
+  const [sortKey, setSortKey] = useState<SortKey>('createdAt')
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc')
+  const [editValue, setEditValue] = useState('')
+  const [editNotes, setEditNotes] = useState('')
 
-  // Email composer state
+  // Email composer & editable status-based templates
+  const [templates, setTemplates] = useState<EmailTemplate[]>(DEFAULT_TEMPLATES)
   const [templateIdx, setTemplateIdx] = useState(0)
   const [emailSubject, setEmailSubject] = useState('')
   const [emailBody, setEmailBody] = useState('')
   const [sendingEmail, setSendingEmail] = useState(false)
   const [toast, setToast] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('acf_resend_templates_v1')
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed) && parsed.length === DEFAULT_TEMPLATES.length) {
+          setTemplates(parsed)
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [])
+
+  const saveTemplates = (next: EmailTemplate[]) => {
+    setTemplates(next)
+    try {
+      localStorage.setItem('acf_resend_templates_v1', JSON.stringify(next))
+    } catch {
+      // ignore
+    }
+  }
 
   // Manual lead modal
   const [showAddModal, setShowAddModal] = useState(false)
@@ -163,6 +290,23 @@ export default function AdminDashboard() {
       setSheetNote(data.sheetNote || null)
       setAuthed(true)
       setPwError(false)
+
+      // Fetch real Resend inbound replies
+      try {
+        const inboxRes = await fetch('/api/admin/inbox', {
+          headers: {
+            'x-admin-email': email,
+            'x-admin-passcode': passcode,
+          },
+        })
+        if (inboxRes.ok) {
+          const inboxData = await inboxRes.json()
+          setInboxEmails(inboxData.emails || [])
+          setInboxNote(inboxData.note || null)
+        }
+      } catch {
+        setInboxEmails([])
+      }
     } catch {
       showToast('err', 'Failed to load leads.')
     } finally {
@@ -170,25 +314,38 @@ export default function AdminDashboard() {
     }
   }, [])
 
-  const openLead = (lead: Lead, initialTemplateIdx = 0) => {
+  const openLead = (lead: Lead, initialTemplateIdx?: number) => {
     setSelected(lead)
-    setTemplateIdx(initialTemplateIdx)
-    const tpl = EMAIL_TEMPLATES[initialTemplateIdx]
+    setEditValue(lead.value || '')
+    setEditNotes(lead.notes || '')
+    const matchedIdx =
+      initialTemplateIdx !== undefined
+        ? initialTemplateIdx
+        : Math.max(0, templates.findIndex((t) => t.status === lead.status))
+    setTemplateIdx(matchedIdx)
+    const tpl = templates[matchedIdx] || templates[0]
     setEmailSubject(fillTemplate(tpl.subject, lead))
     setEmailBody(fillTemplate(tpl.body, lead))
   }
 
   const selectTemplateForLead = (idx: number, lead: Lead) => {
     setTemplateIdx(idx)
-    const tpl = EMAIL_TEMPLATES[idx]
+    const tpl = templates[idx] || templates[0]
     setEmailSubject(fillTemplate(tpl.subject, lead))
     setEmailBody(fillTemplate(tpl.body, lead))
   }
 
   const updateLeadField = async (
     id: string,
-    patch: Partial<Pick<Lead, 'status' | 'notes' | 'value'>>
+    patch: Partial<
+      Pick<
+        Lead,
+        'status' | 'notes' | 'value' | 'referredBy' | 'referralsMade' | 'creditOwed'
+      >
+    >,
+    leadObj?: Lead
   ) => {
+    const targetLead = leadObj || selected
     try {
       const res = await fetch('/api/admin/leads', {
         method: 'PATCH',
@@ -197,7 +354,7 @@ export default function AdminDashboard() {
           'x-admin-email': loginEmail,
           'x-admin-passcode': pw,
         },
-        body: JSON.stringify({ id, ...patch }),
+        body: JSON.stringify({ id, ...patch, lead: targetLead }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error)
@@ -213,7 +370,7 @@ export default function AdminDashboard() {
     if (!selected) return
     setSendingEmail(true)
     try {
-      const tpl = EMAIL_TEMPLATES[templateIdx]
+      const tpl = templates[templateIdx] || templates[0]
       const res = await fetch('/api/admin/send-email', {
         method: 'POST',
         headers: {
@@ -223,6 +380,7 @@ export default function AdminDashboard() {
         },
         body: JSON.stringify({
           leadId: selected.id,
+          lead: selected,
           templateId: tpl.id,
           to: selected.email,
           subject: emailSubject,
@@ -329,18 +487,48 @@ export default function AdminDashboard() {
   }
 
   const delivered = leads.filter((l) => l.status === 'Delivered')
-  const outreachQueue = leads.filter(
-    (l) => (l.status === 'Delivered' || l.status === 'Shipped') && !l.outreachSent
-  )
   const followUpsSent = leads.filter((l) => l.outreachSent).length
+  const totalPipelineValue = leads.reduce((sum, l) => sum + parseDollarValue(l.value), 0)
+  const totalReferrals = leads.reduce((sum, l) => sum + (l.referralsMade || 0), 0)
+  const totalCreditsOwed = leads.reduce((sum, l) => sum + (l.creditOwed || 0), 0)
 
-  const filtered = leads.filter((l) => {
-    const matchesSearch = [l.customer, l.city, l.item, l.id, l.email, l.phone].some((f) =>
-      f.toLowerCase().includes(searchQ.toLowerCase())
-    )
-    const matchesStatus = statusFilter === 'ALL' || l.status === statusFilter
-    return matchesSearch && matchesStatus
-  })
+  const categories = Array.from(new Set(leads.map((l) => l.serviceType).filter(Boolean))).sort()
+
+  const toggleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))
+    } else {
+      setSortKey(key)
+      setSortDir(key === 'createdAt' ? 'desc' : 'asc')
+    }
+  }
+
+  const filtered = leads
+    .filter((l) => {
+      const matchesSearch = [
+        l.customer,
+        l.email,
+        l.phone,
+        l.serviceType,
+        l.dimensions,
+        l.weight,
+        l.city,
+        l.item,
+        l.id,
+      ].some((f) => String(f || '').toLowerCase().includes(searchQ.toLowerCase()))
+      const matchesStatus = statusFilter === 'ALL' || l.status === statusFilter
+      const matchesCat = categoryFilter === 'ALL' || l.serviceType === categoryFilter
+      return matchesSearch && matchesStatus && matchesCat
+    })
+    .sort((a, b) => {
+      let cmp = 0
+      if (sortKey === 'createdAt') {
+        cmp = new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      } else {
+        cmp = String(a[sortKey] || '').localeCompare(String(b[sortKey] || ''))
+      }
+      return sortDir === 'asc' ? cmp : -cmp
+    })
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800 flex flex-col">
@@ -384,31 +572,48 @@ export default function AdminDashboard() {
       </header>
 
       <div className="flex flex-1 overflow-hidden">
-        {/* Sidebar */}
-        <aside className="w-56 bg-white border-r border-gray-200 hidden md:flex flex-col py-6 px-3 gap-1 shrink-0">
+        {/* Collapsible Sidebar */}
+        <aside
+          className={`bg-white border-r border-gray-200 hidden md:flex flex-col py-4 px-2.5 gap-1 shrink-0 transition-all duration-200 ${
+            sidebarCollapsed ? 'w-16' : 'w-56'
+          }`}
+        >
+          <button
+            onClick={() => setSidebarCollapsed((c) => !c)}
+            title={sidebarCollapsed ? 'Expand menu' : 'Collapse menu'}
+            className="w-full flex items-center justify-center md:justify-end px-2.5 py-2 mb-2 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900 hover:bg-gray-100"
+          >
+            {sidebarCollapsed ? '»' : '« Collapse'}
+          </button>
           {[
-            { key: 'pipeline', label: `📋 Inbound Leads (${leads.length})` },
-            { key: 'outreach', label: `📬 Outreach Due (${outreachQueue.length})` },
-            { key: 'templates', label: '✉️ Resend Templates' },
+            { key: 'pipeline', icon: '📋', label: `Inbound Leads (${leads.length})` },
+            { key: 'inbox', icon: '📥', label: `Inbox (${inboxEmails.length})` },
+            { key: 'templates', icon: '✉️', label: 'Resend Templates' },
+            { key: 'referrals', icon: '🤝', label: 'Referrals' },
           ].map((t) => (
             <button
               key={t.key}
               onClick={() => setActiveTab(t.key as any)}
-              className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+              title={t.label}
+              className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                sidebarCollapsed ? 'justify-center' : 'text-left'
+              } ${
                 activeTab === t.key
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100'
               }`}
             >
-              {t.label}
+              <span>{t.icon}</span>
+              {!sidebarCollapsed && <span className="truncate">{t.label}</span>}
             </button>
           ))}
-          <div className="mt-auto pt-6 px-4">
+          <div className="mt-auto pt-6 px-2 text-center">
             <button
               onClick={() => setAuthed(false)}
+              title="Sign out"
               className="text-xs text-gray-400 hover:text-gray-600"
             >
-              Sign out
+              {sidebarCollapsed ? '⎋' : 'Sign out'}
             </button>
           </div>
         </aside>
@@ -424,7 +629,19 @@ export default function AdminDashboard() {
                     {sheetNote ? sheetNote : 'Synced with Google Sheet + live inbound quotes from /contact and service pages.'}
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2">
+                  <select
+                    value={categoryFilter}
+                    onChange={(e) => setCategoryFilter(e.target.value)}
+                    className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm max-w-[200px]"
+                  >
+                    <option value="ALL">All Request Types</option>
+                    {categories.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
@@ -439,7 +656,7 @@ export default function AdminDashboard() {
                   </select>
                   <input
                     type="text"
-                    placeholder="Search name, email, item, ZIP…"
+                    placeholder="Search name, email, phone, ZIP…"
                     value={searchQ}
                     onChange={(e) => setSearchQ(e.target.value)}
                     className="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm w-64"
@@ -463,9 +680,9 @@ export default function AdminDashboard() {
                   accent="text-blue-600"
                 />
                 <StatCard
-                  label="Delivered"
-                  value={String(delivered.length)}
-                  sub="ready for review"
+                  label="Pipeline Value"
+                  value={`$${totalPipelineValue.toLocaleString()}`}
+                  sub="quoted & active revenue"
                   accent="text-emerald-600"
                 />
                 <StatCard
@@ -490,56 +707,104 @@ export default function AdminDashboard() {
                   </button>
                 </div>
               ) : (
-                <div className="bg-white rounded-2xl border border-gray-200 overflow-x-auto shadow-sm">
-                  <table className="w-full text-sm">
-                    <thead className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider border-b border-gray-200">
+                <div className="bg-white rounded-xl border border-gray-300 overflow-x-auto shadow-sm">
+                  <table className="w-full text-xs border-collapse">
+                    <thead className="bg-gray-100 text-gray-700 font-semibold border-b border-gray-300 select-none">
                       <tr>
-                        {['ID', 'Customer', 'ZIP / City', 'Item / Service', 'Status', 'Outreach', 'Actions'].map(
-                          (h) => (
-                            <th key={h} className="px-4 py-3 text-left">
-                              {h}
-                            </th>
-                          )
-                        )}
+                        {[
+                          { label: 'Timestamp', key: 'createdAt' as SortKey },
+                          { label: 'Customer', key: 'customer' as SortKey },
+                          { label: 'Status', key: 'status' as SortKey },
+                          { label: 'Resend', key: null },
+                          { label: 'Email', key: 'email' as SortKey },
+                          { label: 'Phone', key: null },
+                          { label: 'Request Type', key: 'serviceType' as SortKey },
+                          { label: 'Dimensions', key: null },
+                          { label: 'Weight', key: null },
+                          { label: 'Dest Zip', key: 'city' as SortKey },
+                        ].map((col) => (
+                          <th
+                            key={col.label}
+                            onClick={col.key ? () => toggleSort(col.key!) : undefined}
+                            className={`px-3 py-2.5 text-left whitespace-nowrap border-r border-gray-200 last:border-r-0 ${
+                              col.key ? 'cursor-pointer hover:bg-gray-200/70' : ''
+                            }`}
+                          >
+                            <span className="inline-flex items-center gap-1">
+                              {col.label}
+                              {col.key && sortKey === col.key && (
+                                <span className="text-emerald-700">
+                                  {sortDir === 'asc' ? '▲' : '▼'}
+                                </span>
+                              )}
+                            </span>
+                          </th>
+                        ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-gray-200">
                       {filtered.map((l) => (
                         <tr
-                          key={l.id}
+                          key={`${l.id}-${l.email}`}
                           onClick={() => openLead(l)}
-                          className="hover:bg-gray-50 cursor-pointer transition-colors"
+                          className="hover:bg-emerald-50/40 cursor-pointer transition-colors"
                         >
-                          <td className="px-4 py-3 font-mono text-xs text-gray-400">{l.id}</td>
-                          <td className="px-4 py-3">
-                            <p className="font-semibold text-gray-900">{l.customer}</p>
-                            <p className="text-xs text-gray-400">{l.email}</p>
+                          <td className="px-3 py-2.5 whitespace-nowrap text-gray-500 border-r border-gray-200">
+                            {formatTimestamp(l.createdAt)}
                           </td>
-                          <td className="px-4 py-3 text-gray-600">{l.city}</td>
-                          <td className="px-4 py-3 text-gray-700 max-w-[220px] truncate">
-                            {l.item}
+                          <td className="px-3 py-2.5 whitespace-nowrap font-semibold text-gray-900 border-r border-gray-200">
+                            {l.customer}
                           </td>
-                          <td className="px-4 py-3">
-                            <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${STATUS_COLORS[l.status]}`}>
-                              {l.status}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3">
-                            {l.outreachSent ? (
-                              <span className="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full">
-                                Sent ✓
-                              </span>
-                            ) : (
-                              <span className="text-xs text-gray-400">Pending</span>
-                            )}
-                          </td>
-                          <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
-                            <button
-                              onClick={() => openLead(l, 0)}
-                              className="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg"
+                          <td
+                            className="px-2 py-1.5 whitespace-nowrap border-r border-gray-200"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <select
+                              value={l.status}
+                              onChange={(e) =>
+                                updateLeadField(l.id, { status: e.target.value as LeadStatus }, l)
+                              }
+                              className={`text-xs font-semibold px-2 py-1 rounded-full cursor-pointer ${STATUS_COLORS[l.status]}`}
                             >
-                              Send Email →
+                              {PIPELINE.map((st) => (
+                                <option key={st} value={st}>
+                                  {st}
+                                </option>
+                              ))}
+                            </select>
+                          </td>
+                          <td
+                            className="px-3 py-2 whitespace-nowrap border-r border-gray-200"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <button
+                              onClick={() => openLead(l)}
+                              className={`text-xs font-semibold px-2.5 py-1 rounded-md ${
+                                l.outreachSent
+                                  ? 'bg-teal-50 text-teal-700 border border-teal-200'
+                                  : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                              }`}
+                            >
+                              {l.outreachSent ? 'Sent ✓' : 'Send Email'}
                             </button>
+                          </td>
+                          <td className="px-3 py-2.5 whitespace-nowrap text-gray-700 border-r border-gray-200">
+                            {l.email}
+                          </td>
+                          <td className="px-3 py-2.5 whitespace-nowrap text-gray-700 border-r border-gray-200">
+                            {l.phone}
+                          </td>
+                          <td className="px-3 py-2.5 whitespace-nowrap text-gray-800 border-r border-gray-200 max-w-[160px] truncate">
+                            {l.serviceType}
+                          </td>
+                          <td className="px-3 py-2.5 whitespace-nowrap text-gray-600 border-r border-gray-200">
+                            {l.dimensions}
+                          </td>
+                          <td className="px-3 py-2.5 whitespace-nowrap text-gray-600 border-r border-gray-200">
+                            {l.weight}
+                          </td>
+                          <td className="px-3 py-2.5 whitespace-nowrap font-mono text-gray-700">
+                            {l.city}
                           </td>
                         </tr>
                       ))}
@@ -550,68 +815,202 @@ export default function AdminDashboard() {
             </div>
           )}
 
-          {activeTab === 'outreach' && (
+          {activeTab === 'inbox' && (
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">Delivery &amp; Referral Outreach Queue</h1>
+              <h1 className="text-2xl font-bold text-gray-900 mb-2">Inbox — Resend Customer Replies</h1>
               <p className="text-gray-500 text-sm mb-6">
-                Shipped or delivered jobs that have not received a delivery notification or referral follow-up yet.
+                Replies from customers to your Resend email sequences appear here ({inboxEmails.length} messages).
               </p>
-              {outreachQueue.length === 0 ? (
-                <div className="bg-white rounded-2xl border border-gray-200 p-10 text-center text-gray-500 text-sm">
-                  All caught up — no pending delivery or referral follow-ups.
+              {inboxEmails.length === 0 ? (
+                <div className="bg-white rounded-2xl border border-gray-200 p-10 text-center text-gray-500 text-sm space-y-2">
+                  <p className="font-semibold text-gray-800">Inbox empty (0 replies)</p>
+                  <p>{inboxNote || 'Customer replies to your Resend domain sequences will appear here automatically.'}</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {outreachQueue.map((l) => (
-                    <div key={l.id} className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-                      <div className="flex justify-between items-start mb-3">
-                        <div>
-                          <p className="font-bold text-gray-900">{l.customer}</p>
-                          <p className="text-xs text-gray-500">
-                            {l.email} · {l.phone}
-                          </p>
+                <div className="space-y-3">
+                  {inboxEmails.map((msg) => {
+                    const matchedLead = leads.find(
+                      (l) => l.email.toLowerCase() === msg.from.toLowerCase()
+                    )
+                    return (
+                      <div key={msg.id} className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+                        <div className="flex flex-wrap justify-between items-start gap-2 mb-2">
+                          <div>
+                            <p className="font-bold text-gray-900">{msg.subject || '(No Subject)'}</p>
+                            <p className="text-xs text-gray-500">
+                              From: {msg.from} · {formatTimestamp(msg.created_at)}
+                            </p>
+                          </div>
+                          {matchedLead && (
+                            <button
+                              onClick={() => openLead(matchedLead)}
+                              className="text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg"
+                            >
+                              Reply via Resend →
+                            </button>
+                          )}
                         </div>
-                        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${STATUS_COLORS[l.status]}`}>
-                          {l.status}
-                        </span>
+                        <p className="text-sm text-gray-700 whitespace-pre-wrap">
+                          {msg.text || 'Open Resend dashboard to view full HTML message.'}
+                        </p>
                       </div>
-                      <p className="text-sm text-gray-700 mb-4">{l.item}</p>
-                      <div className="flex flex-wrap gap-2">
-                        <button
-                          onClick={() => openLead(l, 0)}
-                          className="text-xs font-semibold bg-emerald-600 text-white px-3 py-2 rounded-lg"
-                        >
-                          📦 Send Delivery Notice
-                        </button>
-                        <button
-                          onClick={() => openLead(l, 1)}
-                          className="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-2 rounded-lg"
-                        >
-                          ⭐ Ask Review + Referral
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
               )}
             </div>
           )}
 
           {activeTab === 'templates' && (
-            <div className="max-w-3xl space-y-5">
-              <h1 className="text-2xl font-bold text-gray-900">Resend Email Templates</h1>
-              <p className="text-gray-500 text-sm">
-                Click any lead in the Inbound Leads table to auto-fill and send these templates via Resend.
-              </p>
-              {EMAIL_TEMPLATES.map((tpl) => (
-                <div key={tpl.id} className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-                  <h2 className="font-bold text-gray-900 mb-1">{tpl.label}</h2>
-                  <p className="text-xs text-gray-500 mb-3">Subject: {tpl.subject}</p>
-                  <pre className="whitespace-pre-wrap text-xs text-gray-700 bg-gray-50 p-4 rounded-xl border border-gray-100 font-sans">
-                    {tpl.body}
-                  </pre>
+            <div className="max-w-4xl space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h1 className="text-2xl font-bold text-gray-900">Status-Based Resend Campaigns</h1>
+                  <p className="text-gray-500 text-sm">
+                    Each pipeline status has its own Resend email campaign. Edit any template below — changes auto-fill when you click Send Email on a lead.
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    saveTemplates(DEFAULT_TEMPLATES)
+                    showToast('ok', 'Templates reset to defaults.')
+                  }}
+                  className="px-3.5 py-2 text-xs font-semibold border border-gray-300 rounded-lg hover:bg-gray-100"
+                >
+                  Reset Defaults
+                </button>
+              </div>
+              {templates.map((tpl, idx) => (
+                <div key={tpl.id} className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="font-bold text-gray-900">{tpl.label}</h2>
+                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${STATUS_COLORS[tpl.status]}`}>
+                      Status: {tpl.status}
+                    </span>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-500 mb-1">Subject</label>
+                    <input
+                      type="text"
+                      value={tpl.subject}
+                      onChange={(e) => {
+                        const next = templates.map((item, i) =>
+                          i === idx ? { ...item, subject: e.target.value } : item
+                        )
+                        saveTemplates(next)
+                      }}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-500 mb-1">
+                      Email Body <span className="font-normal text-gray-400">(supports [NAME], [ITEM], [CODE])</span>
+                    </label>
+                    <textarea
+                      rows={6}
+                      value={tpl.body}
+                      onChange={(e) => {
+                        const next = templates.map((item, i) =>
+                          i === idx ? { ...item, body: e.target.value } : item
+                        )
+                        saveTemplates(next)
+                      }}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm font-sans"
+                    />
+                  </div>
                 </div>
               ))}
+            </div>
+          )}
+
+          {activeTab === 'referrals' && (
+            <div className="space-y-6">
+              <div>
+                <h1 className="text-2xl font-bold text-gray-900">Referrals &amp; $50 Customer Credits</h1>
+                <p className="text-gray-500 text-sm mt-1">
+                  Track referral codes, reward customers who refer new business ($50 credit), and send referral invites via Resend.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <StatCard
+                  label="Active Referral Codes"
+                  value={String(leads.length)}
+                  sub="unique customer codes"
+                  accent="text-gray-500"
+                />
+                <StatCard
+                  label="Referrals Generated"
+                  value={String(totalReferrals)}
+                  sub="credited customer referrals"
+                  accent="text-emerald-600"
+                />
+                <StatCard
+                  label="Credits Rewarded"
+                  value={`$${totalCreditsOwed}`}
+                  sub="$50 per qualified referral"
+                  accent="text-purple-600"
+                />
+              </div>
+
+              <div className="bg-white rounded-xl border border-gray-300 overflow-x-auto shadow-sm">
+                <table className="w-full text-xs border-collapse">
+                  <thead className="bg-gray-100 text-gray-700 font-semibold border-b border-gray-300">
+                    <tr>
+                      {['Customer', 'Referral Code', 'Referred By', 'Referrals', 'Credit Balance', 'Actions'].map((h) => (
+                        <th key={h} className="px-3 py-2.5 text-left border-r border-gray-200 last:border-r-0">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-200">
+                    {leads.map((l) => (
+                      <tr key={`ref-${l.id}-${l.email}`} className="hover:bg-gray-50">
+                        <td className="px-3 py-2.5 border-r border-gray-200">
+                          <p className="font-semibold text-gray-900">{l.customer}</p>
+                          <p className="text-gray-500">{l.email}</p>
+                        </td>
+                        <td className="px-3 py-2.5 font-mono font-bold text-emerald-700 border-r border-gray-200">
+                          {l.referralCode}
+                        </td>
+                        <td className="px-3 py-2.5 text-gray-600 border-r border-gray-200">
+                          {l.referredBy || '—'}
+                        </td>
+                        <td className="px-3 py-2.5 font-semibold text-gray-900 border-r border-gray-200">
+                          {l.referralsMade || 0}
+                        </td>
+                        <td className="px-3 py-2.5 font-bold text-purple-700 border-r border-gray-200">
+                          ${l.creditOwed || 0}
+                        </td>
+                        <td className="px-3 py-2.5 flex flex-wrap gap-2">
+                          <button
+                            onClick={() =>
+                              updateLeadField(
+                                l.id,
+                                {
+                                  referralsMade: (l.referralsMade || 0) + 1,
+                                  creditOwed: (l.creditOwed || 0) + 50,
+                                },
+                                l
+                              )
+                            }
+                            className="px-2.5 py-1 bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 font-semibold rounded-md"
+                          >
+                            +1 Referral ($50)
+                          </button>
+                          <button
+                            onClick={() => openLead(l, templates.length - 1)}
+                            className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-md"
+                          >
+                            Send Referral Invite →
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </main>
@@ -682,13 +1081,50 @@ export default function AdminDashboard() {
               </div>
             </div>
 
+            <div className="mb-6 bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-600 mb-1">Quote Value</label>
+                  <input
+                    type="text"
+                    value={editValue}
+                    onChange={(e) => setEditValue(e.target.value)}
+                    placeholder="e.g. $850"
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-600 mb-1">Source</label>
+                  <div className="px-3 py-1.5 text-sm font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg">
+                    {getLeadSourceLabel(selected.sourceUrl)}
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 mb-1">Job Notes</label>
+                <textarea
+                  rows={2}
+                  value={editNotes}
+                  onChange={(e) => setEditNotes(e.target.value)}
+                  placeholder="Dimensions, stairs, pickup notes..."
+                  className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white"
+                />
+              </div>
+              <button
+                onClick={() => updateLeadField(selected.id, { value: editValue, notes: editNotes })}
+                className="px-4 py-1.5 bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold rounded-lg"
+              >
+                Save Quote &amp; Notes
+              </button>
+            </div>
+
             {/* Resend Email Composer */}
             <div className="border-t border-gray-200 pt-5">
               <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-3">
                 Send Notification / Follow-Up via Resend
               </h3>
               <div className="flex flex-wrap gap-2 mb-4">
-                {EMAIL_TEMPLATES.map((tpl, i) => (
+                {templates.map((tpl, i) => (
                   <button
                     key={tpl.id}
                     onClick={() => selectTemplateForLead(i, selected)}
@@ -698,7 +1134,7 @@ export default function AdminDashboard() {
                         : 'bg-gray-50 text-gray-700 border-gray-200'
                     }`}
                   >
-                    {tpl.label}
+                    {tpl.status}
                   </button>
                 ))}
               </div>

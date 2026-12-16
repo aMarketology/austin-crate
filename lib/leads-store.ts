@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 
 export type LeadStatus =
+  | 'Not Contacted'
   | 'Quoted'
   | 'Scheduled'
   | 'Crating'
@@ -23,6 +24,9 @@ export interface Lead {
   value: string
   status: LeadStatus
   referralCode: string
+  referredBy?: string
+  referralsMade?: number
+  creditOwed?: number
   outreachSent: boolean
   lastTemplateSent: string | null
   lastEmailAt: string | null
@@ -109,7 +113,7 @@ export function addLead(input: {
     dimensions: input.dimensions || 'Not provided',
     weight: input.weight || 'Not provided',
     value: input.value || 'TBD',
-    status: 'Quoted',
+    status: 'Not Contacted',
     referralCode: makeReferralCode(input.customer, seq),
     outreachSent: false,
     lastTemplateSent: null,
@@ -125,11 +129,56 @@ export function addLead(input: {
 
 export function updateLead(
   id: string,
-  patch: Partial<Pick<Lead, 'status' | 'notes' | 'value' | 'outreachSent' | 'lastTemplateSent' | 'lastEmailAt' | 'city' | 'item'>>
+  patch: Partial<
+    Pick<
+      Lead,
+      | 'status'
+      | 'notes'
+      | 'value'
+      | 'outreachSent'
+      | 'lastTemplateSent'
+      | 'lastEmailAt'
+      | 'city'
+      | 'item'
+      | 'referredBy'
+      | 'referralsMade'
+      | 'creditOwed'
+    >
+  >,
+  fallbackLead?: Partial<Lead>
 ): Lead | null {
   const leads = readLeads()
-  const idx = leads.findIndex((l) => l.id === id)
-  if (idx === -1) return null
+  let idx = leads.findIndex((l) => l.id === id)
+  if (idx === -1 && fallbackLead?.email) {
+    idx = leads.findIndex((l) => l.email.toLowerCase() === fallbackLead.email!.toLowerCase())
+  }
+  if (idx === -1) {
+    if (!fallbackLead) return null
+    const created: Lead = {
+      id,
+      createdAt: fallbackLead.createdAt || new Date().toISOString(),
+      customer: fallbackLead.customer || 'Customer',
+      email: fallbackLead.email || '',
+      phone: fallbackLead.phone || '',
+      city: fallbackLead.city || 'Not provided',
+      serviceType: fallbackLead.serviceType || 'Specialty Shipping',
+      item: fallbackLead.item || fallbackLead.serviceType || 'Custom Crate / Freight',
+      dimensions: fallbackLead.dimensions || 'Not provided',
+      weight: fallbackLead.weight || 'Not provided',
+      value: fallbackLead.value || 'TBD',
+      status: fallbackLead.status || 'Not Contacted',
+      referralCode: fallbackLead.referralCode || makeReferralCode(fallbackLead.customer || 'AUSTIN', '001'),
+      outreachSent: Boolean(fallbackLead.outreachSent),
+      lastTemplateSent: fallbackLead.lastTemplateSent || null,
+      lastEmailAt: fallbackLead.lastEmailAt || null,
+      sourceUrl: fallbackLead.sourceUrl || '',
+      notes: fallbackLead.notes || '',
+      ...patch,
+    }
+    leads.unshift(created)
+    writeLeads(leads)
+    return created
+  }
 
   leads[idx] = { ...leads[idx], ...patch }
   writeLeads(leads)

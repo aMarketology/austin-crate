@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { leadId, templateId, to, subject, body } = await req.json()
+    const { leadId, lead, templateId, to, subject, body } = await req.json()
 
     if (!to || !subject || !body) {
       return NextResponse.json(
@@ -79,15 +79,36 @@ export async function POST(req: NextRequest) {
     }
 
     let updatedLead = null
+    const nextStatus = templateId === 'delivery' ? 'Delivered' : 'Follow-Up Sent'
     if (leadId) {
-      updatedLead = updateLead(String(leadId), {
-        outreachSent: true,
-        lastTemplateSent: templateId ? String(templateId) : 'custom',
-        lastEmailAt: new Date().toISOString(),
-        ...(templateId === 'delivery'
-          ? { status: 'Delivered' }
-          : { status: 'Follow-Up Sent' }),
-      })
+      updatedLead = updateLead(
+        String(leadId),
+        {
+          outreachSent: true,
+          lastTemplateSent: templateId ? String(templateId) : 'custom',
+          lastEmailAt: new Date().toISOString(),
+          status: nextStatus,
+        },
+        lead
+      )
+    }
+
+    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL
+    if (webhookUrl && to) {
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'update',
+            email: String(to).trim(),
+            status: nextStatus,
+            outreachSent: true,
+          }),
+        })
+      } catch (err) {
+        console.error('⚠️ Google Sheet outreach sync error:', err)
+      }
     }
 
     return NextResponse.json({ success: true, lead: updatedLead })

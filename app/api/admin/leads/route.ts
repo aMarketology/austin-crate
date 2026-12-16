@@ -3,6 +3,7 @@ import { addLead, readLeads, updateLead, Lead, LeadStatus } from '@/lib/leads-st
 import { isAdminAuthorized } from '@/lib/admin-auth'
 
 const VALID_STATUSES: LeadStatus[] = [
+  'Not Contacted',
   'Quoted',
   'Scheduled',
   'Crating',
@@ -15,16 +16,26 @@ function normalizeSheetRow(row: Record<string, any>, idx: number): Lead {
   const customer = String(row.name || row.Name || row.customer || row.Customer || 'Unknown').trim()
   const email = String(row.email || row.Email || '').trim()
   const phone = String(row.phone || row.Phone || '').trim()
-  const city = String(row.zipcode || row.Zip || row.zip || row.city || row.City || 'Not provided').trim()
-  const serviceType = String(row.serviceType || row['Service Type'] || row.service || 'Specialty Shipping').trim()
-  const message = String(row.message || row.Message || row.notes || '').trim()
+  const city = String(
+    row['Dest Zip'] || row.zipcode || row.Zip || row.zip || row.city || row.City || 'Not provided'
+  ).trim()
+  const serviceType = String(
+    row['Request Type'] || row.serviceType || row['Service Type'] || row.service || 'Specialty Shipping'
+  ).trim()
+  const message = String(row.message || row.Message || row.notes || row.Notes || '').trim()
   const dimensions = String(row.dimensions || row.Dimensions || 'Not provided').trim()
   const weight = String(row.weight || row.Weight || 'Not provided').trim()
   const createdAt = String(row.createdAt || row.timestamp || row.Timestamp || row.date || new Date().toISOString())
-  const rawStatus = String(row.status || row.Status || 'Quoted') as LeadStatus
-  const status: LeadStatus = VALID_STATUSES.includes(rawStatus) ? rawStatus : 'Quoted'
+  const rawStatus = String(row.status || row.Status || 'Not Contacted') as LeadStatus
+  const status: LeadStatus = VALID_STATUSES.includes(rawStatus) ? rawStatus : 'Not Contacted'
   const seq = String(idx + 1).padStart(3, '0')
   const cleanFirst = customer.split(/\s+/)[0].replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 8) || 'AUSTIN'
+
+  const outreachRaw = row.outreach || row.Outreach || row.outreachSent
+  const outreachSent =
+    typeof outreachRaw === 'boolean'
+      ? outreachRaw
+      : String(outreachRaw || '').toLowerCase() === 'sent'
 
   return {
     id: String(row.id || `GS-${seq}`),
@@ -37,14 +48,14 @@ function normalizeSheetRow(row: Record<string, any>, idx: number): Lead {
     item: message ? message.slice(0, 120) : serviceType,
     dimensions,
     weight,
-    value: String(row.value || 'TBD'),
+    value: String(row.value || row.Value || 'TBD'),
     status,
     referralCode: String(row.referralCode || `${cleanFirst}-${seq}`),
-    outreachSent: Boolean(row.outreachSent),
+    outreachSent,
     lastTemplateSent: row.lastTemplateSent ? String(row.lastTemplateSent) : null,
     lastEmailAt: row.lastEmailAt ? String(row.lastEmailAt) : null,
     sourceUrl: String(row.sourceUrl || row['Source URL'] || ''),
-    notes: message,
+    notes: String(row.notes || row.Notes || message),
   }
 }
 
@@ -69,9 +80,10 @@ async function fetchGoogleSheetLeads(): Promise<{ leads: Lead[]; connected: bool
               ? parsed.rows
               : []
       const mapped = rows
-        .filter((r: any) => r && (r.email || r.Email || r.name || r.Name || r.customer))
+        .filter((r: any) => r && (r.email || r.Email || r.name || r.Name || r.customer || r.Customer))
         .map((r: any, idx: number) => normalizeSheetRow(r, idx))
-      return { leads: mapped.reverse(), connected: true }
+        .sort((a: Lead, b: Lead) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      return { leads: mapped, connected: true }
     } catch {
       return {
         leads: [],
@@ -152,16 +164,44 @@ export async function PATCH(req: NextRequest) {
     if (!body.id) {
       return NextResponse.json({ error: 'Lead id is required.' }, { status: 400 })
     }
-    const updated = updateLead(String(body.id), {
-      ...(body.status ? { status: body.status as LeadStatus } : {}),
-      ...(body.notes !== undefined ? { notes: String(body.notes) } : {}),
-      ...(body.value !== undefined ? { value: String(body.value) } : {}),
-      ...(body.city !== undefined ? { city: String(body.city) } : {}),
-      ...(body.item !== undefined ? { item: String(body.item) } : {}),
-    })
+    const updated = updateLead(
+      String(body.id),
+      {
+        ...(body.status ? { status: body.status as LeadStatus } : {}),
+        ...(body.notes !== undefined ? { notes: String(body.notes) } : {}),
+        ...(body.value !== undefined ? { value: String(body.value) } : {}),
+        ...(body.city !== undefined ? { city: String(body.city) } : {}),
+        ...(body.item !== undefined ? { item: String(body.item) } : {}),
+        ...(body.referredBy !== undefined ? { referredBy: String(body.referredBy) } : {}),
+        ...(body.referralsMade !== undefined ? { referralsMade: Number(body.referralsMade) } : {}),
+        ...(body.creditOwed !== undefined ? { creditOwed: Number(body.creditOwed) } : {}),
+      },
+      body.lead
+    )
     if (!updated) {
-      return NextResponse.json({ error: 'Lead not found in local store.' }, { status: 404 })
+      return NextResponse.json({ error: 'Lead not found.' }, { status: 404 })
     }
+
+    // Push status/value/notes update back to Google Sheet
+    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL
+    if (webhookUrl && updated.email) {
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'update',
+            email: updated.email,
+            status: updated.status,
+            value: updated.value,
+            notes: updated.notes,
+          }),
+        })
+      } catch (err) {
+        console.error('⚠️ Google Sheet update error:', err)
+      }
+    }
+
     return NextResponse.json({ lead: updated })
   } catch (err) {
     console.error('Admin PATCH lead error:', err)
