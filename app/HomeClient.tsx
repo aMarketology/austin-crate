@@ -32,7 +32,7 @@ export default function HomeClient() {
     getParentDimensions()
     window.addEventListener('resize', getParentDimensions)
 
-    const dotSpacing = 12
+    const dotSpacing = 24
     const baseDotSize = 1.5
     const maxDotSize = 6 // Increased from 4 for bigger dots
     const trailLength = 250 // Increased from 150 for longer trails
@@ -97,8 +97,8 @@ export default function HomeClient() {
           for (let i = 0; i < mouseTrail.length; i++) {
             const trailPoint = mouseTrail[i]
             const distFromTrail = Math.sqrt((x - trailPoint.x) ** 2 + (y - trailPoint.y) ** 2)
-            const trailRadius = 18 - (i * 0.05) // 3 dots wide (dotSpacing = 12)
-            const influence = Math.max(0, 1 - distFromTrail / Math.max(trailRadius, 6))
+            const trailRadius = 36 - (i * 0.1) // 3 dots wide (dotSpacing = 24)
+            const influence = Math.max(0, 1 - distFromTrail / Math.max(trailRadius, 12))
             const fadedInfluence = influence * (1 - (i / trailLength) * 0.75) // Reduced fade from 0.85 for more visibility
             
             if (fadedInfluence > maxInfluence) {
